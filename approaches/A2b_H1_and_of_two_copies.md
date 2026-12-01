@@ -425,6 +425,29 @@ The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
 Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
 in the literature DB; not verified by us), this family is finite.
 
+**Observation (finiteness for bounded depth).** If `L_{≤D}(g) > 2^{D−1}`,
+H1 holds by Lemma 1′. Otherwise `g` has a formula with `≤ 2^{D−1}` leaves,
+hence `≤ 2^{D−1}` essential variables. So, for each fixed `D₀`, the
+statement "H1 holds for every Boolean function `g` with `D(g) ≤ D₀`" (any
+number of variables) is equivalent to a finite check over functions with at
+most `2^{D₀−1}` essential variables that have depth-`D(g)` formulas with
+`≤ 2^{D(g)−1}` leaves.
+
+For `D₀ = 3` this is already done: slack with `D = 3` forces `≤ 4` leaves,
+hence `≤ 4` variables, which the m ≤ 4 results cover.
+
+For `D₀ = 4` the check covers functions with `k ≤ 8` essential variables and
+depth-4 formulas with `≤ 8` leaves:
+* `k ≤ 4`: done (m ≤ 4 results).
+* `k = 5`: the census below.
+* `k = 8`: exactly the read-once functions whose read-once depth is 4. They
+  are depth-tight, so Lemma T′ applies.
+* `k = 6, 7`: formulas with one or two repeated reads.
+
+The enumeration for `k ≥ 6` needs NPN reduction on 6–8 variables; it is
+feasible in principle but not done. For `D₀ = 5` (up to 16 essential
+variables) it is out of reach.
+
 ## 4. Relation to known work (to be checked)
 
 * H1 is the exact form of KRW for `f = AND₂`. We did not find a reference

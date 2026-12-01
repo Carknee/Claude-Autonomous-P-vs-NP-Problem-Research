@@ -48,7 +48,7 @@ compositions with positive defect (one open 6-variable case).
 | Closure programs: depth, size, size-under-depth (n ≤ 4) | `tools/*_closure.cpp` | Mutually consistent on all 65,534 non-constant 4-input functions |
 | Strict DRUP proof checker | `tools/drup_check/` | Controls + 6 malformed-input attacks rejected; reviewer: 5000 random cases agree with naive checker |
 | Khrapchenko lower-bound tool | `tools/khrapchenko.py` | Reproduces L(XOR_n) ≥ n² |
-| n=4 B₂ exact table | `experiments/circuit_size/results/npn_n4_B2.json` | Class distribution {0:2,1:2,2:5,3:20,4:34,5:75,6:72,7:12}; per-function {10,60,456,2474,10624,24184,25008,2720} |
+| n=4 B₂ exact table | `experiments/circuit_size/results/npn_n4_B2.json` | Class distribution {0:2,1:2,2:5,3:20,4:34,5:75,6:72,7:12}; per-function {10,60,456,2474,10624,24184,25008,2720}; **independently confirmed for every one of the 65,536 functions** by exhaustive enumeration of all ≤ 7-gate circuits |
 | KRW sweep k=2,m=2 | `results/krw_k2_m2.json` | 8/8 defect 0 |
 | KRW sweep k=2,m=3 | `results/krw_k2_m3.json` | 38 exact with defect 0; XOR₂∘XOR₃: defect 0 by Khrapchenko (D = 6); XOR₂∘EXACT1₃ open (5 ≤ D ≤ 6) |
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
@@ -65,7 +65,6 @@ compositions with positive defect (one open 6-variable case).
 * Caterpillar stress test r = 7, 8 (`caterpillar_h1.py`).
 * KRW sweep k=3, m=2 (nearly done; inner-XOR cases with D(f)=4 time out).
 * Open case XOR₂∘EXACT1₃ at depth 5 (`open_case_xor_exact1.py`).
-* Brute force n=4 B₂ ≤ 7 gates (final piece of the independent cross-check).
 
 ## 6. Failed approaches / negative results
 
@@ -125,7 +124,7 @@ compositions with positive defect (one open 6-variable case).
 | Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | running |
 | KRW k=3,m=2 | `krw_small.py 3 2 1200 1` | nearly done |
 | XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | running |
-| Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | running |
+| Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |
 
 ## 10. Known limitations
 

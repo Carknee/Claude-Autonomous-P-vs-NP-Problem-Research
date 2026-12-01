@@ -106,9 +106,9 @@ compositions with positive defect (one open 6-variable case).
 
 ## 8. Unresolved questions
 
-* H1 for the three remaining D=5 instances (g1 AND, g2 AND, g2 OR); H1 in
-  general (any proof must go beyond counting; Lemma T shows how tightness +
-  decomposition structure can replace counting).
+* H1 in general (any proof must go beyond counting; Lemma T shows how
+  tightness + decomposition structure can replace counting). For m ≤ 4 it is
+  settled (see completion levels below).
 * Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 (first non-trivial defect) or 6?
   KKN partition-LP column generation (`tools/kkn_lp.py`) did not converge in
   15 min (verified bound only 5.77; LP still at 95.9). Next: exploit the
@@ -164,6 +164,7 @@ compositions with positive defect (one open 6-variable case).
 Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
-H1 (finite, m ≤ 4): Level 2 for all g and both forms except 3 instances
-(machine-checked certificates + Lemmas 1 and T); open: g1 AND, g2 AND, g2 OR
-(g1 = 0001011001101001, g2 = 0001011011101001).
+H1 (finite, m ≤ 4, both forms, all g): holds in every case — Level 2 for all
+but 4 instances (machine-checked, independent of Lemma T); the 4 instances
+g1 OR, g1 AND, g2 AND, g2 OR additionally rely on Lemma T (proof under
+independent review), Level 1–2 pending that review.

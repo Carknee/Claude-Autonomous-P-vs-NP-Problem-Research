@@ -158,6 +158,27 @@ which the SAT approach could not settle in 1 h. It leaves open
 `g1` (AND form) and `g2 = 0001011011101001` (both forms), for which the
 required decompositions exist.
 
+**The last three instances** (`h1_depth5_structured.py`). The proof of
+Lemma T yields necessary conditions on any depth-`D` formula for `G` in the
+tight case: (a) exactly `L(g)` leaves per side; (b) root gate AND (OR form:
+OR); (c) both root children mixed; (d) no absorption — a pure subtree whose
+sibling contains leaves of the other side evaluates to the identity of the
+parent gate at every anchor (`y* ∈ S` resp. `x* ∈ S`). Adding (a)–(d) to the
+depth-5 CNF, all three instances become UNSAT in ≈ 15 s each (previously
+> 1 h timeouts), and **DRUP proofs for all three were verified** by our
+checker (`certify_depth5_structured.py`,
+`results/certificates_h1_depth5_structured.json`). Controls: with (a)+(d) only,
+the known depth-3 formulas for `XOR₂ ∧ XOR₂'` / `XOR₂ ∨ XOR₂'` are found; with
+all constraints the certified-UNSAT EXACT1₃ instances stay UNSAT.
+
+**Status of H1 for m ≤ 4 (both forms, all 221 full-support classes):**
+holds in every case. Evidence: Lemma 1 (187 classes); plain-encoding DRUP
+certificates (64 instances, independent of Lemma T); Lemma T + closure tables
+(g1 OR); structured-encoding DRUP certificates (g1 AND, g2 AND, g2 OR) —
+**these last three additionally rely on the correctness of the Lemma T
+argument**, which is human mathematics under independent adversarial review
+(`agents/review_lemma_T.md`).
+
 ### Lead — "cross" hard cores (experiment `h1_cross_core.py`)
 
 For anchors `x*, y*` with `g(x*) = g(y*) = c` (`c = 1` for the AND form,

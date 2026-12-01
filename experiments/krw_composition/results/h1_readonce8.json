@@ -1,0 +1,29 @@
+[
+ {
+  "tree": "('L', 'L', 'L', 'L', 'L', ('L', 'L', 'L'))",
+  "g_tt_hex": "8000000080000000800000008000000080000000800000008000000000000000",
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (3795 lemmas checked, 3655 of 3655 deletions applied)"
+  },
+  "AND": {
+   "structured": "UNSAT",
+   "points": 73,
+   "structured_certificate": {
+    "verified": true,
+    "checker": "VERIFIED: formula is unsatisfiable (58437 lemmas checked, 59114 of 59114 deletions applied)"
+   },
+   "survival_LemmaS": "UNSAT"
+  },
+  "OR": {
+   "structured": "UNSAT",
+   "points": 522,
+   "structured_certificate": {
+    "verified": true,
+    "checker": "VERIFIED: formula is unsatisfiable (147214 lemmas checked, 178124 of 178124 deletions applied)"
+   },
+   "survival_LemmaS": "UNSAT"
+  },
+  "seconds": 91.8
+ }
+]

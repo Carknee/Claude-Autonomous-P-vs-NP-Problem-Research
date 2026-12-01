@@ -409,7 +409,7 @@ certified with the plain encoding in session 1; the point here is speed.)
 | 4 | 3 | = | 4 | m ≤ 4 results (DRUP) |
 | 7 | 4 | 7 < 8 | **8** (SAT; ≥ 8 by Lemma R) | depth-tight: Lemma T′ + DRUP, and Lemma S + DRUP |
 | 8 | 4 | = 8 | ≥ 9 (Lemma R; DRUP) | **Lemma 1′, SAT-free** |
-| 11 | 5 | 11 < 16 | **14** (13 UNSAT, 14 SAT) | **strictly slack**; Lemma S run in progress (22 variables) |
+| 11 | 5 | 11 < 16 | **14** (13 UNSAT with a 643 MB DRUP proof; 14 SAT) | **strictly slack; open.** Lemma S with 40 anchors per side timed out on the AND form after 2.3 h of solving (`results/log_h1_survival_cat11_final.txt`); OR form not run (stopped to free CPU) |
 | 12–14 | 5 | < 16 | ≥ r+1 (Lemma R); ≤ 16 (construction, r = 12) | open |
 | 15 | 5 | < 16 | ≥ 16 (Lemma R); ≤ 23 (construction) | open: "≤ 16 leaves at depth 5?" timed out after 3 h (`results/caterpillar_ld_points_final.json`) |
 | 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |

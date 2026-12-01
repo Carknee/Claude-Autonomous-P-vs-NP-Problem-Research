@@ -84,12 +84,14 @@ k or m = 4).
   `k = 7` essential variables.
 * **Read-once k = 8 batch** (`h1_readonce8.py`): 133 classes, Lemma T′ + DRUP
   with a Lemma S cross-check.
-* **`cat₁₁` (strictly slack, 22 variables in `G`)**: Lemma S test with 40
-  anchors per side (`h1_survival.py --no-hyp-cert cat11_AND cat11_OR`);
-  hypotheses `D(cat₁₁) ≥ 5` (certified) and `L_{≤5}(cat₁₁) ≥ 14` (643 MB
-  proof, being checked with checker v2) in `results/cat11_hypotheses.json`.
-* `L_{≤5}(cat₁₅) ≤ 16?` (`cat_ld_point.py 15 5 16`): decides whether `cat₁₅` is
-  depth-tight or settled by Lemma 1′.
+* **`cat₁₁` (strictly slack, 22 variables in `G`)**: **open**. The
+  hypotheses are certified (`results/cat11_hypotheses.json`): `D(cat₁₁) ≥ 5`,
+  and `L_{≤5}(cat₁₁) ≥ 14` (643 MB proof, verified by checker v2 in 19 min).
+  The Lemma S test with 40 anchors per side timed out on the AND form after
+  2.3 h of solving; the OR form was stopped. Needs stronger valid constraints
+  or more anchors.
+* **`cat₁₅`: open.** "`L_{≤5}(cat₁₅) ≤ 16`?" timed out after 3 h. Lemma R
+  gives `≥ 16`, the construction `≤ 23`.
 * Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
   49); doubly redundant formulas (Proposition C).
 

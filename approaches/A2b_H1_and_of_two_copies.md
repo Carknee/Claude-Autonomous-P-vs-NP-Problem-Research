@@ -1,0 +1,95 @@
+# A2b — H1: the AND of two disjoint copies
+
+**Statement (H1).** For every non-constant Boolean function `g` and a copy
+`g'` of `g` on disjoint variables, `D(g ∧ g') = D(g) + 1`.
+(Equivalently, by De Morgan duality, `D(g ∨ g') = D(g) + 1`.)
+
+**Level:** conjecture with partial proof (Level 1). H1 is the exact
+(zero-slack) form of the KRW conjecture for the outer function `f = AND₂`.
+
+## 1. What is proved
+
+* `D(g ∧ g') ≤ D(g) + 1` — trivial.
+* `D(g ∧ g') ≥ D(g)` — restrict `y` to a 1-input of `g'`.
+* **Lemma 1** (`A2_krw_composition.md`): `L(g ∧ g') = 2 L(g)`, hence
+  `D(g ∧ g') ≥ 1 + ⌈log₂ L(g)⌉`. So **H1 holds for every `g` with
+  `D(g) = ⌈log₂ L(g)⌉`.**
+* Census: for `n ≤ 4`, every non-constant NPN class has
+  `D(g) − ⌈log₂ L(g)⌉ ∈ {0, 1}`; slack 1 for 1 class at n = 3 and 34 at n = 4.
+  So H1 for all `g` on ≤ 4 variables reduces to 35 finite checks.
+
+## 2. Computational evidence
+
+See `experiments/krw_composition/and_of_copies.py` and
+`results/and_of_copies_M4.json`, and the DRUP certificates in
+`results/certificates_h1_M4.json` (filled in as runs complete; see
+RESEARCH_STATE for the current status).
+
+Stress test on caterpillar functions
+`x₀ ∨ (x₁ ∧ (x₂ ∨ (x₃ ∧ …)))` (read-once, large depth/size slack):
+`experiments/krw_composition/caterpillar_h1.py`.
+
+## 3. Proof attempts (all incomplete — preserved deliberately)
+
+### Attempt 1 — restriction / path structure (partial result)
+
+Let `φ` be a formula of depth `d = D(g)` computing `G = g(x) ∧ g(y)`, if one
+exists. Call a node X-type / Y-type / M-type if its subtree has only `x`-leaves
+/ only `y`-leaves / both.
+
+**Claim A (proved).** For every `y* ∈ g⁻¹(1)` there is an `x`-leaf `ℓ` at
+depth exactly `d` in `φ` such that every sibling subtree along the
+root-to-`ℓ` path is non-constant under `y = y*`; in particular no such sibling
+is Y-type. Symmetrically for `x*` and a `y`-leaf.
+
+*Proof.* Under `y = y*`, `φ` computes `g`. Simplify constants bottom-up: a
+gate with a constant child becomes constant (absorbing value) or is replaced
+by its other child (identity value). Every Y-type subtree becomes constant.
+The depth of the simplified formula equals the maximum, over surviving
+`x`-leaves `ℓ`, of the number of gates on `path(ℓ)` whose sibling subtree is
+non-constant under `y*`. That depth is `≥ D(g) = d`, while every path in `φ`
+has length `≤ d`; so some `ℓ` has depth `d` and all its path-siblings are
+non-constant. ∎
+
+**Consequence.** If `ℓ_X`, `ℓ_Y` are leaves given by Claim A, both children of
+their lowest common ancestor are M-type. This constrains `φ` but does not yield
+a contradiction: nothing so far prevents mixed subtrees from serving both
+restrictions.
+
+**Where it stalls:** Claim A uses one restriction at a time. A contradiction
+needs an argument that a *single* restriction choice forces some full-depth
+path to lose a gate — e.g. a `y*` making an M-type sibling on every full-depth
+`x`-path constant. We found no reason such a `y*` must exist.
+
+### Attempt 2 — save the first bit of the KW protocol
+
+Simulate a depth-`d` protocol `Π` for `KW_G` on inputs `(x, y*)` / `(x', y*)`,
+choosing `y*` so that the first message is constant; the rest would be a
+depth-`(d−1)` protocol for `KW_g`. This needs a `y*` such that the first
+message's partition of `g⁻¹(1) × g⁻¹(1)` (or of Bob's set) contains a full
+row `g⁻¹(1) × {y*}` on one side. **Fails:** a partition of a product set need
+not contain any full row or column (e.g. a "Latin-square" partition), and
+nothing about `Π` forces one.
+
+### Attempt 3 — root case analysis
+
+If the root of `φ` is AND, `G = φ₀ ∧ φ₁` with `depth(φᵢ) ≤ d − 1`, `φᵢ ≥ G`. For
+every `x* ∈ g⁻¹(1)`, `uᵢ := φᵢ(x*, ·)` satisfies `u₀ ∧ u₁ = g` and `uᵢ ≠ g`
+(else `D(g) ≤ d − 1`), so each `uᵢ` is a strict superset of `g`, and the
+"witness" sets `{y ∈ g⁻¹(0) : uᵢ(y) = 1}` are non-empty and disjoint for
+`i = 0, 1`. The OR-root case gives the dual statement. **No contradiction
+derived:** these are exactly the properties of an optimal AND-rooted formula
+for `g` itself, so the product structure must be used more cleverly.
+
+## 4. Relation to known work (to be checked)
+
+* H1 is the exact form of KRW for `f = AND₂`. We did not find a reference
+  that proves or refutes it (quick search only; **not** a novelty claim).
+* arXiv:2611.36230 ("Solving one of many instances is almost as hard as
+  solving one") appears to study a closely related "choose one of two KW
+  instances" problem; it could not be read in session 1 (arxiv.org blocked).
+  It must be read before any further claim about H1.
+* Direct-sum questions for circuit *size* (e.g. whether computing `f` and
+  `g` on disjoint inputs needs `C(f) + C(g)` gates) are, to our knowledge,
+  subtle and largely open; this is only a heuristic analogy and the precise
+  references still need to be collected.

@@ -23,3 +23,4 @@
   m=4 g=0000011001110011 D=4 L=8 slack=1 -> H1 holds (UNSAT at d=D(g)) (84.2s)
   m=4 g=0000011011110000 D=4 L=8 slack=1 -> H1 holds (UNSAT at d=D(g)) (80.7s)
   m=4 g=0000011011110010 D=4 L=8 slack=1 -> H1 holds (UNSAT at d=D(g)) (61.3s)
+  m=4 g=0000011110110101 D=4 L=8 slack=1 -> H1 holds (UNSAT at d=D(g)) (71.2s)

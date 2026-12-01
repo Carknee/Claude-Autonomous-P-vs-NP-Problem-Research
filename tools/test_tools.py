@@ -112,6 +112,64 @@ def test_drup():
     print("DRUP checker: genuine certificate accepted, invalid proofs and malformed inputs rejected")
 
 
+def test_drup_deletions():
+    """Deletion support (checker version 2, session 2)."""
+    import random
+    chk = _checker()
+    cnf = os.path.join(TMP, "del.cnf")
+    prf = os.path.join(TMP, "del.drup")
+
+    def run(c, p):
+        with open(cnf, "w") as fh:
+            fh.write(c)
+        with open(prf, "w") as fh:
+            fh.write(p)
+        return subprocess.run([chk, cnf, prf], capture_output=True, text=True)
+    F = "p cnf 2 4\n1 2 0\n-1 2 0\n1 -2 0\n-1 -2 0\n"
+    assert "VERIFIED" in run(F, "2 0\n0\n").stdout
+    # after deleting (1 2), the lemma (2) is no longer RUP -> FAILED (deletion applied)
+    for dl in ("d 1 2 0\n", "d 2 1 0\n", "d 2 1 1 0\n"):
+        r = run(F, dl + "2 0\n0\n")
+        assert r.returncode != 0 and "FAILED" in r.stdout, (dl, r.stdout)
+    # deleting a clause that is not present is ignored
+    r = run(F, "d 1 -1 0\nd 2 0\n2 0\n0\n")
+    assert r.returncode == 0 and "VERIFIED" in r.stdout, r.stdout
+    # satisfiable formula: no sequence of deletions/lemmas yields VERIFIED
+    S = "p cnf 3 3\n1 2 0\n-1 3 0\n-2 -3 0\n"
+    for p in ("d 1 2 0\n0\n", "d 1 2 0\nd -1 3 0\n-3 0\n0\n", "d -2 -3 0\n3 0\n-3 0\n0\n"):
+        r = run(S, p)
+        assert "VERIFIED" not in r.stdout and r.returncode != 0, (p, r.stdout)
+    # randomized: v2 database is always a subset of v1's, so on mutated proofs
+    # "v2 VERIFIED" must imply "a deletion-free proof is VERIFIED" (checked with
+    # the same binary on the proof with deletions stripped)
+    from pysat.solvers import Solver
+    rng = random.Random(5)
+    agree = 0
+    for it in range(40):
+        nv = 8
+        clauses = [[rng.choice([1, -1]) * rng.randint(1, nv) for _ in range(3)] for _ in range(40)]
+        with Solver(name="cadical195", bootstrap_with=clauses, with_proof=True) as sv:
+            if sv.solve():
+                continue
+            proof = [l.strip() for l in sv.get_proof()]
+        body = "p cnf %d %d\n" % (nv, len(clauses)) + "".join(" ".join(map(str, c)) + " 0\n" for c in clauses)
+        for k in range(3):
+            pr = list(proof)
+            if k:     # mutate: drop a random non-deletion lemma
+                idx = [i for i, l in enumerate(pr) if not l.startswith("d")]
+                if idx:
+                    pr.pop(rng.choice(idx))
+            r2 = run(body, "\n".join(pr) + "\n")
+            r1 = run(body, "\n".join(l for l in pr if not l.startswith("d")) + "\n")
+            if "VERIFIED" in r2.stdout:
+                assert "VERIFIED" in r1.stdout, (it, k)
+            if k == 0:
+                assert "VERIFIED" in r2.stdout, (it, r2.stdout)
+            agree += 1
+    print("DRUP deletions: applied, order-insensitive, unmatched ignored, never VERIFIED on SAT inputs; "
+          "%d randomized proof checks consistent" % agree)
+
+
 def test_circuit_lower_bound_certificates():
     from certify import certify_circuit_lower_bound
     from circuit_sat import exists_circuit
@@ -181,6 +239,7 @@ def test_survival_encoding():
 if __name__ == "__main__":
     test_conventions()
     test_drup()
+    test_drup_deletions()
     test_depth_vs_closure()
     test_circuits_vs_brute()
     test_circuit_lower_bound_certificates()

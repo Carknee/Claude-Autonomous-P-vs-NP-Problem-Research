@@ -175,25 +175,25 @@ def first_line(msg):
 _CERT_CACHE = {}   # per-function hypothesis certificates (shared by the AND and OR forms)
 
 
-def do_case(name, timeout=3600, certify=True):
+def do_case(name, timeout=3600, certify=True, certify_hyp=True):
     g, m, d, ell, form = CASES[name][:5]
     limit = CASES[name][5] if len(CASES[name]) > 5 else None
     rec = {"case": name, "g_tt": format(g, "0%db" % (1 << m)), "m": m, "D": d, "ell": ell, "form": form,
            "anchor_limit": limit}
     t0 = time.time()
-    ckey = (g, m, d, ell, certify)
+    ckey = (g, m, d, ell, certify and certify_hyp)
     if ckey not in _CERT_CACHE:
         hyp = {}
         res, _, pts, _ = depth_at_most(g, m, d - 1)
         assert res is False
         res2, tree, _, _ = depth_at_most(g, m, d)
         assert res2 is True and eval_tree(tree, m, d) == g
-        if certify:
+        if certify and certify_hyp:
             ok, msg, _ = certify_unsat(depth_cnf(g, m, d - 1, pts)[0], name + "_D", "cadical195")
             hyp["D_lower_bound_certificate"] = {"verified": ok, "checker": first_line(msg)}
         r3, _, pts3 = sd_exists(g, m, d, ell - 1)
         assert r3 is False, "ell > L_<=D(g)"
-        if certify:
+        if certify and certify_hyp:
             ok, msg, _ = certify_unsat(sizedepth_cnf(g, m, d, ell - 1, pts3)[0], name + "_L", "cadical195")
             hyp["ell_certificate"] = {"claim": "L_<=%d(g) >= %d" % (d, ell), "verified": ok,
                                       "checker": first_line(msg)}
@@ -212,8 +212,11 @@ def do_case(name, timeout=3600, certify=True):
         rec["survival_certificate"] = {"verified": ok, "checker": first_line(msg),
                                        "clauses": len(extra), "proof_lines": plen}
     if res is False and certify:
-        certs = [rec.get(k, {}).get("verified") for k in
-                 ("D_lower_bound_certificate", "ell_certificate", "survival_certificate")]
+        keys = ("D_lower_bound_certificate", "ell_certificate", "survival_certificate") if certify_hyp \
+            else ("survival_certificate",)
+        if not certify_hyp:
+            rec["hypothesis_certificates"] = "certified separately (see results/*_hypotheses.json)"
+        certs = [rec.get(k, {}).get("verified") for k in keys]
         rec["all_certificates_verified"] = all(c is True for c in certs)
         if not rec["all_certificates_verified"]:
             rec["survival"] = "UNSAT (solver) but a certificate FAILED -- no claim"
@@ -403,9 +406,13 @@ def main():
         sys.exit(0 if control() else 1)
     args = sys.argv[1:]
     timeout = 3600.0
+    certify_hyp = True
     for x in list(args):
         if x.startswith("--timeout="):
             timeout = float(x.split("=", 1)[1])
+            args.remove(x)
+        elif x == "--no-hyp-cert":
+            certify_hyp = False
             args.remove(x)
     names = args or ["all"]
     if names == ["all"]:
@@ -415,7 +422,7 @@ def main():
     path = os.path.join(HERE, "results", "h1_survival.json")
     out = {r["case"]: r for r in json.load(open(path))} if os.path.exists(path) else {}
     for name in names:
-        rec = do_case(name, timeout=timeout)
+        rec = do_case(name, timeout=timeout, certify_hyp=certify_hyp)
         print(json.dumps({k: v for k, v in rec.items() if k != "g_tt"}), flush=True)
         out[name] = rec
         with open(path, "w") as fh:

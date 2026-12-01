@@ -1,0 +1,9 @@
+{
+ "D_lower_bound": {
+  "claim": "D(cat11) >= 5",
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (289051 lemmas checked, 279329 of 279329 deletions applied)",
+  "points": 76,
+  "proof_lines": 568405
+ }
+}

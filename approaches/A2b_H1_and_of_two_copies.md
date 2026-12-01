@@ -411,7 +411,7 @@ certified with the plain encoding in session 1; the point here is speed.)
 | 8 | 4 | = 8 | ≥ 9 (Lemma R; DRUP) | **Lemma 1′, SAT-free** |
 | 11 | 5 | 11 < 16 | **14** (13 UNSAT, 14 SAT) | **strictly slack**; Lemma S run in progress (22 variables) |
 | 12–14 | 5 | < 16 | ≥ r+1 (Lemma R); ≤ 16 (construction, r = 12) | open |
-| 15 | 5 | < 16 | ≥ 16 (Lemma R) | depth-tight or Lemma 1′; SAT check in progress |
+| 15 | 5 | < 16 | ≥ 16 (Lemma R); ≤ 23 (construction) | open: "≤ 16 leaves at depth 5?" timed out after 3 h (`results/caterpillar_ld_points_final.json`) |
 | 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |
 
 How the depths are established:

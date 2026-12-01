@@ -34,7 +34,8 @@ Computation* (2019).
   (non-uniform). `P ⊆ P/poly`. **Therefore `NP ⊄ P/poly` implies `P ≠ NP`.**
   (Karp–Lipton: if `NP ⊆ P/poly` then PH collapses to `Σ₂`.)
 * `NC¹` — polynomial-size, `O(log n)`-depth fan-in-2 circuits; equivalently
-  (non-uniformly) polynomial-size formulas (Spira). `NC¹ ⊆ L ⊆ P`.
+  (non-uniformly) polynomial-size formulas (Spira). Uniform (e.g.
+  DLOGTIME-uniform) `NC¹ ⊆ L ⊆ P`; non-uniform `NC¹ ⊆ L/poly`.
 * `AC⁰` — constant-depth, polynomial-size, unbounded fan-in AND/OR/NOT.
   `ACC⁰` adds MOD_m gates.
 
@@ -92,8 +93,9 @@ a protocol tree for `KW_f`.
 
 **KRW conjecture (Karchmer–Raz–Wigderson 1995), informal:**
 `D(f ∘ g) ≈ D(f) + D(g)`. KRW showed that (a suitable form of) it implies
-`P ⊄ NC¹` — a major open separation, *weaker* than but in the same spirit as
-P ≠ NP (it would not by itself resolve P vs NP).
+`P ⊄ NC¹` — a major open separation in the same spirit as P ≠ NP but
+logically independent of it as far as is known (neither implies the other);
+it would not resolve P vs NP.
 
 ## 6. Proof complexity (used in roadmap)
 

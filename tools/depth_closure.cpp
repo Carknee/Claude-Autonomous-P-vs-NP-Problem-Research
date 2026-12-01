@@ -3,7 +3,9 @@
 //   F_0 = { x_i, ~x_i },   F_{d+1} = F_d  U  { a&b, a|b : a, b in F_d }.
 // D(f) = least d with f in F_d.  (Formulas of depth <= d+1 have root AND/OR
 // with two subformulas of depth <= d; F_d is closed under padding since a&a=a.)
-// Output: "tt_hex depth" for every non-constant reachable function.
+// Output: "tt_hex depth" for every reachable function.  The constants 0 and 1
+// also appear (as x & ~x, x | ~x at depth 1); they are not De Morgan formulas
+// in our convention and callers must ignore them.
 // Usage: depth_closure n
 #include <cstdio>
 #include <cstdlib>

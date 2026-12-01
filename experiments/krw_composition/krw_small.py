@@ -7,10 +7,12 @@ their variables) we compute
 (the upper bound D(f o g) <= D(f) + D(g) always holds by substitution).
 
 Equivalences used to avoid redundant work (all depth-preserving):
-  * g: up to NPN (negating/permuting g's inputs acts on f o g by negating/
-       permuting variables in every block; negating g's output is absorbed by
-       replacing f with f(NOT y) -- we do NOT use this last reduction, so g
-       ranges over NPN representatives and f over all P-classes below).
+  * g: up to NPN.  Negating/permuting g's inputs negates/permutes variables
+       in every block of f o g (depth-preserving).  Negating g's output:
+       f o (NOT g) = f' o g with f'(y) = f(NOT y_1, ..., NOT y_k); since f is
+       NOT reduced under input negations (next item), f' is again in the
+       outer list (up to permutation / output negation), so f o (NOT g) is
+       covered by f' o g.
   * f: up to permutation of inputs (permutes blocks) and output negation
        (D(NOT F) = D(F) by De Morgan).  Input negations of f are NOT factored
        out (f(..,NOT y_j,..) o g mixes g and NOT g, which is a different function).

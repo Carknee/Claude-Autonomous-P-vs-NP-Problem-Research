@@ -37,9 +37,11 @@ against a class `C` if it is
 particular, under widely believed cryptographic assumptions, no natural proof
 shows `NP ⊄ P/poly`.
 
-Almost all known circuit lower bounds (AC⁰ via random restrictions,
-AC⁰[p] via approximation by polynomials, monotone via approximation, gate
-elimination for linear bounds) are natural or naturalizable.
+Razborov–Rudich showed that the known superpolynomial lower bounds for
+restricted classes (AC⁰ via random restrictions, AC⁰[p] via polynomial
+approximation, and others) are natural or naturalizable. (Linear lower bounds
+for general circuits, e.g. by gate elimination, are not what the barrier
+targets; we make no claim about their naturalness.)
 
 **What escapes it:** non-constructive properties, properties holding for only a
 tiny fraction of functions (non-large), or arguments specific to a single

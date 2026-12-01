@@ -7,7 +7,12 @@ Covers:
      functions, both bases);
   3. formula_sat (depth) vs the independent closure computation (all
      3-input functions);
-  4. DRUP checker: accepts a genuine certificate, rejects invalid proofs.
+  4. DRUP checker: accepts a genuine certificate, rejects invalid proofs and
+     malformed inputs (regressions for the session-1 adversarial review);
+  5. non-monotonicity of the circuit CNF in s (regression) and the full
+     lower-bound certificate C(MAJ3) >= 4;
+  6. formula depth vs closure on all 221 non-constant 4-input NPN classes
+     (pass --quick to skip).
 """
 import os
 import subprocess
@@ -85,7 +90,50 @@ def test_drup():
         fh.write("-2 0\n0\n")
     r = subprocess.run([chk, cnf, bad], capture_output=True, text=True)
     assert r.returncode != 0 and "FAILED" in r.stdout
-    print("DRUP checker: genuine certificate accepted, invalid proofs rejected")
+    # malformed inputs must give a PARSE ERROR, never VERIFIED
+    attacks = {
+        "satlib_percent": ("p cnf 1 1\n1 0\n%\n0\n", "0\n"),
+        "nonint_token": ("p cnf 2 2\n1 x 0\n2 0\n", "0\n"),
+        "split_clause_ok": ("p cnf 2 4\n1\n2 0\n-1 2 0\n1 -2 0\n-1 -2 0\n", "2 0\n0\n"),
+        "overflow": ("p cnf 2 1\n99999999999999999999 0\n", "0\n"),
+        "count_mismatch": ("p cnf 1 2\n1 0\n", "0\n"),
+        "unterminated": ("p cnf 2 2\n1 2 0\n-1\n", "0\n"),
+    }
+    for name, (c, pr) in attacks.items():
+        with open(cnf, "w") as fh:
+            fh.write(c)
+        with open(bad, "w") as fh:
+            fh.write(pr)
+        r = subprocess.run([chk, cnf, bad], capture_output=True, text=True)
+        if name == "split_clause_ok":  # genuinely UNSAT, clause split over lines
+            assert r.returncode == 0 and "VERIFIED" in r.stdout, (name, r.stdout)
+        else:
+            assert "VERIFIED" not in r.stdout and r.returncode != 0, (name, r.stdout)
+    print("DRUP checker: genuine certificate accepted, invalid proofs and malformed inputs rejected")
+
+
+def test_circuit_lower_bound_certificates():
+    from certify import certify_circuit_lower_bound
+    from circuit_sat import exists_circuit
+    # regression: 'exactly s gates' CNF is not monotone in s
+    pattern = [int(exists_circuit(xor_tt(3), 3, s, "B2")[0]) for s in range(1, 5)]
+    assert pattern == [0, 1, 0, 1], pattern
+    ok, msgs = certify_circuit_lower_bound(maj_tt(3), 3, 4, "B2")
+    assert ok, msgs
+    print("circuit CNF non-monotonicity reproduced; C_B2(MAJ3) >= 4 certified for every s < 4")
+
+
+def test_depth_vs_closure_n4():
+    exe = compile_tool("depth_closure")
+    out = subprocess.run([exe, "4"], capture_output=True, text=True).stdout
+    cl = {int(h, 16): int(d) for h, d in (l.split() for l in out.splitlines())}
+    reps, _ = npn_classes(4)
+    for f in reps:
+        if f in (0, mask(4)):
+            continue
+        D, _, _ = min_depth(f, 4)
+        assert D == cl[f], (f, D, cl[f])
+    print("formula_sat depth agrees with closure on all 221 non-constant 4-input NPN classes")
 
 
 if __name__ == "__main__":
@@ -93,4 +141,7 @@ if __name__ == "__main__":
     test_drup()
     test_depth_vs_closure()
     test_circuits_vs_brute()
+    test_circuit_lower_bound_certificates()
+    if "--quick" not in sys.argv:
+        test_depth_vs_closure_n4()
     print("ALL TESTS PASSED")

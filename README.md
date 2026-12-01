@@ -14,11 +14,14 @@ What the repository *does* contain is an AI-run (Claude Code) research
 programme that tries to make honest, checkable progress on questions related
 to P vs NP:
 
-* verified **exact computations** in small cases (minimum circuit size,
-  minimum formula depth/size), each checked by at least two independent
-  methods, and with machine-checkable UNSAT certificates for lower bounds;
+* **exact computations** in small cases (minimum circuit size, minimum formula
+  depth/size). The tools are validated against independent exhaustive
+  programs on all functions of ≤ 4 variables (≤ 3 for U₂ circuits); results
+  beyond that range come from the SAT method alone, with lower bounds backed
+  by DRUP certificates checked by our own small checker where stated;
 * experiments on the **KRW composition conjecture** (which would imply
-  P ⊄ NC¹ — a weaker separation than P ≠ NP);
+  P ⊄ NC¹ — a different major open separation; neither P ⊄ NC¹ nor P ≠ NP is
+  known to imply the other);
 * notes on the **foundations** and the **known barriers** (relativization,
   natural proofs, algebrization) that any resolution must overcome;
 * a record of **failed or negative results**, kept on purpose.

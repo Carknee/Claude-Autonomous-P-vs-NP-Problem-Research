@@ -10,7 +10,7 @@ of depth <= d computes F (modulo the correctness of the CNF generator, which
 is validated separately against an exhaustive closure computation for n <= 4).
 
 Usage:
-  python3 certify_lower_bounds.py h1 M      # H1 instances: D(g AND g') > D(g), slack classes, m <= M
+  python3 certify_lower_bounds.py h1 M      # H1 instances: D(g AND g') > D(g) and D(g OR g') > D(g), slack classes, m <= M
   python3 certify_lower_bounds.py cat RMIN RMAX
 """
 import json
@@ -56,10 +56,11 @@ def main():
                 Lg = formula_size_small(g, m)
                 if Dg == (Lg - 1).bit_length():
                     continue
-                F = compose(AND2, 2, g, m)
-                r = certify(F, 2 * m, Dg, "H1 m=%d g=%s" % (m, tt_str(g, m)))
-                print(r, flush=True)
-                out.append(r)
+                for name, top in (("AND", AND2), ("OR", OR2)):
+                    F = compose(top, 2, g, m)
+                    r = certify(F, 2 * m, Dg, "H1 %s m=%d g=%s" % (name, m, tt_str(g, m)))
+                    print(r, flush=True)
+                    out.append(r)
         fn = "certificates_h1_M%d.json" % M
     elif mode == "cat":
         sys.path.insert(0, HERE)

@@ -2,7 +2,8 @@
 
 **Statement (H1).** For every non-constant Boolean function `g` and a copy
 `g'` of `g` on disjoint variables, `D(g ∧ g') = D(g) + 1`.
-(Equivalently, by De Morgan duality, `D(g ∨ g') = D(g) + 1`.)
+(Equivalently, by De Morgan duality, `D(g ∨ g') = D(g) + 1` for every `g` —
+as statements over all `g`; per NPN representative both forms must be checked.)
 
 **Level:** conjecture with partial proof (Level 1). H1 is the exact
 (zero-slack) form of the KRW conjecture for the outer function `f = AND₂`.
@@ -15,8 +16,11 @@
   `D(g ∧ g') ≥ 1 + ⌈log₂ L(g)⌉`. So **H1 holds for every `g` with
   `D(g) = ⌈log₂ L(g)⌉`.**
 * Census: for `n ≤ 4`, every non-constant NPN class has
-  `D(g) − ⌈log₂ L(g)⌉ ∈ {0, 1}`; slack 1 for 1 class at n = 3 and 34 at n = 4.
-  So H1 for all `g` on ≤ 4 variables reduces to 35 finite checks.
+  `D(g) − ⌈log₂ L(g)⌉ ∈ {0, 1}`; slack 1 for 34 classes (33 depending on all 4
+  variables, plus the 3-variable class `00010110`). For a fixed NPN
+  representative `g`, `g ∧ g'` and `g ∨ g'` are different instances (output
+  negation of `g` is inside its NPN class), so H1 for all `g` on ≤ 4
+  variables reduces to 68 finite checks (34 classes × {AND, OR}).
 
 ## 2. Computational evidence
 

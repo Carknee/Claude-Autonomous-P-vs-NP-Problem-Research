@@ -83,9 +83,10 @@ is a copy of `g` on fresh variables. Hence **H1 holds for every `g` with
 
 **Depth/size slack census** (two independent closure programs):
 `D(f) − ⌈log₂ L(f)⌉ ∈ {0, 1}` for every non-constant NPN class with n ≤ 4;
-slack 1 occurs for 1 class at n = 3 (truth table `00010110`, D = 4, L = 8) and
-34 classes at n = 4 (listed by `experiments/krw_composition/and_of_copies.py`).
-These are the only candidates for counterexamples to H1 with m ≤ 4.
+slack 1 occurs for 34 NPN classes of 4-input functions: 33 depend on all 4
+variables and 1 is the 3-variable class `00010110` (EXACT-1 of 3 bits,
+D = 4, L = 8). These 34 classes (each in the AND and the OR form) are the only
+candidates for counterexamples to H1 with m ≤ 4.
 
 ## 7. Barrier check
 
@@ -100,7 +101,7 @@ These are the only candidates for counterexamples to H1 with m ≤ 4.
 
 1. Complete k, m ≤ 3 sweep (9-variable compositions; expect timeouts at
    depth ≥ 7 — to be reported as unknown).
-2. Run H1 on the 35 slack classes (8-variable instances).
+2. Run H1 on the 34 slack classes, AND and OR forms (≤ 8-variable instances).
 3. For every δ > 0 case: certify the lower bound `D(f∘g) ≥ D(f)+D(g)−δ` with a
    DRUP proof; explain the defect structurally.
 4. Formula-size analogue `L(f∘g)` vs `L(f)L(g)`.

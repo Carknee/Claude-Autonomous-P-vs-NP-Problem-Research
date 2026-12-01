@@ -50,7 +50,7 @@ strategies.
 
 * KRW sweep k=2 (outer) × m=3 (inner): running (see §9).
 * H1: `D(g ∧ g') = D(g) + 1` for disjoint copies — reduced (Lemma 1 in
-  `approaches/A2_krw_composition.md`) to the 35 "depth-slack" NPN classes
+  `approaches/A2_krw_composition.md`) to the 34 "depth-slack" NPN classes
   with m ≤ 4 (D(g) > ⌈log₂ L(g)⌉); test queued.
 * n=4 U₂ exact table: running.
 * Brute-force n=4 B₂ up to 7 gates (completes the independent cross-check): running.
@@ -96,7 +96,7 @@ here with the reason)
 
 ## 11. Next recommended actions
 
-1. Finish k,m ≤ 3 KRW table; run H1 on the 35 slack classes.
+1. Finish k,m ≤ 3 KRW table; run H1 (AND and OR forms) on the 34 slack classes.
 2. Certify every claimed lower bound (UNSAT) with DRUP and the checker.
 3. Exact formula-size SAT tool → test `L(f∘g)` vs `L(f)L(g)`.
 4. Adversarial review of encodings and claims by an independent agent.

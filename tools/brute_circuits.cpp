@@ -13,7 +13,13 @@
 //      (j_i,k_i,op_i) < (j_{i+1},k_{i+1},op_{i+1}) lexicographically.  Proof of
 //      soundness: order the gates greedily, always placing the available gate
 //      with lexicographically least (j,k,op); a later gate not reading the
-//      previous one was available at the previous step with identical labels.
+//      previous one was available at the previous step with identical labels,
+//      so its label is >= the label chosen there.  Strictness: equal labels
+//      would mean two gates with the same inputs and the same operation, i.e.
+//      two nodes computing the same function, which pruning (1) excludes (a
+//      minimum circuit never contains two equal node functions).  The greedy
+//      order exists for every circuit, hence every minimum circuit is
+//      enumerated in at least one canonical order.
 //
 // Output: lines "g size" for every g with size <= S (hex truth table).
 //

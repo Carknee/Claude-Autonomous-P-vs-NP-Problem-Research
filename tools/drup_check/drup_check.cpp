@@ -136,50 +136,92 @@ static bool rup(const vector<int>& c) {
     return confl;
 }
 
-static bool read_clause_line(const string& line, vector<int>& out, bool& is_del) {
-    out.clear(); is_del = false;
-    istringstream ss(line);
-    string tok;
-    bool any = false;
-    while (ss >> tok) {
-        if (tok == "d") { is_del = true; continue; }
-        if (tok == "c" || tok == "p") return false;
-        int x = atoi(tok.c_str());
-        any = true;
-        if (x == 0) return true;
-        ensure_var(abs(x));
-        out.push_back(x);
-    }
-    return any;
+// ---- strict parsing (revised after adversarial review, session 1) ----
+// Both files are read as token streams; clauses may span lines.  Any token
+// that is not a decimal integer in range (or 'd' at the start of a proof
+// clause) is a PARSE ERROR (exit code 2, never "VERIFIED").  CNF: comment
+// lines start with 'c'; exactly one header "p cnf V C"; literals must satisfy
+// 1 <= |lit| <= V; the number of clauses must equal C; a clause left open at
+// end of file is an error.
+
+static void parse_error(const char* what, const string& tok) {
+    printf("PARSE ERROR: %s (token '%s')\n", what, tok.c_str());
+    exit(2);
+}
+
+static bool parse_int(const string& tok, long& out) {
+    if (tok.empty() || tok.size() > 11) return false;
+    size_t i = (tok[0] == '-') ? 1 : 0;
+    if (i == tok.size()) return false;
+    for (size_t k = i; k < tok.size(); k++) if (tok[k] < '0' || tok[k] > '9') return false;
+    out = strtol(tok.c_str(), nullptr, 10);
+    return labs(out) < (1L << 30);
 }
 
 int main(int argc, char** argv) {
     if (argc < 3) { fprintf(stderr, "usage: %s formula.cnf proof.drat\n", argv[0]); return 2; }
     ensure_var(1);
     ifstream cnf(argv[1]);
-    string line;
+    if (!cnf) parse_error("cannot open CNF", argv[1]);
+    string line, tok;
     vector<int> c; bool del;
-    long ncl = 0;
+    long ncl = 0, hv = -1, hc = -1;
+    vector<int> cur;
     while (getline(cnf, line)) {
-        if (line.empty() || line[0] == 'c' || line[0] == 'p') continue;
-        if (read_clause_line(line, c, del)) { add_clause(c); ncl++; }
+        size_t p = line.find_first_not_of(" \t\r");
+        if (p == string::npos) continue;
+        if (line[p] == 'c') continue;
+        istringstream ss(line);
+        if (line[p] == 'p') {
+            string a, b, v, cc, extra;
+            ss >> a >> b >> v >> cc;
+            long lv, lc;
+            if (hv >= 0 || b != "cnf" || !parse_int(v, lv) || !parse_int(cc, lc) || lv < 0 || lc < 0 || (ss >> extra))
+                parse_error("bad or duplicate header", line);
+            hv = lv; hc = lc; ensure_var(hv > 0 ? hv : 1);
+            continue;
+        }
+        if (hv < 0) parse_error("clause before header", line);
+        while (ss >> tok) {
+            long x;
+            if (!parse_int(tok, x)) parse_error("non-integer token in CNF", tok);
+            if (x == 0) { add_clause(cur); cur.clear(); ncl++; continue; }
+            if (labs(x) > hv) parse_error("literal exceeds declared variable count", tok);
+            cur.push_back((int)x);
+        }
     }
+    if (hv < 0) parse_error("missing header", "");
+    if (!cur.empty()) parse_error("unterminated clause at end of CNF", "");
+    if (ncl != hc) parse_error("clause count differs from header", to_string(ncl));
     // top-level propagation of the original formula (add_clause already propagates units)
     if (!top_conflict && propagate()) top_conflict = true;
     fprintf(stderr, "read %ld clauses, %d vars\n", ncl, nvars);
     ifstream prf(argv[2]);
+    if (!prf) parse_error("cannot open proof", argv[2]);
     long nl = 0, nd = 0;
-    while (getline(prf, line)) {
-        if (top_conflict) break;
-        if (!read_clause_line(line, c, del)) continue;
-        if (del) { nd++; continue; }
-        nl++;
-        if (!rup(c)) {
-            printf("FAILED: lemma %ld is not RUP\n", nl);
-            return 1;
+    c.clear(); del = false;
+    bool started = false;
+    while (!top_conflict && (prf >> tok)) {
+        if (tok == "d") {
+            if (started) parse_error("'d' inside a proof clause", tok);
+            del = true; started = true; continue;
         }
-        add_clause(c);
+        long x;
+        if (!parse_int(tok, x)) parse_error("non-integer token in proof", tok);
+        if (x != 0) { ensure_var((int)labs(x)); c.push_back((int)x); started = true; continue; }
+        // end of a proof clause
+        if (del) { nd++; }
+        else {
+            nl++;
+            if (!rup(c)) {
+                printf("FAILED: lemma %ld is not RUP\n", nl);
+                return 1;
+            }
+            add_clause(c);
+        }
+        c.clear(); del = false; started = false;
     }
+    if (!top_conflict && started) parse_error("unterminated clause at end of proof", "");
     if (top_conflict) {
         printf("VERIFIED: formula is unsatisfiable (%ld lemmas checked, %ld deletions ignored)\n", nl, nd);
         return 0;

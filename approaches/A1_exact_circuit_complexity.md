@@ -42,6 +42,15 @@ evidence for both the upper bound (an explicit circuit) and the lower bound
     inputs/outputs, so negations can be pushed to the output without changing
     the gate count;
   * symmetry restriction: no dead gates (sound for the minimum).
+  * **Non-monotonicity caveat (found by the session-1 adversarial review):**
+    the CNF says "exactly s gates, output last, no other dead gates", which is
+    *not* monotone in s (XOR₃ over B₂: SAT at s = 2, UNSAT at s = 3). The exact
+    size is correct only because sizes are scanned upward; a lower bound
+    `C(f) ≥ s₀` needs UNSAT (and certificates) for *every* s < s₀. Never use
+    bisection or a downward scan with this encoding.
+  * Convention: constants and literals (including `¬xᵢ`) have size 0
+    (`trivial_size`), as in Knuth's cost convention; in a strict B₂ model `¬xᵢ`
+    would cost 1 gate.
 * `tools/brute_circuits.cpp` — independent exhaustive enumeration (no SAT, no
   shared code) with two pruning rules whose soundness is proved in the file
   header (no duplicate node functions; canonical greedy topological order).
@@ -57,9 +66,9 @@ All results reproducible with the scripts in `experiments/circuit_size/`.
 |---|---|---|
 | `C_{B₂}(XOR_n) = n − 1`, n = 2..5 | SAT (upper bound by explicit circuit; lower bound trivial: n essential variables need ≥ n−1 binary gates) | Verified (trivial facts — sanity check) |
 | `C_{U₂}(XOR_n) = 3(n−1)`, n = 2,3,4 | SAT; reproduces Schnorr's theorem on these sizes | Verified computationally (known theorem) |
-| `C_{B₂}(MAJ₃) = C_{U₂}(MAJ₃) = 4` | SAT + DRUP certificate for the size-3 UNSAT instance | Verified |
+| `C_{B₂}(MAJ₃) = C_{U₂}(MAJ₃) = 4` | Explicit 4-gate circuit; DRUP certificates for **every** s = 1, 2, 3 (`certify_circuit_lower_bound`; needed because the exactly-s CNF is not monotone in s); U₂ ≥ B₂ | Verified (certified; also agrees with brute force) |
 | n = 3: all 14 NPN classes, both bases | SAT and brute force agree on all 14 (B₂ distribution {0:2,1:2,2:5,3:3,4:2}; U₂ {0:2,1:1,2:2,3:2,4:4,5:1,6:2}) | Verified (two independent methods) |
-| n = 4, B₂: all 222 NPN classes | SAT distribution {0:2, 1:2, 2:5, 3:20, 4:34, 5:75, 6:72, 7:12}; maximum 7 | Agrees with brute force on every class for sizes ≤ 6 (and size-7 classes are > 6 by brute force); first six counts match the published partial table; maximum 7 matches Knuth |
+| n = 4, B₂: all 222 NPN classes | SAT distribution {0:2, 1:2, 2:5, 3:20, 4:34, 5:75, 6:72, 7:12}; maximum 7. Expanded by orbit sizes to all 65536 functions: {0:10, 1:60, 2:456, 3:2474, 4:10624, 5:24184, 6:25008, 7:2720} | Agrees with brute force on every class for sizes ≤ 6 (size-7 classes are > 6 by brute force); first six class counts match the published partial table (Soeken et al.); the per-function counts match Knuth's TAOCP 7.1.2 counts *as recalled from memory by the reviewer agent* — to be checked against the book |
 | n = 4, U₂ | see `experiments/circuit_size/results/` (running at time of writing; see RESEARCH_STATE) | In progress |
 
 ## 6. Next steps

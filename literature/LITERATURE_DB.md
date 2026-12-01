@@ -69,7 +69,8 @@ were blocked by the environment's network policy; web search worked.
 | K8 | S. de Rezende, O. Meir, J. Nordström, T. Pitassi, R. Robere, "KRW composition theorems via lifting", FOCS 2020 | Monotone KRW for some inner functions | Context | WS (search hit arXiv 2007.02740) |
 | K9 | O. Meir, "Toward better depth lower bounds: a KRW-like theorem for strong composition", FOCS 2023; arXiv:2306.00615; SIAM J. Comput. (DOI 10.1137/23M158615X) | KRW variant for "strong composition"; isolates the direct-sum obstacle | Most recent framing of A2 | WS |
 | K10 | N. Chukhin, A. S. Kulikov, I. Mihajlin, "Toward better depth lower bounds: strong composition of XOR and a random function", STACS 2025; arXiv:2410.10189 | Strong composition results | Most recent | WS |
-| K11 | V. M. Khrapchenko, Mat. Zametki 9(1), 1971 | L(XOR_n) ≥ n² | Used to sanity-check D(XOR₃) = 4 | BK |
+| K11 | V. M. Khrapchenko, Mat. Zametki 9(1), 1971 | L(f) ≥ \|E(A,B)\|²/(\|A\|\|B\|); L(XOR_n) ≥ n² | Implemented in `tools/khrapchenko.py`; gives D(XOR₆) ≥ 6 rigorously (settles the XOR₂∘XOR₃ composition case where SAT times out) | BK |
+| K13 | arXiv:2611.36230, "Solving One of Many Instances Is Almost as Hard as Solving One" (authors not retrieved) | Search snippet: "for two instances, the formula depth can decrease by at most log n + O(1)" | Possibly closely related to H1 / KW games of AND/OR compositions. **Content NOT read** (arxiv.org blocked; title/claim known only from a search-engine snippet). Must be read before any novelty claim about H1 | unverified |
 | K12 | P. M. Spira, 1971 | D(f) = O(log L(f)) | Depth/size relation | BK |
 
 ## Exact synthesis / computational circuit complexity

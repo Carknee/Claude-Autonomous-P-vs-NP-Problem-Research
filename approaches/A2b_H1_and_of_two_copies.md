@@ -409,9 +409,9 @@ certified with the plain encoding in session 1; the point here is speed.)
 | 4 | 3 | = | 4 | m ≤ 4 results (DRUP) |
 | 7 | 4 | 7 < 8 | **8** (SAT; ≥ 8 by Lemma R) | depth-tight: Lemma T′ + DRUP, and Lemma S + DRUP |
 | 8 | 4 | = 8 | ≥ 9 (Lemma R; DRUP) | **Lemma 1′, SAT-free** |
-| 11 | 5 | 11 < 16 | **14** (13 UNSAT, 14 SAT) | **strictly slack**; Lemma S run in progress (22 variables) |
+| 11 | 5 | 11 < 16 | **14** (13 UNSAT with a 643 MB DRUP proof; 14 SAT) | **strictly slack; open.** Lemma S with 40 anchors per side timed out on the AND form after 2.3 h of solving (`results/log_h1_survival_cat11_final.txt`); OR form not run (stopped to free CPU) |
 | 12–14 | 5 | < 16 | ≥ r+1 (Lemma R); ≤ 16 (construction, r = 12) | open |
-| 15 | 5 | < 16 | ≥ 16 (Lemma R) | depth-tight or Lemma 1′; SAT check in progress |
+| 15 | 5 | < 16 | ≥ 16 (Lemma R); ≤ 23 (construction) | open: "≤ 16 leaves at depth 5?" timed out after 3 h (`results/caterpillar_ld_points_final.json`) |
 | 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |
 
 How the depths are established:
@@ -424,6 +424,36 @@ How the depths are established:
 The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
 Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
 in the literature DB; not verified by us), this family is finite.
+
+**Theorem-level summary (session 2): H1 holds, in both forms, for every
+Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
+
+The cases:
+* **`D ≤ 2` or no slack:** a slack function with `D ≤ 2` cannot exist, and
+  without slack Lemma 1′ applies.
+* **`D = 3` with slack:** this forces `≤ 4` leaves, hence `≤ 4` variables.
+  Lemma 1 and the 64 plain DRUP certificates of session 1 cover these.
+* **`D = 4` with slack, `≤ 4` essential variables:** the same session-1
+  evidence.
+* **`D = 4` with slack, exactly 5 essential variables:** the 5-variable census
+  (`tools/slack5_census.cpp`, exhaustive) and, for each of its 363 classes
+  and both forms, Lemma S plus three DRUP certificates.
+  * The certificates cover: `D(g) ≥ 4`; `ℓ = L_{≤4}(g)` as a lower bound; and
+    UNSAT of the survival CNF for `G`.
+  * Data: `results/h1_census5_final.json`. 86 of the 726 instances are
+    strictly slack.
+  * Mean survival solve 7.8 s, maximum 155 s.
+
+What it rests on:
+* the elementary Lemmas 1, 1′ and S (Lemma S was reviewed by an AI agent);
+* the census enumerator (cross-checked against the closure data at n = 4,
+  and against an independent 64-bit build at n = 5);
+* the CNF generators (exactness-tested against simulators);
+* the DRUP checker (v1 and v2, both reviewed).
+
+It does **not** use Lemma T or T′. It is a finite statement, verified by
+machine apart from the short written lemmas; it has not been formalised in a
+proof assistant and has not been reviewed by a human expert.
 
 **Observation (finiteness for bounded depth).** If `L_{≤D}(g) > 2^{D−1}`,
 H1 holds by Lemma 1′. Otherwise `g` has a formula with `≤ 2^{D−1}` leaves,
@@ -439,14 +469,32 @@ hence `≤ 4` variables, which the m ≤ 4 results cover.
 For `D₀ = 4` the check covers functions with `k ≤ 8` essential variables and
 depth-4 formulas with `≤ 8` leaves:
 * `k ≤ 4`: done (m ≤ 4 results).
-* `k = 5`: the census below.
+* `k = 5`: **done** (below). All 726 instances (363 classes × 2 forms) are
+  UNSAT under Lemma S, and every certificate is verified.
 * `k = 8`: exactly the read-once functions whose read-once depth is 4. They
   are depth-tight, so Lemma T′ applies.
-* `k = 6, 7`: formulas with one or two repeated reads.
+* `k = 6`: exhaustive census done (`tools/slack_census64.cpp`, a 64-bit
+  variant that reproduces the n = 5 census exactly). It finds 8,712,476
+  depth-≤3 functions; 34,193,408 full-support functions with `D = 4` and
+  `L_{≤4} ≤ 8`; **716 NPN classes**: 656 with `L_{≤4} = 8`, 54 with
+  `L_{≤4} = 7` and 6 with `L_{≤4} = 6`. Class list:
+  `results/slack6_census.txt`. H1 check: `h1_census.py` (in progress).
+* `k = 7`: formulas with one repeated read (8 leaves), or read-once with
+  7 leaves. Not done: exact NPN reduction on 7 variables is much more
+  expensive.
+* `k = 8`: **done** (`h1_readonce8.py`, `results/h1_readonce8_final.json`).
+  There are 261 alternating trees with 8 leaves (the series-parallel count),
+  and 133 of them have read-once depth exactly 4. For every one of the
+  133 classes and both forms:
+  * `D(g) ≥ 4` is DRUP-certified;
+  * the Lemma T′ structured CNF is UNSAT, with a verified DRUP certificate;
+  * the Lemma S survival CNF (`ℓ = 8`) is also UNSAT. This is a solver answer
+    only, but it is independent of Lemma T′.
 
-The enumeration for `k ≥ 6` needs NPN reduction on 6–8 variables; it is
-feasible in principle but not done. For `D₀ = 5` (up to 16 essential
-variables) it is out of reach.
+  So the certified evidence for `k = 8` relies on Lemma T′, which was
+  AI-reviewed; Lemma S gives an uncertified cross-check.
+
+For `D₀ = 5` (up to 16 essential variables) the check is out of reach.
 
 ## 4. Relation to known work (to be checked)
 

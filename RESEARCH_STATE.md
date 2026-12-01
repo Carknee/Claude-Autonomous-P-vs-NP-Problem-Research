@@ -1,6 +1,6 @@
 # RESEARCH_STATE
 
-_Last updated: 2026-12-01, end of session 1 (no runs in progress)._
+_Last updated: 2026-12-01, session 2 (in progress; see §9 for running jobs)._
 
 ## 0. One-paragraph summary
 
@@ -16,6 +16,13 @@ counting proofs, a new structural lemma (Lemma T) for the tight case, and H1
 settled for every function on ≤ 4 variables (both forms); plus a combinatorial
 reformulation of "cross" hard cores. The KRW defect search found defect 0 for
 all 116 compositions with k, m ≤ 3 tested (solver results, not certified).
+**Session 2** went beyond the tight case: Lemma T′ (hypothesis on
+`L_{≤D}(g)` instead of `L(g)`), Lemma R (read-once lower bound for
+caterpillars/AND-OR paths) and Lemma S (survival constraints, valid for every
+`g`), all reviewed by an independent AI agent (no serious findings). New
+consequences: H1 for the caterpillars `cat₇`, `cat₈`, `cat₁₆` (the latter two
+SAT-free), and an exhaustive census of the 363 slack NPN classes of
+5-variable functions with `D = 4`, whose H1 check is running (see §9).
 
 ## 1. Objectives
 
@@ -60,14 +67,27 @@ k or m = 4).
 | **H1 DRUP certificates** | `results/certificates_h1_M4.json` | **64/64 VERIFIED** (all D ≤ 4 slack instances, both forms); only the 4 D=5 instances lack certificates |
 | **Lemma T** (tight case `L(g) = 2^{D−1}`; proof in A2b) | `lemma_t_check.py`, `results/lemma_t_check.json`, `agents/review_lemma_T.md` | Proves 13 instances by a human-readable argument + closure tables: 12 (10 with D=4, 2 with D=3) confirm DRUP results independently; **1 new: H1 OR form for the D=5 class g1**. Proof passed independent adversarial review |
 | Adversarial review + responses | `agents/` | 3 serious/moderate + 10 minor findings, all addressed |
+| **Session 2:** size-under-depth SAT tool `L_{≤d}` | `tools/formula_sizedepth_sat.py`, `tools/validation/` | 904 n=3 pairs + 900 n=4 boundaries vs closure: 0 mismatches; reviewer's own DP agrees |
+| **Lemma T′, Lemma R, Lemma S** (A2b, "Session 2") | `agents/review_session2_adversarial.md` | Written proofs; AI review: correct (no serious findings; 1 moderate + 8 minor, all addressed) |
+| Lemma S refutations: 6 strictly slack m ≤ 4 classes × 2 forms; `cat₇` both forms | `h1_survival.py`, `results/h1_survival.json` | All UNSAT with verified DRUP; reviewer reproduced all 14 with an independent encoding |
+| Caterpillars | `caterpillar_*.py`, `results/caterpillar_*.json`, `h1_structured.json` | `D(cat_r)` for r ≤ 16 (= 5 for 11 ≤ r ≤ 16); H1 for `cat₇` (Lemma S/T′ + DRUP), `cat₈` and `cat₁₆` (Lemma R + Lemma 1′, no SAT); `L_{≤5}(cat₁₁) = 14` (strictly slack) |
+| 5-variable slack census (D = 4) | `tools/slack5_census.cpp`, `results/slack5_census.txt` | Exhaustive: 363 NPN classes (320 depth-tight, 43 strictly slack); cross-checked at n = 4 against the closure data |
+| DRUP checker v2 (deletions applied) | `tools/drup_check/`, `test_tools.py` | Sound by subset argument; ≈ 3× faster; new deletion tests + old attack tests pass |
 
 ## 5. Active investigations
 
-* H1 for the two D=5 slack classes (`g1 = 0001011001101001`, weight ∈ {0,2};
-  `g2 = 0001011011101001`), AND and OR forms, with the sound 16/16 leaf-split
-  constraint (`h1_depth5_cases.py`).
-* Cross hard cores (`h1_cross_core.py`): 64/68 instances done, cross suffices
-  in 49.
+* **H1 census for 5-variable functions with D = 4** (`h1_census5.py`, two
+  shards): Lemma S + DRUP for all 726 instances (363 classes × 2 forms).
+  If all are UNSAT, H1 holds for every function on ≤ 5 variables with
+  `D(g) ≤ 4` (A2b explains why the census covers all other cases).
+* **`cat₁₁` (strictly slack, 22 variables in `G`)**: Lemma S test with 40
+  anchors per side (`h1_survival.py --no-hyp-cert cat11_AND cat11_OR`);
+  hypotheses `D(cat₁₁) ≥ 5` (certified) and `L_{≤5}(cat₁₁) ≥ 14` (643 MB
+  proof, being checked with checker v2) in `results/cat11_hypotheses.json`.
+* `L_{≤5}(cat₁₅) ≤ 16?` (`cat_ld_point.py 15 5 16`): decides whether `cat₁₅` is
+  depth-tight or settled by Lemma 1′.
+* Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
+  49); doubly redundant formulas (Proposition C).
 
 ## 6. Failed approaches / negative results
 
@@ -98,6 +118,16 @@ k or m = 4).
 * **Claim A (partial structure):** any depth-`D(g)` formula for `g ∧ g'`
   would contain, for each restriction, a full-depth leaf whose path-siblings
   all survive the restriction.
+* **Lemma T′ (session 2):** Lemma T with hypothesis `L_{≤D}(g) ≥ 2^{D−1}`
+  (strictly more general beyond m ≤ 4: `cat₇` has `L = 7`, `L_{≤4} = 8`).
+* **Lemma R (session 2):** every `r`-leaf formula for the caterpillar `cat_r`
+  has depth `r − 1`; hence `L_{≤d}(cat_r) ≥ r + 1` for `d < r − 1`, and H1
+  holds (Lemma 1′) for `cat_{2^k}` whenever `D(cat_{2^k}) = k + 1`
+  (true for k = 2, 3, 4).
+* **Lemma S (session 2):** for any `g`, any depth-`D(g)` formula for `g ∧ g'`
+  has both root children mixed and, at every anchor, ≥ `L_{≤D}(g)` leaves that
+  survive constant propagation. Encoded exactly in SAT; ≈ 10× faster than the
+  plain encoding on the strictly slack m ≤ 4 classes.
 * **Proposition C:** the cross `C(a,a)` forces depth `> d` iff `g` has no
   depth-`d` "doubly redundant" formula (two disjoint leaf sets, each
   sufficient when the other is frozen at `a`).

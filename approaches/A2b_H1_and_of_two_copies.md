@@ -36,8 +36,9 @@ for each, a CEGAR point set on which no depth-D(g) formula agrees with `g ∘ g'
 a DRUP refutation of that CNF, and a `VERIFIED` verdict from our independent
 checker. Together with Lemma 1 for the 187 non-slack classes, **H1 is verified
 for every g on ≤ 4 variables except the two D(g) = 5 classes**
-(`g1 = 0001011001101001`, `g2 = 0001011011101001`), which remain open (1 h runs
-with an extra sound constraint timed out). Trust base: the CNF generator
+(`g1 = 0001011001101001`, `g2 = 0001011011101001`); these four instances
+timed out with the plain encoding and were settled later (Lemma T and the
+structured encoding, §3). Trust base: the CNF generator
 (validated against the closure program on all n ≤ 4 functions, but not
 formally verified) and the ~250-line checker.
 
@@ -234,6 +235,122 @@ So "the cross forces `D(g)+1`" means exactly: `g` has no *doubly redundant*
 depth-`D(g)` formula (two disjoint leaf sets, each sufficient on its own when
 the other is frozen at `a`). This is a clean combinatorial property of `g`
 that might be provable for structured families; not pursued further yet.
+
+### Session 2 — beyond tightness: Lemmas T′, R, S
+
+Notation: `L_{≤d}(g)` = least number of leaves of a depth-`≤ d` formula for `g`
+(∞ if `d < D(g)`). New tool `tools/formula_sizedepth_sat.py` computes it by
+SAT + CEGAR; validated against the exhaustive closure `size_depth_closure`
+on all 904 (function, depth) pairs with n = 3 and 900 boundary checks
+(`L−1` UNSAT, `L` SAT) on random n = 4 functions: 0 mismatches.
+
+**Lemma T′ (depth-tight version of Lemma T).** Let `g` be non-constant,
+`D = D(g)`, and `L_{≤D}(g) ≥ 2^{D−1}`. Then every depth-`≤ D` formula for
+`G = g(x) ∧ g(y)` satisfies conditions (a)–(d) above (with `2^{D−1}` leaves per
+side), and if `g` has no decomposition `g = u₁ ∧ u₂` with
+`L_{≤D−1}(u₁) + L_{≤D−1}(u₂) ≤ 2^{D−1}`, then `D(G) = D + 1`. Dually for OR.
+(If `L_{≤D}(g) > 2^{D−1}`, no depth-`D` formula for `G` exists at all, by
+Lemma 1′, and the statement is vacuous.)
+
+*Proof.* Lemma T uses `L(g)` only through two facts, and both hold for
+`L_{≤D}(g)`. (i) Restricting `y = y* ∈ S` turns `φ` into a formula of depth
+`≤ D` for `g` whose leaves are among the x-leaves of `φ`; so `φ` has
+`≥ L_{≤D}(g) ≥ 2^{D−1}` x-leaves, and likewise y-leaves. Since `φ` has
+`≤ 2^D` leaves, it is the complete tree of depth `D` with exactly `2^{D−1}`
+leaves per side (and `L_{≤D}(g) = 2^{D−1}`). (ii) The simplified restriction
+still has `≥ L_{≤D}(g) = 2^{D−1}` leaves, i.e. *all* x-leaves survive. This is
+the no-absorption property, so the x-skeleton is the same for every
+`y* ∈ S`. From there the proof of Lemma T goes through verbatim with
+`2^{D−1}` in place of `L(g)`: both root children mixed, `uᵢ` constant on `S`,
+the OR root excluded, and the decomposition `g = u₁ ∧ u₂` with leaf counts
+summing to `2^{D−1}`. ∎
+
+Lemma T is the special case `L(g) = 2^{D−1}` (as `L_{≤D}(g) ≥ L(g)`). For
+m ≤ 4 nothing changes (all slack classes have `L_{≤D} = L`), but beyond that
+it is strictly more general: `cat₇` has `L = 7` but `L_{≤4} = 8` (below).
+*Not yet independently reviewed* (the change is small, but it is a change).
+
+**Lemma R (read-once lower bound for caterpillars).** Let `C₁ = x₀`,
+`C^∨_r = x₀ ∨ C^∧_{r−1}(x₁, …, x_{r−1})`,
+`C^∧_r = x₀ ∧ C^∨_{r−1}(x₁, …, x_{r−1})`, and `cat_r = C^∨_r`. Every De Morgan
+formula for `C^∨_r` or `C^∧_r` with exactly `r` leaves has depth `r − 1`.
+Hence `L_{≤d}(cat_r) ≥ r + 1` for every `d < r − 1`.
+
+*Proof.*
+1. *Essential variables.* By induction, `C^∨_r` and `C^∧_r` depend on all
+   `r` variables. For `x₀` in `C^∨_r`, set `x₁ = 0`, so that `C^∧_{r−1} = 0`.
+   For `xᵢ` with `i ≥ 1`, set `x₀ = 0` and use the induction hypothesis.
+   `C^∧_r` is dual.
+2. *Reduction.* A formula with `r` leaves for a function with `r` essential
+   variables reads each variable exactly once. So the root's two
+   subformulas compute `h₁(A)` and `h₂(B)` on disjoint non-empty variable
+   sets with `A ⊔ B = {x₀, …, x_{r−1}}`. Take `f = C^∨_r` with `r ≥ 2`
+   (`C^∧_r` is dual) and `x₀ ∈ A`.
+3. *The root is not AND.* Fixing `x₀ = 1` and the rest of `A` arbitrarily
+   gives `f = 1` for every value of `B`. So `h₂ ≡ 1`, and `f = h₁(A)` would
+   not depend on `B ≠ ∅`.
+4. *The root splits off `x₀` alone.* So the root is OR. Suppose
+   `A' = A ∖ {x₀} ≠ ∅`. Setting `x₀ = 0` gives
+   `C^∧_{r−1}(x₁, …) = h₁(0, A') ∨ h₂(B)`. If `x₁ ∈ A'`, setting `x₁ = 0` makes
+   the left side 0, so `h₂ ≡ 0` and `C^∧_{r−1}` would not depend on `B ≠ ∅`.
+   If `x₁ ∈ B`, symmetrically `h₁(0, ·) ≡ 0` on the rest of `A'`, and
+   `C^∧_{r−1}` would not depend on `A' ≠ ∅`. Hence `A = {x₀}`.
+5. *The children.* From `x₀ = 0`: `h₁(0) = 0` (else `C^∧_{r−1} ≡ 1`) and
+   `h₂ = C^∧_{r−1}`. The B-child is then an `(r−1)`-leaf formula for
+   `C^∧_{r−1}`, which by induction has depth `r − 2`. So `φ` has depth
+   `r − 1`. ∎
+
+This is the classical uniqueness of read-once formulas, specialised to
+caterpillars and proved here to keep the argument self-contained.
+
+**Corollary (cat₈, SAT-free proof of H1 in both forms).**
+* `D(cat₈) ≥ 4`: a depth-3 formula has at most 8 leaves, and by Lemma R an
+  8-leaf formula for `cat₈` has depth 7.
+* `D(cat₈) ≤ 4`: the formula
+  `(((x₆∨x₇)∧(x₁∧x₅))∨((x₁∧x₂)∨(x₀∨x₄)))∧((x₀∨(x₁∧x₂))∨((x₁∧x₃)∨(x₂∧¬x₄)))`
+  computes `cat₈`, checked on all 256 inputs.
+* `L_{≤4}(cat₈) ≥ 9 > 2³`, by Lemma R.
+
+By Lemma 1′, `D(cat₈ ∧ cat₈') = D(cat₈ ∨ cat₈') = 5`. This replaces the
+session-1 argument, which depended on Lemma T plus DRUP. `L_{≤4}(cat₈) ≥ 9` is
+also DRUP-certified (`results/h1_structured.json`).
+
+**Lemma S (survival constraints; valid for every g).** Let `D = D(g)` and
+`ℓ ≤ L_{≤D}(g)`. Let `φ` be any depth-`≤ D` formula, padded to the complete
+tree of depth `D` by `l ↦ (l ∧ l)`, computing `G = g(x) ∧ g(y)`. Then:
+* (c) both root children contain x-leaves and y-leaves;
+* (s) for every `y* ∈ S`, at least `ℓ` x-leaves survive the substitution
+  `y = y*` followed by constant propagation, and symmetrically for y-leaves
+  and `x* ∈ S`.
+
+Here `S = g⁻¹(1)`. For the OR form, `G = g(x) ∨ g(y)` and `S = g⁻¹(0)`.
+
+*Proof.*
+* (s): the simplified formula computes `g` with depth `≤ D`, and its leaves
+  are exactly the survivors.
+* (c): an x-free root child is constant under `y = y*`. If that constant is
+  absorbing, `G(·, y*) = g` would be constant. If it is the identity, the
+  other child would compute `g` with depth `D − 1`.
+
+Padding affects neither argument. ∎
+
+Lemma S is elementary and needs no tightness. Unlike (a)–(d), it does *not*
+rely on Lemma T/T′.
+
+*Encoding* (`experiments/krw_composition/h1_survival.py`): for each anchor,
+three exact (two-directional) definitions on the complete tree:
+* "constant after substitution" (`CF`);
+* "killed by an absorbing constant sibling" (`KL`);
+* "survives" (`SV`).
+
+These feed a cardinality constraint `≥ ℓ`.
+
+*Self-test:* for 300 random complete trees fixed by assumptions, the CNF is
+SAT at `ℓ = min` survivors and UNSAT at `min + 1`, matching a direct
+simulation of constant propagation in every trial.
+
+*Control:* at depth `D + 1`, where formulas for `G` exist, the survival-only
+CNF is SAT, as it must be.
 
 ## 4. Relation to known work (to be checked)
 

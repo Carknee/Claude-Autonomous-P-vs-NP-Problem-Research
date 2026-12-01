@@ -136,12 +136,56 @@ def test_depth_vs_closure_n4():
     print("formula_sat depth agrees with closure on all 221 non-constant 4-input NPN classes")
 
 
+def test_sizedepth_vs_closure():
+    """formula_sizedepth_sat: exact L_{<=d} on all (f, d) with n = 3 (d <= 5),
+    and boundary checks on 40 random 4-input functions, vs size_depth_closure."""
+    import random
+    from formula_sizedepth_sat import min_leaves
+    exe = compile_tool("size_depth_closure")
+
+    def table(n, maxd):
+        out = subprocess.run([exe, str(n), str(maxd)], capture_output=True, text=True).stdout
+        T = {}
+        for line in out.splitlines():
+            p = line.split()
+            f, D = int(p[0], 16), int(p[1])
+            T[f] = {D + i: int(v) for i, v in enumerate(p[2:])}
+        return T
+    T3 = table(3, 5)
+    k = 0
+    for f, row in T3.items():
+        for d, Ld in row.items():
+            L, _, _ = min_leaves(f, 3, d, s_lo=1)
+            assert L == Ld, (f, d, L, Ld)
+            k += 1
+    T4 = table(4, 6)
+    rng = random.Random(3)
+    keys = sorted(T4)
+    rng.shuffle(keys)
+    for f in keys[:40]:
+        d = min(T4[f])
+        Ld = T4[f][d]
+        L, _, log = min_leaves(f, 4, d, s_lo=max(1, Ld - 1), s_hi=Ld)
+        assert L == Ld and (Ld == 1 or log[0][1] is False), (f, d, L, Ld, log)
+    print("formula_sizedepth_sat agrees with size_depth_closure (%d n=3 pairs, 40 n=4 boundaries)" % k)
+
+
+def test_survival_encoding():
+    """h1_survival: encoded survivor counts equal a direct simulation."""
+    sys.path.insert(0, os.path.join(HERE, "..", "experiments", "krw_composition"))
+    import h1_survival
+    assert h1_survival.selftest(trials=150, seed=11)
+    print("survival encoding matches simulation (150 random trees)")
+
+
 if __name__ == "__main__":
     test_conventions()
     test_drup()
     test_depth_vs_closure()
     test_circuits_vs_brute()
     test_circuit_lower_bound_certificates()
+    test_survival_encoding()
     if "--quick" not in sys.argv:
         test_depth_vs_closure_n4()
+        test_sizedepth_vs_closure()
     print("ALL TESTS PASSED")

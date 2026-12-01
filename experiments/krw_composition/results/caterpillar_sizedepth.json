@@ -1,0 +1,273 @@
+[
+ {
+  "r": 2,
+  "D": 1,
+  "depth_log": [
+   [
+    1,
+    true,
+    0.0,
+    4
+   ]
+  ],
+  "t_depth": 0.0,
+  "tight_threshold": 1,
+  "checks": [
+   {
+    "s": 2,
+    "result": "SAT",
+    "seconds": 0.0,
+    "points": 4,
+    "formula": "(x0|x1)"
+   }
+  ],
+  "verdict": "no slack (L = r > 2^(D-1)): H1 holds by Lemma 1"
+ },
+ {
+  "r": 3,
+  "D": 2,
+  "depth_log": [
+   [
+    2,
+    true,
+    0.0,
+    8
+   ]
+  ],
+  "t_depth": 0.0,
+  "tight_threshold": 2,
+  "checks": [
+   {
+    "s": 3,
+    "result": "SAT",
+    "seconds": 0.0,
+    "points": 8,
+    "formula": "((x1&x2)|x0)"
+   }
+  ],
+  "verdict": "no slack (L = r > 2^(D-1)): H1 holds by Lemma 1"
+ },
+ {
+  "r": 4,
+  "D": 3,
+  "depth_log": [
+   [
+    2,
+    false,
+    0.0,
+    16
+   ],
+   [
+    3,
+    true,
+    0.0,
+    16
+   ]
+  ],
+  "t_depth": 0.0,
+  "tight_threshold": 4,
+  "checks": [
+   {
+    "s": 4,
+    "result": "SAT",
+    "seconds": 0.0,
+    "points": 16,
+    "formula": "(x0|((x3|x2)&x1))"
+   }
+  ],
+  "verdict": "L_<=D <= 2^(D-1): Lemma 1' does not apply"
+ },
+ {
+  "r": 5,
+  "D": 3,
+  "depth_log": [
+   [
+    3,
+    true,
+    0.01,
+    25
+   ]
+  ],
+  "t_depth": 0.0,
+  "tight_threshold": 4,
+  "checks": [
+   {
+    "s": 5,
+    "result": "UNSAT",
+    "seconds": 0.0,
+    "points": 25
+   }
+  ],
+  "verdict": "no slack (L = r > 2^(D-1)): H1 holds by Lemma 1"
+ },
+ {
+  "r": 6,
+  "D": 3,
+  "depth_log": [
+   [
+    3,
+    true,
+    0.06,
+    30
+   ]
+  ],
+  "t_depth": 0.1,
+  "tight_threshold": 4,
+  "checks": [
+   {
+    "s": 6,
+    "result": "UNSAT",
+    "seconds": 0.1,
+    "points": 27
+   }
+  ],
+  "verdict": "no slack (L = r > 2^(D-1)): H1 holds by Lemma 1"
+ },
+ {
+  "r": 7,
+  "D": 4,
+  "depth_log": [
+   [
+    3,
+    false,
+    0.08,
+    29
+   ],
+   [
+    4,
+    true,
+    0.25,
+    32
+   ]
+  ],
+  "t_depth": 0.3,
+  "tight_threshold": 8,
+  "checks": [
+   {
+    "s": 7,
+    "result": "UNSAT",
+    "seconds": 0.7,
+    "points": 30
+   },
+   {
+    "s": 8,
+    "result": "SAT",
+    "seconds": 0.6,
+    "points": 33,
+    "formula": "(x0|((x1&(x3|x2))&((x5&x6)|(x2|x4))))"
+   }
+  ],
+  "verdict": "L_<=D <= 2^(D-1): Lemma 1' does not apply"
+ },
+ {
+  "r": 8,
+  "D": 4,
+  "depth_log": [
+   [
+    3,
+    false,
+    0.16,
+    33
+   ],
+   [
+    4,
+    true,
+    1.32,
+    48
+   ]
+  ],
+  "t_depth": 1.5,
+  "tight_threshold": 8,
+  "checks": [
+   {
+    "s": 8,
+    "result": "UNSAT",
+    "seconds": 2.3,
+    "points": 42
+   }
+  ],
+  "verdict": "L_<=D > 2^(D-1): H1 holds (both forms) by Lemma 1'"
+ },
+ {
+  "r": 9,
+  "D": 4,
+  "depth_log": [
+   [
+    4,
+    true,
+    4.6,
+    52
+   ]
+  ],
+  "t_depth": 4.6,
+  "tight_threshold": 8,
+  "checks": [
+   {
+    "s": 9,
+    "result": "UNSAT",
+    "seconds": 1.8,
+    "points": 32
+   }
+  ],
+  "verdict": "no slack (L = r > 2^(D-1)): H1 holds by Lemma 1"
+ },
+ {
+  "r": 10,
+  "D": 4,
+  "depth_log": [
+   [
+    4,
+    true,
+    31.62,
+    69
+   ]
+  ],
+  "t_depth": 31.6,
+  "tight_threshold": 8,
+  "checks": [
+   {
+    "s": 10,
+    "result": "UNSAT",
+    "seconds": 7.4,
+    "points": 44
+   }
+  ],
+  "verdict": "no slack (L = r > 2^(D-1)): H1 holds by Lemma 1"
+ },
+ {
+  "r": 11,
+  "D": 5,
+  "depth_log": [
+   [
+    4,
+    false,
+    37.4,
+    65
+   ],
+   [
+    5,
+    true,
+    535.28,
+    110
+   ]
+  ],
+  "t_depth": 572.7,
+  "tight_threshold": 16,
+  "checks": [
+   {
+    "s": 11,
+    "result": "UNSAT",
+    "seconds": 111.5,
+    "points": 50
+   },
+   {
+    "s": 16,
+    "result": "SAT",
+    "seconds": 84.3,
+    "points": 65,
+    "formula": "(((x6|(x0|(x2|x4)))|(((x9&x10)&x7)|(x7&x8)))&((x0|(x1&x2))|((x5|x4)&(x1&x3))))"
+   }
+  ],
+  "verdict": "L_<=D <= 2^(D-1): Lemma 1' does not apply"
+ }
+]

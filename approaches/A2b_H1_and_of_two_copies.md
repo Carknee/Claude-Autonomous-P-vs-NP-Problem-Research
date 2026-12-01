@@ -442,11 +442,18 @@ depth-4 formulas with `≤ 8` leaves:
 * `k = 5`: the census below.
 * `k = 8`: exactly the read-once functions whose read-once depth is 4. They
   are depth-tight, so Lemma T′ applies.
-* `k = 6, 7`: formulas with one or two repeated reads.
+* `k = 6`: exhaustive census done (`tools/slack_census64.cpp`, a 64-bit
+  variant that reproduces the n = 5 census exactly). It finds 8,712,476
+  depth-≤3 functions; 34,193,408 full-support functions with `D = 4` and
+  `L_{≤4} ≤ 8`; **716 NPN classes**: 656 with `L_{≤4} = 8`, 54 with
+  `L_{≤4} = 7` and 6 with `L_{≤4} = 6`. Class list:
+  `results/slack6_census.txt`. H1 check: `h1_census.py` (in progress).
+* `k = 7`: formulas with one repeated read (8 leaves), or read-once with
+  7 leaves. Not done: exact NPN reduction on 7 variables is much more
+  expensive.
+* `k = 8`: the read-once batch (`h1_readonce8.py`, in progress).
 
-The enumeration for `k ≥ 6` needs NPN reduction on 6–8 variables; it is
-feasible in principle but not done. For `D₀ = 5` (up to 16 essential
-variables) it is out of reach.
+For `D₀ = 5` (up to 16 essential variables) the check is out of reach.
 
 ## 4. Relation to known work (to be checked)
 

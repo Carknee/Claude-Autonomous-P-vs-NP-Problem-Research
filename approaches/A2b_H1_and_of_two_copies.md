@@ -211,9 +211,16 @@ For anchors `x*, y*` with `g(x*) = g(y*) = c` (`c = 1` for the AND form,
 `c = 0` for OR), the **cross** `C = {(x, y*)} ∪ {(x*, y)}` carries two copies of
 `g` glued at one point. If no depth-`D(g)` formula agrees with `G` on `C`,
 H1 for `g` reduces to a statement about this much smaller partial function.
-Partial data (56 of 68 instances at time of writing): some cross suffices in
-44; for the rest no tested anchor pair works, so their hardness needs points
-off the cross. Final numbers: `results/h1_cross_core_final.json`.
+Data (`results/h1_cross_core_final.json`): 64 of the 68 instances completed
+(the run was stopped on the four D = 5 instances, which have no per-call time
+limit in this script). Some cross suffices in **49 of 64** (42 of them with a
+diagonal anchor `x* = y*`). Strong correlation with tightness: the cross
+suffices in **47 of the 52** completed instances of tight classes (`L = 8`) but
+only **2 of the 12** instances of non-tight classes (`L = 7`). This matches
+Lemma T: in the tight case every leaf is indispensable, and the anchor
+restrictions — exactly what the cross contains — already impose the
+no-absorption structure. In non-tight cases spare leaves allow
+anchor-specific absorption, and hardness needs points off the cross.
 
 **Proposition C (proved; a reformulation).** For a diagonal anchor `a`,
 some depth-`≤ d` formula agrees with `G` on the cross `C(a, a)` **iff** there is

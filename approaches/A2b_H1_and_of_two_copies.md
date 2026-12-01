@@ -123,7 +123,11 @@ and let `g'` be a copy on disjoint variables. If `g` has **no** decomposition
 `D(g ∧ g') = D + 1`. Dually, if `g` has no decomposition `g = w₁ ∨ w₂` with
 `L_{≤D−1}(w₁) + L_{≤D−1}(w₂) ≤ L(g)`, then `D(g ∨ g') = D + 1`.
 
-*Proof.* Suppose `φ` has depth `≤ D` and computes `G = g(x) ∧ g(y)`. By
+*Proof.* Simplification rules used throughout: substituting constants for
+leaves, a gate with an absorbing constant child (0 for AND, 1 for OR) becomes
+that constant (its other subtree is deleted), and a gate with an identity
+constant child is replaced by its other child. Suppose `φ` has depth `≤ D` and
+computes `G = g(x) ∧ g(y)`. By
 Lemma 1, `L(G) = 2L(g) = 2^D`, so `φ` has exactly `2^D` leaves: it is the
 complete tree of depth `D`, and (restricting `y`, resp. `x`) it has exactly
 `L(g)` x-leaves and `L(g)` y-leaves. Let `S = g⁻¹(1)`. For `y* ∈ S`, `φ|_{y=y*}`
@@ -135,7 +139,8 @@ bypass their parents) — is the same for every `y* ∈ S`; likewise a y-skeleto
 Let `c₁, c₂` be the root's children (complete subtrees with `2^{D−1} = L(g)`
 leaves each). If `c₁` were x-only it would contain all `L(g)` x-leaves, so `c₂`
 would be y-only and `ψ_X = c₁` would compute `g` with depth `D − 1`,
-contradicting `D(g) = D`. So both `cᵢ` are mixed, the root survives in `ψ_X`,
+contradicting `D(g) = D`; the cases "`c₁` y-only" and "`c₂` pure" are the same
+with the roles of the children or of x and y swapped. So both `cᵢ` are mixed, the root survives in `ψ_X`,
 and `ψ_X = op(ψ_X(c₁), ψ_X(c₂))` with `uᵢ(x) := cᵢ(x, y*)` (all `y* ∈ S`)
 computed by `ψ_X(cᵢ)`, of depth `≤ D − 1`, with leaf counts summing to `L(g)`.
 Similarly `vᵢ(y) := cᵢ(x*, y)`. For `x*, y* ∈ S`, `uᵢ(x*) = cᵢ(x*, y*) = vᵢ(y*)`,
@@ -146,12 +151,26 @@ If `op = OR`: `g = u₁ ∨ u₂`, so `uᵢ ≤ g`; since `g = 1` on `S`, some `
 by applying this to `¬g` (De Morgan; `L`, `D`, `L_{≤d}` are invariant under
 negation). ∎
 
+*Remark.* Everything up to and including the exclusion of an OR root uses
+only tightness (`L(g) = 2^{D−1}`, hence `L(G) = 2^D`) and `D(g) = D`; only the
+final step uses the decomposition hypothesis. The structural conditions
+(a)–(d) below therefore hold for every tight `g`. The converse of Lemma T is
+false: H1 holds for some tight classes that do have decompositions of cost
+exactly `L(g)` (e.g. `0000000100111101`, both forms; EXACT-1 on 3 bits).
+
+*Review.* Independent adversarial review (`agents/review_lemma_T.md`):
+proof correct (two cosmetic omissions, now fixed), check script and
+`size_depth_closure.cpp` correct (reviewer's own closure: 0 mismatches on all
+65,534 functions), conditions (a)–(d) valid and reproduced with the
+reviewer's own encoding (all four D = 5 instances UNSAT), one miscount
+corrected. An AI review is not a substitute for human expert review.
+
 **Application** (exhaustive decomposition search over the closure tables of
 `size_depth_closure.cpp`, which agree with two other closure programs on all
 65,534 non-constant 4-input functions; script `lemma_t_check.py`, results
 `results/lemma_t_check.json`): of the 34 slack classes with m ≤ 4, 28 are
 tight; Lemma T proves the AND form for 2 of them and the OR form for 11
-(13 instances). Twelve of these are D = 4 instances, which independently
+(13 instances). Twelve of these (10 with D = 4, 2 with D = 3) independently
 confirm the DRUP-certified SAT results (no disagreement). In particular it
 **proves H1 in the OR form for the D = 5 class `g1 = 0001011001101001`**,
 which the SAT approach could not settle in 1 h. It leaves open
@@ -176,8 +195,8 @@ holds in every case. Evidence: Lemma 1 (187 classes); plain-encoding DRUP
 certificates (64 instances, independent of Lemma T); Lemma T + closure tables
 (g1 OR); structured-encoding DRUP certificates (g1 AND, g2 AND, g2 OR) —
 **these last three additionally rely on the correctness of the Lemma T
-argument**, which is human mathematics under independent adversarial review
-(`agents/review_lemma_T.md`).
+argument** — a written (not machine-checked) proof that passed an independent
+adversarial review (`agents/review_lemma_T.md`).
 
 **Beyond m ≤ 4.** The 8-variable caterpillar `cat₈` is tight (`L = 8 = 2³`,
 `D = 4`). The plain encoding timed out (40 min) on both 16-variable instances

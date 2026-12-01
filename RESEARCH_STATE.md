@@ -55,7 +55,7 @@ compositions with positive defect (one open 6-variable case).
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
 | H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
 | **H1 DRUP certificates** | `results/certificates_h1_M4.json` | **64/64 VERIFIED** (all D ≤ 4 slack instances, both forms); only the 4 D=5 instances lack certificates |
-| **Lemma T** (tight case `L(g) = 2^{D−1}`; proof in A2b) | `lemma_t_check.py`, `results/lemma_t_check.json` | Proves 13 instances by a human-readable argument + closure tables: 12 confirm DRUP results independently; **1 new: H1 OR form for the D=5 class g1** |
+| **Lemma T** (tight case `L(g) = 2^{D−1}`; proof in A2b) | `lemma_t_check.py`, `results/lemma_t_check.json`, `agents/review_lemma_T.md` | Proves 13 instances by a human-readable argument + closure tables: 12 (10 with D=4, 2 with D=3) confirm DRUP results independently; **1 new: H1 OR form for the D=5 class g1**. Proof passed independent adversarial review |
 | Adversarial review + responses | `agents/` | 3 serious/moderate + 10 minor findings, all addressed |
 
 ## 5. Active investigations
@@ -164,7 +164,8 @@ compositions with positive defect (one open 6-variable case).
 Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
-H1 (finite, m ≤ 4, both forms, all g): holds in every case — Level 2 for all
-but 4 instances (machine-checked, independent of Lemma T); the 4 instances
-g1 OR, g1 AND, g2 AND, g2 OR additionally rely on Lemma T (proof under
-independent review), Level 1–2 pending that review.
+H1 (finite, m ≤ 4, both forms, all g): holds in every case — **Level 2**
+(verified intermediate result). All but 4 instances are machine-checked
+independently of Lemma T; the 4 instances g1 OR, g1 AND, g2 AND, g2 OR also
+rely on Lemma T (written proof; passed independent adversarial AI review; not
+machine-checked; no human expert review).

@@ -1,0 +1,47 @@
+[
+ {
+  "f": "00010110",
+  "g": "XOR2",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 45,
+  "seconds": 3393.3
+ },
+ {
+  "f": "00101001",
+  "g": "XOR2",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 42,
+  "seconds": 5127.2
+ },
+ {
+  "f": "01101000",
+  "g": "XOR2",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 39,
+  "seconds": 2258.5
+ },
+ {
+  "f": "XOR2",
+  "g": "EXACT1_3",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 44,
+  "seconds": 6328.5
+ },
+ {
+  "f": "01101011",
+  "g": "XOR2",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 46,
+  "seconds": 6879.0
+ }
+]

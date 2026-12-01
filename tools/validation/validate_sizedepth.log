@@ -1,0 +1,3 @@
+# Output of the session-2 run (scratchpad copy of this script, identical logic; 2026-12-01)
+n=3: 904 (f,d) pairs checked, 0 mismatches, 17.8s
+n=4: 900 (f,d) pairs boundary-checked, total mismatches 0, 1491.5s

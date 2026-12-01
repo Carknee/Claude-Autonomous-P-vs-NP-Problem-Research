@@ -10,8 +10,24 @@
 
 ## Trusted computing base for certified lower bounds
 
-1. `tools/drup_check/drup_check.cpp` (~200 lines; soundness argument in its
-   header; deletions are ignored, which is sound).
+1. `tools/drup_check/drup_check.cpp` (~270 lines; soundness argument in its
+   header). **Version 2 (session 2)** applies deletion lines (exact
+   literal-set match; unmatched deletions and unit deletions ignored), which
+   keeps the clause database a subset of implied clauses and makes checking
+   faster on our proofs (3× on a survival proof, 5× on a 474k-line circuit
+   proof in the review; slower and more memory on a synthetic
+   delete-everything proof). Version 1 ignored deletions (also sound). Every
+   proof v2 accepts is also accepted by v1: at every step v2's clause database
+   and its top-level assignments are subsets of v1's, and both propagate to the
+   full fixpoint (focused review: `agents/review_drup_check_v2.md`, no serious
+   or moderate findings; 21,528 differential checks against a reference
+   checker, sanitizer builds). Inputs with variable indices above 2²⁴ are
+   rejected (review m7). Tests: `test_tools.py::test_drup_deletions` (deletion
+   applied, order-insensitive, unmatched ignored, never VERIFIED on
+   satisfiable inputs, randomized consistency with deletion-free checking)
+   plus the session-1 malformed-input attacks. Certificates recorded before
+   2026-12-01 ~18:50 UTC were checked with v1; later ones with v2 (the checker
+   output line says "deletions ignored" for v1 and "deletions applied" for v2).
 2. The CNF generator for the specific encoding (`circuit_sat.build_cnf`,
    `formula_sat.depth_cnf`) and the semantic argument (module docstrings):
    the depth CNF is satisfiable iff a formula of depth ≤ d agrees with f on the

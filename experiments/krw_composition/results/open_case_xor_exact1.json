@@ -1,0 +1,9 @@
+{
+ "function": "XOR2 o EXACT1_3",
+ "khrapchenko_L_lb": 26.46,
+ "tested_depth": 5,
+ "result": "timeout",
+ "formula": "",
+ "points": 43,
+ "seconds": 3608.2
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "case": "cat7_AND",
+  "g_tt": "11101110111010101110111011101010111011101110101011101010111010101110111011101010111010101110101011101110111010101110101011101010",
+  "m": 7,
+  "D": 4,
+  "form": "AND",
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (3208 lemmas checked, 3753 deletions ignored)",
+   "points": 32
+  },
+  "D_upper_bound": "explicit depth-4 formula verified on all inputs",
+  "L_lower_bound_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (29296 lemmas checked, 44860 deletions ignored)",
+   "points": 30
+  },
+  "L_le_d_equals_2^(d-1)": true,
+  "structured": "UNSAT: D(G) > 4, H1 holds (given Lemma T')",
+  "structured_points": 194,
+  "structured_seconds": 2.3,
+  "structured_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (151745 lemmas checked, 186425 deletions ignored)",
+   "clauses": 130361,
+   "proof_lines": 339053
+  },
+  "all_certificates_verified": true,
+  "seconds": 14.2
+ },
+ {
+  "case": "cat7_OR",
+  "g_tt": "11101110111010101110111011101010111011101110101011101010111010101110111011101010111010101110101011101110111010101110101011101010",
+  "m": 7,
+  "D": 4,
+  "form": "OR",
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (3208 lemmas checked, 3753 deletions ignored)",
+   "points": 32
+  },
+  "D_upper_bound": "explicit depth-4 formula verified on all inputs",
+  "L_lower_bound_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (29296 lemmas checked, 44860 deletions ignored)",
+   "points": 30
+  },
+  "L_le_d_equals_2^(d-1)": true,
+  "structured": "UNSAT: D(G) > 4, H1 holds (given Lemma T')",
+  "structured_points": 114,
+  "structured_seconds": 2.4,
+  "structured_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (33993 lemmas checked, 60035 deletions ignored)",
+   "clauses": 78601,
+   "proof_lines": 94189
+  },
+  "all_certificates_verified": true,
+  "seconds": 6.7
+ },
+ {
+  "case": "cat8_AND",
+  "g_tt": "1110111011101010111011101110101011101110111010101110101011101010111011101110101011101110111010101110111011101010111010101110101011101110111010101110111011101010111011101110101011101010111010101110111011101010111010101110101011101110111010101110101011101010",
+  "m": 8,
+  "D": 4,
+  "form": "AND",
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (4606 lemmas checked, 5732 deletions ignored)",
+   "points": 35
+  },
+  "D_upper_bound": "explicit depth-4 formula verified on all inputs",
+  "L_lower_bound_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (40190 lemmas checked, 42354 deletions ignored)",
+   "points": 35
+  },
+  "L_le_d_equals_2^(d-1)": false,
+  "L_lower_bound_certificate_2": {
+   "claim": "L_<=4(g) >= 9",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (65997 lemmas checked, 69516 deletions ignored)",
+   "points": 42
+  },
+  "conclusion": "L_<=D(g) > 2^(D-1): H1 holds in BOTH forms by Lemma 1' (no Lemma T' needed)",
+  "seconds": 13.2
+ }
+]

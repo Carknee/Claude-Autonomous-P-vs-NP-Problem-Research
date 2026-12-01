@@ -1,0 +1,128 @@
+[
+ {
+  "r": 1,
+  "depth_upper_bound": 0,
+  "leaves": 1,
+  "verified_all_inputs": true,
+  "formula": "x0"
+ },
+ {
+  "r": 2,
+  "depth_upper_bound": 1,
+  "leaves": 2,
+  "verified_all_inputs": true,
+  "formula": "(x0|x1)"
+ },
+ {
+  "r": 3,
+  "depth_upper_bound": 2,
+  "leaves": 3,
+  "verified_all_inputs": true,
+  "formula": "(x0|(x1&x2))"
+ },
+ {
+  "r": 4,
+  "depth_upper_bound": 3,
+  "leaves": 4,
+  "verified_all_inputs": true,
+  "formula": "(x0|(x1&(x2|x3)))"
+ },
+ {
+  "r": 5,
+  "depth_upper_bound": 3,
+  "leaves": 6,
+  "verified_all_inputs": true,
+  "formula": "((x0|(x1&x2))|((x1&x3)&x4))"
+ },
+ {
+  "r": 6,
+  "depth_upper_bound": 3,
+  "leaves": 7,
+  "verified_all_inputs": true,
+  "formula": "((x0|(x1&x2))|((x1&x3)&(x4|x5)))"
+ },
+ {
+  "r": 7,
+  "depth_upper_bound": 4,
+  "leaves": 8,
+  "verified_all_inputs": true,
+  "formula": "((x0|(x1&x2))|((x1&x3)&(x4|(x5&x6))))"
+ },
+ {
+  "r": 8,
+  "depth_upper_bound": 4,
+  "leaves": 11,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&(x6|x7)))"
+ },
+ {
+  "r": 9,
+  "depth_upper_bound": 4,
+  "leaves": 12,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&(x6|(x7&x8))))"
+ },
+ {
+  "r": 10,
+  "depth_upper_bound": 5,
+  "leaves": 12,
+  "verified_all_inputs": true,
+  "formula": "((x0|(x1&x2))|((x1&x3)&((x4|(x5&x6))|((x5&x7)&(x8|x9)))))"
+ },
+ {
+  "r": 11,
+  "depth_upper_bound": 5,
+  "leaves": 15,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&((x6|(x7&x8))|((x7&x9)&x10))))"
+ },
+ {
+  "r": 12,
+  "depth_upper_bound": 5,
+  "leaves": 16,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&((x6|(x7&x8))|((x7&x9)&(x10|x11)))))"
+ },
+ {
+  "r": 13,
+  "depth_upper_bound": 5,
+  "leaves": 18,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&(x4|(x5&x6))))|(((x1&x3)&(x5&x7))&((x8|(x9&x10))|((x9&x11)&x12))))"
+ },
+ {
+  "r": 14,
+  "depth_upper_bound": 5,
+  "leaves": 19,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&(x4|(x5&x6))))|(((x1&x3)&(x5&x7))&((x8|(x9&x10))|((x9&x11)&(x12|x13)))))"
+ },
+ {
+  "r": 15,
+  "depth_upper_bound": 5,
+  "leaves": 23,
+  "verified_all_inputs": true,
+  "formula": "((((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&(x6|(x7&x8))))|(((x1&x3)&(x5&(x7&x9)))&((x10|(x11&x12))|((x11&x13)&x14))))"
+ },
+ {
+  "r": 16,
+  "depth_upper_bound": 5,
+  "leaves": 24,
+  "verified_all_inputs": true,
+  "formula": "((((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&(x6|(x7&x8))))|(((x1&x3)&(x5&(x7&x9)))&((x10|(x11&x12))|((x11&x13)&(x14|x15)))))"
+ },
+ {
+  "r": 17,
+  "depth_upper_bound": 6,
+  "leaves": 24,
+  "verified_all_inputs": true,
+  "formula": "(((x0|(x1&x2))|((x1&x3)&(x4|(x5&x6))))|(((x1&x3)&(x5&x7))&(((x8|(x9&x10))|((x9&x11)&x12))|((x9&(x11&x13))&(x14|(x15&x16))))))"
+ },
+ {
+  "r": 18,
+  "depth_upper_bound": 6,
+  "leaves": 28,
+  "verified_all_inputs": true,
+  "formula": "((((x0|(x1&x2))|((x1&x3)&x4))|((x1&(x3&x5))&(x6|(x7&x8))))|(((x1&x3)&(x5&(x7&x9)))&(((x10|(x11&x12))|((x11&x13)&x14))|((x11&(x13&x15))&(x16|x17)))))"
+ }
+]

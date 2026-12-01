@@ -1,0 +1,20 @@
+{
+ "D_lower_bound": {
+  "claim": "D(cat11) >= 5",
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (289051 lemmas checked, 279329 of 279329 deletions applied)",
+  "points": 76,
+  "proof_lines": 568405
+ },
+ "L_lower_bound": {
+  "claim": "L_<=5(cat11) >= 14",
+  "cnf_sha256": "fa76cdd388b82bc6181f9c15e76025d79d54df67f3b59587a176858660e376ac",
+  "proof_bytes": 643251744,
+  "checker_output": [
+   "read 104167 clauses, 5689 vars",
+   "VERIFIED: formula is unsatisfiable (3286226 lemmas checked, 3290963 of 3290963 deletions applied)",
+   "exit=0 seconds=1160"
+  ],
+  "verified": true
+ }
+}

@@ -26,3 +26,12 @@ reviewer): PySAT's CaDiCaL backend does not implement `interrupt()`, so
 time limits in `formula_sat.depth_at_most` were only enforced between CEGAR
 iterations (no wrong answers; unbounded run time). Fixed with chunked
 conflict budgets.
+
+## Review of Lemma T (`agents/review_lemma_T.md`)
+
+| Finding | Reproduced? | Action |
+|---|---|---|
+| Lemma T correct (AND and OR statements); script and closure correct; conditions (a)–(d) valid; four D=5 instances reproduced UNSAT with the reviewer's own encoding | — | Recorded in A2b; status raised to Level 2 for H1 (m ≤ 4) |
+| "Twelve … D = 4" wrong: 10 with D = 4, 2 with D = 3 | Yes (`lemma_t_check.json`) | Corrected |
+| Proof omits the "c₁ y-only" case and does not restate the simplification rules | Accepted | Added to the proof |
+| Suggest noting that the OR-root step and (a)–(d) use only tightness | Accepted | Remark added |

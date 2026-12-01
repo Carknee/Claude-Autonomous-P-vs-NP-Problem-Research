@@ -1,0 +1,35 @@
+[
+ {
+  "g": "g1",
+  "g_tt": "0001011001101001",
+  "form": "AND",
+  "points": 45,
+  "clauses": 42977,
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (241841 lemmas checked, 255890 deletions ignored)",
+  "proof_lines": 497770,
+  "seconds": 44.7
+ },
+ {
+  "g": "g2",
+  "g_tt": "0001011011101001",
+  "form": "AND",
+  "points": 45,
+  "clauses": 43225,
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (160220 lemmas checked, 156580 deletions ignored)",
+  "proof_lines": 316983,
+  "seconds": 22.6
+ },
+ {
+  "g": "g2",
+  "g_tt": "0001011011101001",
+  "form": "OR",
+  "points": 46,
+  "clauses": 44017,
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (160023 lemmas checked, 169380 deletions ignored)",
+  "proof_lines": 329464,
+  "seconds": 17.0
+ }
+]

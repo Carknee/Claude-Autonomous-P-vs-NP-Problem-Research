@@ -1,116 +1,205 @@
 # RESEARCH_STATE
 
-_Last updated: 2026-12-01, session 1 (in progress)._
+_Last updated: 2026-12-01, session 2 (in progress; see §9 for running jobs)._
 
 ## 0. One-paragraph summary
 
 P vs NP remains **open**; this project has **no candidate resolution**
-(Level 0 for the main question). Session 1 built a verified computational
-laboratory (exact circuit size, exact formula depth/size, independent
-brute-force cross-checkers, an independent DRUP proof checker), reproduced
-known small-case results as validation, and started the KRW composition
-experiments (direction A2).
+(Level 0 for the main question). Session 1 built a validated and
+adversarially reviewed computational laboratory (exact circuit size, exact
+formula depth/size, three independent closure programs, a brute-force
+circuit enumerator, an independent strict DRUP proof checker), reproduced
+known small-case results, and opened an exact study of the KRW composition
+conjecture. The main new thread is **H1** — `D(g ∧ g') = D(g) + 1`, the exact
+form of KRW for outer AND — with partial proofs, a negative result about
+counting proofs, a new structural lemma (Lemma T) for the tight case, and H1
+settled for every function on ≤ 4 variables (both forms); plus a combinatorial
+reformulation of "cross" hard cores. The KRW defect search found defect 0 for
+all 116 compositions with k, m ≤ 3 tested (solver results, not certified).
+**Session 2** went beyond the tight case: Lemma T′ (hypothesis on
+`L_{≤D}(g)` instead of `L(g)`), Lemma R (read-once lower bound for
+caterpillars/AND-OR paths) and Lemma S (survival constraints, valid for every
+`g`), all reviewed by an independent AI agent (no serious findings). New
+consequences: H1 for the caterpillars `cat₇`, `cat₈`, `cat₁₆` (the latter two
+SAT-free), and an exhaustive census of the 363 slack NPN classes of
+5-variable functions with `D = 4`, whose H1 check is running (see §9).
 
 ## 1. Objectives
 
 * Primary (long-term): a rigorous proof of P = NP or of P ≠ NP, pursued
   without bias toward either answer.
-* Operational: produce verified intermediate results, honest negative
-  results, and reusable verified tooling; never overstate.
+* Operational: verified intermediate results, honest negative results,
+  reusable verified tooling; never overstate.
 
 ## 2. Current research direction
 
-* **A2 — KRW composition, exact small cases** (main active direction).
-* **A1 — exact circuit complexity** (infrastructure + validation; active).
+* **A2/A2b — KRW composition, exact small cases; H1** (main active thread).
+* **A1 — exact circuit complexity** (infrastructure; validated).
 * See `ROADMAP.md` for all directions and priorities.
 
 ## 3. Most promising approaches (relative, not absolute)
 
-Nothing in sight resolves P vs NP. Among *executable* directions, the most
-promising for verifiable output are A2 (sharpening/falsifying finite forms of
-the KRW conjecture) and A3 (formula-size composition), because they test
-precise statements whose truth at small sizes is informative for proof
-strategies.
+Nothing in sight resolves P vs NP. For verifiable output: (i) settle H1 for
+small `g` (done for m ≤ 4) and look for a general structural
+proof (Lemma T covers the tight case) (counting is provably insufficient; the cross/"doubly redundant
+formula" reformulation is the current lead); (ii) find or rule out small
+compositions with positive defect (none among the 116 with k, m ≤ 3; next:
+k or m = 4).
 
 ## 4. Completed work
 
 | Item | Where | Verification |
 |---|---|---|
-| Foundations and barriers notes | `mathematics/` | Reference material (established results) |
-| Literature DB (with per-entry verification status) | `literature/LITERATURE_DB.md` | Partially web-verified |
-| Exact circuit-size SAT tool (B₂, U₂) | `tools/circuit_sat.py` | Agrees with independent brute force on all n=3 classes and all n=4 B₂ classes (sizes ≤ 6) |
-| Independent brute-force circuit enumerator | `tools/brute_circuits.cpp` | Soundness of prunings proved in header |
-| Exact formula-depth SAT tool (CEGAR) | `tools/formula_sat.py` | Agrees with independent closure computation on all 221 non-constant 4-input NPN classes |
-| Formula depth / size closure programs (n ≤ 4) | `tools/depth_closure.cpp`, `tools/size_closure.cpp` | Independent of SAT code |
-| DRUP proof checker | `tools/drup_check/` | Positive and negative controls pass |
-| n=4 B₂ exact table (222 NPN classes) | `experiments/circuit_size/results/npn_n4_B2.json` | Distribution {0:2,1:2,2:5,3:20,4:34,5:75,6:72,7:12}; matches published partial counts and Knuth's maximum 7 |
-| KRW sweep, outer f on 2 vars, inner g on 2 vars | `experiments/krw_composition/results/krw_k2_m2.json` | All 8 compositions: defect 0 |
+| Foundations, barriers notes (corrected after review) | `mathematics/` | Reference material |
+| Literature DB with per-entry verification status | `literature/LITERATURE_DB.md` | Partially web-verified |
+| Exact circuit-size SAT tool (B₂, U₂) + lower-bound certification for **every** s < s₀ | `tools/circuit_sat.py`, `tools/certify.py` | Agrees with brute force on all n=3 classes (both bases) and all n=4 B₂ classes for sizes ≤ 6 |
+| Brute-force circuit enumerator | `tools/brute_circuits.cpp` | Pruning soundness proved in header; reviewer confirmed |
+| Exact formula-depth SAT tool (CEGAR, optional lex symmetry breaking) | `tools/formula_sat.py` | Agrees with `depth_closure` on all 221 non-constant 4-input NPN classes (both symmetry-breaking modes) |
+| Closure programs: depth, size, size-under-depth (n ≤ 4) | `tools/*_closure.cpp` | Mutually consistent on all 65,534 non-constant 4-input functions |
+| Strict DRUP proof checker | `tools/drup_check/` | Controls + 6 malformed-input attacks rejected; reviewer: 5000 random cases agree with naive checker |
+| Khrapchenko lower-bound tool | `tools/khrapchenko.py` | Reproduces L(XOR_n) ≥ n² |
+| n=4 B₂ exact table | `experiments/circuit_size/results/npn_n4_B2.json` | Class distribution {0:2,1:2,2:5,3:20,4:34,5:75,6:72,7:12}; per-function {10,60,456,2474,10624,24184,25008,2720}; **independently confirmed for every one of the 65,536 functions** by exhaustive enumeration of all ≤ 7-gate circuits |
+| KRW sweep k=2,m=2 | `results/krw_k2_m2.json` | 8/8 defect 0 |
+| KRW sweep k=2,m=3 | `results/krw_k2_m3.json` | 38 exact with defect 0; XOR₂∘XOR₃: defect 0 by Khrapchenko (D = 6); XOR₂∘EXACT1₃: defect 0 (solver UNSAT at depth 5 after 105 min; not certified) |
+| KRW sweep k=3,m=2 | `results/krw_k3_m2.json` | 63 exact with defect 0; 5 timeouts (all f∘XOR₂ with D(f)=4); XNOR₃∘XOR₂ ≅ XOR₆ defect 0 by Khrapchenko; EXACT1₃∘XOR₂, 00101001∘XOR₂, 01101000∘XOR₂, 01101011∘XOR₂: defect 0 (solver UNSAT at depth 5 after 56 / 85 / 38 / 115 min, `results/open_defect_cases.json`; not DRUP-certified). **All 68 decided, all δ = 0** |
+| H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
+| H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
+| **H1 DRUP certificates** | `results/certificates_h1_M4.json` | **64/64 VERIFIED** (all D ≤ 4 slack instances, both forms); only the 4 D=5 instances lack certificates |
+| **Lemma T** (tight case `L(g) = 2^{D−1}`; proof in A2b) | `lemma_t_check.py`, `results/lemma_t_check.json`, `agents/review_lemma_T.md` | Proves 13 instances by a human-readable argument + closure tables: 12 (10 with D=4, 2 with D=3) confirm DRUP results independently; **1 new: H1 OR form for the D=5 class g1**. Proof passed independent adversarial review |
+| Adversarial review + responses | `agents/` | 3 serious/moderate + 10 minor findings, all addressed |
+| **Session 2:** size-under-depth SAT tool `L_{≤d}` | `tools/formula_sizedepth_sat.py`, `tools/validation/` | 904 n=3 pairs + 900 n=4 boundaries vs closure: 0 mismatches; reviewer's own DP agrees |
+| **Lemma T′, Lemma R, Lemma S** (A2b, "Session 2") | `agents/review_session2_adversarial.md` | Written proofs; AI review: correct (no serious findings; 1 moderate + 8 minor, all addressed) |
+| Lemma S refutations: 6 strictly slack m ≤ 4 classes × 2 forms; `cat₇` both forms | `h1_survival.py`, `results/h1_survival.json` | All UNSAT with verified DRUP; reviewer reproduced all 14 with an independent encoding |
+| Caterpillars | `caterpillar_*.py`, `results/caterpillar_*.json`, `h1_structured.json` | `D(cat_r)` for r ≤ 16 (= 5 for 11 ≤ r ≤ 16); H1 for `cat₇` (Lemma S/T′ + DRUP), `cat₈` and `cat₁₆` (Lemma R + Lemma 1′, no SAT); `L_{≤5}(cat₁₁) = 14` (strictly slack) |
+| 5-variable slack census (D = 4) | `tools/slack5_census.cpp`, `results/slack5_census.txt` | Exhaustive: 363 NPN classes (320 depth-tight, 43 strictly slack); cross-checked at n = 4 against the closure data |
+| DRUP checker v2 (deletions applied) | `tools/drup_check/`, `test_tools.py` | Sound by subset argument; ≈ 3× faster; new deletion tests + old attack tests pass |
 
 ## 5. Active investigations
 
-* KRW sweep k=2 (outer) × m=3 (inner): running (see §9).
-* H1: `D(g ∧ g') = D(g) + 1` for disjoint copies — reduced (Lemma 1 in
-  `approaches/A2_krw_composition.md`) to the 34 "depth-slack" NPN classes
-  with m ≤ 4 (D(g) > ⌈log₂ L(g)⌉); test queued.
-* n=4 U₂ exact table: running.
-* Brute-force n=4 B₂ up to 7 gates (completes the independent cross-check): running.
+* **H1 census for 5-variable functions with D = 4** (`h1_census5.py`, two
+  shards): Lemma S + DRUP for all 726 instances (363 classes × 2 forms).
+  If all are UNSAT, H1 holds for every function on ≤ 5 variables with
+  `D(g) ≤ 4` (A2b explains why the census covers all other cases).
+* **`cat₁₁` (strictly slack, 22 variables in `G`)**: Lemma S test with 40
+  anchors per side (`h1_survival.py --no-hyp-cert cat11_AND cat11_OR`);
+  hypotheses `D(cat₁₁) ≥ 5` (certified) and `L_{≤5}(cat₁₁) ≥ 14` (643 MB
+  proof, being checked with checker v2) in `results/cat11_hypotheses.json`.
+* `L_{≤5}(cat₁₅) ≤ 16?` (`cat_ld_point.py 15 5 16`): decides whether `cat₁₅` is
+  depth-tight or settled by Lemma 1′.
+* Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
+  49); doubly redundant formulas (Proposition C).
 
 ## 6. Failed approaches / negative results
 
-(none yet beyond environment blockers; the policy is to record every failure
-here with the reason)
+* **H1 proof attempts 1–3** (A2b §3): path/restriction structure (only a
+  partial lemma), saving the first KW bit (partitions need not contain full
+  rows), root case analysis (no contradiction).
+* **Attempt 4 — refined counting is provably insufficient:** for all 34
+  slack classes, `L_{≤D(g)}(g) = L(g) ≤ 2^{D(g)−1}` (exhaustive), so no
+  leaf-counting argument of the Lemma 1′ type explains any non-trivial H1 case
+  with m ≤ 4.
+* **Cross hard cores are not universal:** for some slack classes no tested
+  cross forces depth D(g)+1.
+* **Operational:** n=4 U₂ circuit table stopped (too slow without symmetry
+  breaking); SAT at depth ≥ 5 on ≥ 6 variables frequently times out
+  (XOR₆ at depth 5 is UNSAT by Khrapchenko but not provable by our SAT setup
+  within 10 min).
+* **Bugs found and fixed:** non-monotone circuit CNF used as if monotone in a
+  certificate claim; H1 initially tested in AND form only; checker parser
+  accepted malformed input; timeouts not enforced inside CaDiCaL solves. None
+  produced a wrong reported number.
 
-## 7. Important mathematical findings (this project)
+## 7. Important mathematical findings (this project; none claimed novel)
 
-* **Lemma 1 (easy, likely folklore):** for non-constant `g`, `h` on disjoint
-  variable sets and any `f` depending on both inputs,
-  `L(f(g, h)) ≥ L(g) + L(h)`; with `f = AND`, equality. Consequence:
-  `D(g ∧ g') ≥ 1 + ⌈log₂ L(g)⌉`. Status: proved (short argument in A2 doc);
-  novelty: **not claimed** (standard restriction argument).
-* **Observation:** among the 221 non-constant 4-input NPN classes, exactly 34
-  have `D(f) = ⌈log₂ L(f)⌉ + 1`, the rest have `D(f) = ⌈log₂ L(f)⌉`
-  (computed with two independent closure programs; n = 3: one class, the
-  function with truth table 00010110).
+* **Lemma 1:** `L(f(g,h)) ≥ L(g) + L(h)` for non-constant `g, h` on disjoint
+  variables and `f` depending on both inputs; equality for AND/OR. Hence
+  `D(g ∧ g') ≥ 1 + ⌈log₂ L(g)⌉`.
+* **Lemma 1′:** H1 holds whenever `L_{≤D(g)}(g) > 2^{D(g)−1}`.
+* **Claim A (partial structure):** any depth-`D(g)` formula for `g ∧ g'`
+  would contain, for each restriction, a full-depth leaf whose path-siblings
+  all survive the restriction.
+* **Lemma T′ (session 2):** Lemma T with hypothesis `L_{≤D}(g) ≥ 2^{D−1}`
+  (strictly more general beyond m ≤ 4: `cat₇` has `L = 7`, `L_{≤4} = 8`).
+* **Lemma R (session 2):** every `r`-leaf formula for the caterpillar `cat_r`
+  has depth `r − 1`; hence `L_{≤d}(cat_r) ≥ r + 1` for `d < r − 1`, and H1
+  holds (Lemma 1′) for `cat_{2^k}` whenever `D(cat_{2^k}) = k + 1`
+  (true for k = 2, 3, 4).
+* **Lemma S (session 2):** for any `g`, any depth-`D(g)` formula for `g ∧ g'`
+  has both root children mixed and, at every anchor, ≥ `L_{≤D}(g)` leaves that
+  survive constant propagation. Encoded exactly in SAT; ≈ 10× faster than the
+  plain encoding on the strictly slack m ≤ 4 classes.
+* **Proposition C:** the cross `C(a,a)` forces depth `> d` iff `g` has no
+  depth-`d` "doubly redundant" formula (two disjoint leaf sets, each
+  sufficient when the other is frozen at `a`).
+* **Census:** `D − ⌈log₂ L⌉ ∈ {0,1}` for all non-constant functions with
+  n ≤ 4; exactly 34 NPN classes have slack 1.
+* **Trivial defect example:** `D(AND₃ ∘ AND₅) = D(AND₁₅) = 4 < 2 + 3`, so
+  exact additivity fails for k = 3 (rounding of ⌈log₂·⌉); H1 (k = 2) is
+  special because `⌈log₂ 2a⌉ = 1 + ⌈log₂ a⌉`.
 
 ## 8. Unresolved questions
 
-* Does H1 hold for all g? (Test running for m ≤ 4.)
-* Is the defect `D(f)+D(g)−D(f∘g)` always ≤ 1? Where do defects come from?
-* Formula-size analogue: when is `L(f∘g) < L(f)·L(g)`?
+* H1 in general (any proof must go beyond counting; Lemma T shows how
+  tightness + decomposition structure can replace counting). For m ≤ 4 it is
+  settled (see completion levels below).
+* ~~Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 or 6?~~ Settled: 6 (solver, 105 min).
+  KKN partition-LP column generation (`tools/kkn_lp.py`) did not converge in
+  15 min (verified bound only 5.77; LP still at 95.9). Next: exploit the
+  S₃×S₃×Z₂ symmetry to shrink the LP.
+  (Khrapchenko: L ≥ 26.46, so 5 ≤ D ≤ 6; SAT at depth 5 timed out after 1 h.
+  Plan: a stronger rigorous size bound — e.g. the Karchmer–Kushilevitz–Nisan
+  partition LP via column generation — showing L > 32 would give D = 6; or a
+  multi-hour SAT run.)
+* Which `g` admit doubly redundant depth-`D(g)` formulas?
+* Is the defect `D(f)+D(g)−D(f∘g)` always ≤ 1?
+* Formula-size analogue `L(f∘g)` vs `L(f)L(g)` (A3, not started).
+* Is H1 known? (arXiv:2611.36230 unread; KRW 1995 not checked.)
 
-## 9. Current experiments
+## 9. Current experiments (at time of writing)
 
-| Experiment | Command | Status |
+| Experiment | Script | Status |
 |---|---|---|
-| KRW k=2,m=3 | `experiments/krw_composition/krw_small.py 2 3 900 2` | running |
-| n=4 U₂ table | `experiments/circuit_size/npn_table.py 4 U2 2` | running |
-| Brute force n=4 B₂ ≤ 7 gates | `brute_circuits 4 7 B2` | running |
+| H1 OR sweep | `and_of_copies.py 4 1800 1 OR` | **done**: 187 automatic, 32 UNSAT, 2 timeouts |
+| H1 D=5 cases | `h1_depth5_cases.py 3600`, then `h1_depth5_structured.py` | **done**: plain encoding timed out; Lemma-T-constrained CNFs UNSAT + DRUP-verified |
+| Cross hard cores | `h1_cross_core.py 60` | stopped at 64/68 (results in `h1_cross_core_final.json`) |
+| Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | **done**: r=7 OR holds (14 vars); r=7 AND undecided; r=8 AND/OR: timeouts with the plain encoding, **UNSAT + verified DRUP with Lemma T constraints** (16 vars) |
+| KRW k=3,m=2 | `krw_small.py 3 2 1200 1` | **done**: 63 exact δ=0, 5 timeouts |
+| XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | timeout after 3608 s; then settled by `open_defect_cases.py` (D = 6, 105 min) |
+| Last 5 KRW cases | `open_defect_cases.py` (lex_sb, 7200 s each) | **done**: all D = 6, δ = 0 (38–115 min each) |
+| Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |
 
 ## 10. Known limitations
 
-* All computations are finite and small (≤ 9 variables); they cannot imply
+* All computations are finite and small (≤ 16 variables); they cannot imply
   asymptotic statements.
-* Depth computations at depth ≥ 6 on ≥ 6 variables can time out; timeouts are
-  reported as "unknown", never as results.
+* Results on > 4 variables rest on the SAT encodings alone (validated on
+  n ≤ 4); DRUP certificates exist only where stated.
 * Literature DB entries marked `BK` need bibliographic re-verification.
 
 ## 11. Next recommended actions
 
-1. Finish k,m ≤ 3 KRW table; run H1 (AND and OR forms) on the 34 slack classes.
-2. Certify every claimed lower bound (UNSAT) with DRUP and the checker.
-3. Exact formula-size SAT tool → test `L(f∘g)` vs `L(f)L(g)`.
-4. Adversarial review of encodings and claims by an independent agent.
+1. Generalise Lemma T beyond the tight case, or search for an H1
+   counterexample among non-tight functions on 5–6 variables.
+2. Read arXiv:2611.36230 and KRW 1995 (needs arxiv access or another source).
+3. Study doubly redundant formulas (Proposition C) for structured families.
+4. Start A3 (formula size of compositions).
+5. Re-run the n=4 U₂ table with symmetry breaking.
 
 ## 12. Session-specific blockers
 
-* **Lean 4 installation refused** by the session permission classifier
-  (running a downloaded installer). Minimum intervention needed: allow
-  installing elan/Lean (e.g. a permission rule for that command) or provide
-  an environment with Lean preinstalled.
-* arXiv API and Semantic Scholar API blocked by network policy.
+* **Lean 4 installation refused** by the session permission classifier.
+  Minimum intervention: allow installing elan/Lean, or an environment with Lean.
+* arxiv.org and Semantic Scholar APIs blocked by network policy.
+* (Resolved) GitHub push was refused with 403 early in the session; access was
+  restored and all commits are pushed.
 
 ## Completion levels (from the research brief)
 
 Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
+H1 (finite, m ≤ 4, both forms, all g): holds in every case — **Level 2**
+(verified intermediate result). All but 4 instances are machine-checked
+independently of Lemma T; the 4 instances g1 OR, g1 AND, g2 AND, g2 OR also
+rely on Lemma T (written proof; passed independent adversarial AI review; not
+machine-checked; no human expert review).

@@ -98,6 +98,8 @@ def test_drup():
         "overflow": ("p cnf 2 1\n99999999999999999999 0\n", "0\n"),
         "count_mismatch": ("p cnf 1 2\n1 0\n", "0\n"),
         "unterminated": ("p cnf 2 2\n1 2 0\n-1\n", "0\n"),
+        "huge_var": ("p cnf 1073741823 1\n1073741823 0\n", "0\n"),
+        "bad_p_token": ("px cnf 1 1\n1 0\n", "0\n"),
     }
     for name, (c, pr) in attacks.items():
         with open(cnf, "w") as fh:
@@ -110,6 +112,64 @@ def test_drup():
         else:
             assert "VERIFIED" not in r.stdout and r.returncode != 0, (name, r.stdout)
     print("DRUP checker: genuine certificate accepted, invalid proofs and malformed inputs rejected")
+
+
+def test_drup_deletions():
+    """Deletion support (checker version 2, session 2)."""
+    import random
+    chk = _checker()
+    cnf = os.path.join(TMP, "del.cnf")
+    prf = os.path.join(TMP, "del.drup")
+
+    def run(c, p):
+        with open(cnf, "w") as fh:
+            fh.write(c)
+        with open(prf, "w") as fh:
+            fh.write(p)
+        return subprocess.run([chk, cnf, prf], capture_output=True, text=True)
+    F = "p cnf 2 4\n1 2 0\n-1 2 0\n1 -2 0\n-1 -2 0\n"
+    assert "VERIFIED" in run(F, "2 0\n0\n").stdout
+    # after deleting (1 2), the lemma (2) is no longer RUP -> FAILED (deletion applied)
+    for dl in ("d 1 2 0\n", "d 2 1 0\n", "d 2 1 1 0\n"):
+        r = run(F, dl + "2 0\n0\n")
+        assert r.returncode != 0 and "FAILED" in r.stdout, (dl, r.stdout)
+    # deleting a clause that is not present is ignored
+    r = run(F, "d 1 -1 0\nd 2 0\n2 0\n0\n")
+    assert r.returncode == 0 and "VERIFIED" in r.stdout, r.stdout
+    # satisfiable formula: no sequence of deletions/lemmas yields VERIFIED
+    S = "p cnf 3 3\n1 2 0\n-1 3 0\n-2 -3 0\n"
+    for p in ("d 1 2 0\n0\n", "d 1 2 0\nd -1 3 0\n-3 0\n0\n", "d -2 -3 0\n3 0\n-3 0\n0\n"):
+        r = run(S, p)
+        assert "VERIFIED" not in r.stdout and r.returncode != 0, (p, r.stdout)
+    # randomized: v2 database is always a subset of v1's, so on mutated proofs
+    # "v2 VERIFIED" must imply "a deletion-free proof is VERIFIED" (checked with
+    # the same binary on the proof with deletions stripped)
+    from pysat.solvers import Solver
+    rng = random.Random(5)
+    agree = 0
+    for it in range(40):
+        nv = 8
+        clauses = [[rng.choice([1, -1]) * rng.randint(1, nv) for _ in range(3)] for _ in range(40)]
+        with Solver(name="cadical195", bootstrap_with=clauses, with_proof=True) as sv:
+            if sv.solve():
+                continue
+            proof = [l.strip() for l in sv.get_proof()]
+        body = "p cnf %d %d\n" % (nv, len(clauses)) + "".join(" ".join(map(str, c)) + " 0\n" for c in clauses)
+        for k in range(3):
+            pr = list(proof)
+            if k:     # mutate: drop a random non-deletion lemma
+                idx = [i for i, l in enumerate(pr) if not l.startswith("d")]
+                if idx:
+                    pr.pop(rng.choice(idx))
+            r2 = run(body, "\n".join(pr) + "\n")
+            r1 = run(body, "\n".join(l for l in pr if not l.startswith("d")) + "\n")
+            if "VERIFIED" in r2.stdout:
+                assert "VERIFIED" in r1.stdout, (it, k)
+            if k == 0:
+                assert "VERIFIED" in r2.stdout, (it, r2.stdout)
+            agree += 1
+    print("DRUP deletions: applied, order-insensitive, unmatched ignored, never VERIFIED on SAT inputs; "
+          "%d randomized proof checks consistent" % agree)
 
 
 def test_circuit_lower_bound_certificates():
@@ -136,12 +196,57 @@ def test_depth_vs_closure_n4():
     print("formula_sat depth agrees with closure on all 221 non-constant 4-input NPN classes")
 
 
+def test_sizedepth_vs_closure():
+    """formula_sizedepth_sat: exact L_{<=d} on all (f, d) with n = 3 (d <= 5),
+    and boundary checks on 40 random 4-input functions, vs size_depth_closure."""
+    import random
+    from formula_sizedepth_sat import min_leaves
+    exe = compile_tool("size_depth_closure")
+
+    def table(n, maxd):
+        out = subprocess.run([exe, str(n), str(maxd)], capture_output=True, text=True).stdout
+        T = {}
+        for line in out.splitlines():
+            p = line.split()
+            f, D = int(p[0], 16), int(p[1])
+            T[f] = {D + i: int(v) for i, v in enumerate(p[2:])}
+        return T
+    T3 = table(3, 5)
+    k = 0
+    for f, row in T3.items():
+        for d, Ld in row.items():
+            L, _, _ = min_leaves(f, 3, d, s_lo=1)
+            assert L == Ld, (f, d, L, Ld)
+            k += 1
+    T4 = table(4, 6)
+    rng = random.Random(3)
+    keys = sorted(T4)
+    rng.shuffle(keys)
+    for f in keys[:40]:
+        d = min(T4[f])
+        Ld = T4[f][d]
+        L, _, log = min_leaves(f, 4, d, s_lo=max(1, Ld - 1), s_hi=Ld)
+        assert L == Ld and (Ld == 1 or log[0][1] is False), (f, d, L, Ld, log)
+    print("formula_sizedepth_sat agrees with size_depth_closure (%d n=3 pairs, 40 n=4 boundaries)" % k)
+
+
+def test_survival_encoding():
+    """h1_survival: encoded survivor counts equal a direct simulation."""
+    sys.path.insert(0, os.path.join(HERE, "..", "experiments", "krw_composition"))
+    import h1_survival
+    assert h1_survival.selftest(trials=150, seed=11)
+    print("survival encoding matches simulation (150 random trees)")
+
+
 if __name__ == "__main__":
     test_conventions()
     test_drup()
+    test_drup_deletions()
     test_depth_vs_closure()
     test_circuits_vs_brute()
     test_circuit_lower_bound_certificates()
+    test_survival_encoding()
     if "--quick" not in sys.argv:
         test_depth_vs_closure_n4()
+        test_sizedepth_vs_closure()
     print("ALL TESTS PASSED")

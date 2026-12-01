@@ -1,0 +1,58 @@
+[
+ {
+  "r": 7,
+  "D": 4,
+  "L": 7,
+  "slack": 1,
+  "formula": "((((x0|x1)&(x2|x3))&((x5&x6)|(x2|x4)))|((x0|~x0)&(x0&(x0|~x0))))",
+  "depth_log": [
+   [
+    3,
+    false,
+    0.5,
+    32
+   ],
+   [
+    4,
+    true,
+    0.63,
+    32
+   ]
+  ],
+  "t_depth": 1.13,
+  "H1_AND": "timeout",
+  "H1_AND_secs": 2408.43,
+  "H1_AND_points": 79,
+  "H1_OR": "H1 holds (D(G) > D(g))",
+  "H1_OR_secs": 1359.03,
+  "H1_OR_points": 71
+ },
+ {
+  "r": 8,
+  "D": 4,
+  "L": 8,
+  "slack": 1,
+  "formula": "((((x6|x7)&(x1&x5))|((x1&x2)|(x0|x4)))&((x0|(x1&x2))|((x1&x3)|(x2&~x4))))",
+  "depth_log": [
+   [
+    3,
+    false,
+    0.5,
+    35
+   ],
+   [
+    4,
+    true,
+    6.73,
+    53
+   ]
+  ],
+  "t_depth": 7.23,
+  "H1_AND": "timeout",
+  "H1_AND_secs": 2402.89,
+  "H1_AND_points": 71,
+  "H1_OR": "timeout",
+  "H1_OR_secs": 2403.88,
+  "H1_OR_points": 93
+ }
+]

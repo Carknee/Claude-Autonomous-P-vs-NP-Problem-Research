@@ -30,6 +30,30 @@ Every statement is labelled: *established result (with citation)*, *our
 computation (with reproduction instructions)*, *conjecture/hypothesis*, or
 *preliminary*. Nothing here has been reviewed by human experts.
 
+## Results so far (session 1) — small and finite
+
+None of these touches P vs NP directly; they concern small cases of the KRW
+composition conjecture (see `approaches/A2_krw_composition.md`,
+`approaches/A2b_H1_and_of_two_copies.md`).
+
+* **H1 for all functions on ≤ 4 variables.** For every non-constant Boolean
+  function `g` on at most 4 variables, the De Morgan formula depth of
+  `g(x) ∧ g(y)` (and of `g(x) ∨ g(y)`) on disjoint variables is exactly
+  `D(g) + 1`. Evidence: a size-additivity lemma for 187 classes; 64 DRUP
+  proofs checked by our own checker; and, for the 4 hardest instances, a new
+  structural lemma (**Lemma T**, written proof, independently reviewed by an
+  AI agent — not machine-checked, not reviewed by a human expert) plus DRUP
+  proofs.
+* **Negative result:** leaf-counting arguments provably cannot explain any of
+  the 34 non-trivial cases above.
+* **KRW defect data (SAT-solver results, not individually certified):** all
+  116 compositions `f∘g` tested with `f`, `g` on ≤ 3 variables have zero
+  defect `D(f)+D(g)−D(f∘g)` (the last five needed 38–115 min of solver time
+  each). No positive defect has been found.
+* **Verified tooling** for exact circuit size, formula depth/size, and
+  independently checked UNSAT certificates (validated on all functions of ≤ 4
+  variables; adversarially reviewed).
+
 ## Layout
 
 | Path | Contents |

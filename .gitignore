@@ -14,3 +14,8 @@ experiments/circuit_size/results_n4_*.log
 # live (incrementally rewritten) result files of running experiments; final copies saved as *_final.json
 experiments/krw_composition/results/h1_cross_core.json
 experiments/krw_composition/results/caterpillar_h1.json
+experiments/krw_composition/results/h1_census5_shard0.json
+experiments/krw_composition/results/h1_census5_shard1.json
+experiments/krw_composition/results/h1_readonce8.json
+experiments/krw_composition/results/h1_survival.json
+experiments/krw_composition/results/caterpillar_ld_points.json

@@ -1,0 +1,22 @@
+[
+ {
+  "g": "caterpillar_8",
+  "form": "AND",
+  "points": 368,
+  "clauses": 267801,
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (277233 lemmas checked, 305456 deletions ignored)",
+  "proof_lines": 583055,
+  "seconds": 23.2
+ },
+ {
+  "g": "caterpillar_8",
+  "form": "OR",
+  "points": 198,
+  "clauses": 147321,
+  "verified": true,
+  "checker": "VERIFIED: formula is unsatisfiable (77451 lemmas checked, 112639 deletions ignored)",
+  "proof_lines": 190095,
+  "seconds": 7.9
+ }
+]

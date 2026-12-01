@@ -24,10 +24,23 @@ as statements over all `g`; per NPN representative both forms must be checked.)
 
 ## 2. Computational evidence
 
-See `experiments/krw_composition/and_of_copies.py` and
-`results/and_of_copies_M4.json`, and the DRUP certificates in
-`results/certificates_h1_M4.json` (filled in as runs complete; see
-RESEARCH_STATE for the current status).
+`experiments/krw_composition/and_of_copies.py`; results
+`results/and_of_copies_M4.json` (AND form) and `results/and_of_copies_M4_OR.json`
+(OR form). Over all 221 full-support NPN classes with m ≤ 4, in **each** form:
+187 hold automatically (Lemma 1), 32 slack classes hold by solver UNSAT at
+depth D(g), and the 2 slack classes with D(g) = 5 timed out in the general
+sweep (dedicated run: `h1_depth5_cases.py`). **DRUP certificates** (`certify_lower_bounds.py h1 4`, results in
+`results/certificates_h1_M4.json`): **64 of the 68 non-trivial instances
+(all 32 slack classes with D(g) ≤ 4, AND and OR forms) are machine-checked** —
+for each, a CEGAR point set on which no depth-D(g) formula agrees with `g ∘ g'`,
+a DRUP refutation of that CNF, and a `VERIFIED` verdict from our independent
+checker. Together with Lemma 1 for the 187 non-slack classes, **H1 is verified
+for every g on ≤ 4 variables except the two D(g) = 5 classes**
+(`g1 = 0001011001101001`, `g2 = 0001011011101001`); these four instances
+timed out with the plain encoding and were settled later (Lemma T and the
+structured encoding, §3). Trust base: the CNF generator
+(validated against the closure program on all n ≤ 4 functions, but not
+formally verified) and the ~250-line checker.
 
 Stress test on caterpillar functions
 `x₀ ∨ (x₁ ∧ (x₂ ∨ (x₃ ∧ …)))` (read-once, large depth/size slack):
@@ -102,6 +115,338 @@ arguments of this type (any argument that only counts leaves of restricted
 subformulas). Depth-weighted (Kraft-type) counting also fails as stated,
 because restrictions shorten root-to-leaf paths, which moves Kraft weights in
 the wrong direction.
+
+### Lemma T — the tight case (proved; settles one D = 5 instance)
+
+**Lemma T.** Let `g` be non-constant with `L(g) = 2^{D(g)−1}` (write `D = D(g)`),
+and let `g'` be a copy on disjoint variables. If `g` has **no** decomposition
+`g = u₁ ∧ u₂` with `L_{≤D−1}(u₁) + L_{≤D−1}(u₂) ≤ L(g)`, then
+`D(g ∧ g') = D + 1`. Dually, if `g` has no decomposition `g = w₁ ∨ w₂` with
+`L_{≤D−1}(w₁) + L_{≤D−1}(w₂) ≤ L(g)`, then `D(g ∨ g') = D + 1`.
+
+*Proof.* Simplification rules used throughout: substituting constants for
+leaves, a gate with an absorbing constant child (0 for AND, 1 for OR) becomes
+that constant (its other subtree is deleted), and a gate with an identity
+constant child is replaced by its other child. Suppose `φ` has depth `≤ D` and
+computes `G = g(x) ∧ g(y)`. By
+Lemma 1, `L(G) = 2L(g) = 2^D`, so `φ` has exactly `2^D` leaves: it is the
+complete tree of depth `D`, and (restricting `y`, resp. `x`) it has exactly
+`L(g)` x-leaves and `L(g)` y-leaves. Let `S = g⁻¹(1)`. For `y* ∈ S`, `φ|_{y=y*}`
+computes `g` and simplifies to a formula with at most `L(g)` leaves, hence no
+x-leaf is deleted: no gate on a path to an x-leaf is absorbed. Consequently
+the simplified formula — the *x-skeleton* `ψ_X` (delete y-only subtrees,
+bypass their parents) — is the same for every `y* ∈ S`; likewise a y-skeleton
+`ψ_Y` for every `x* ∈ S`.
+Let `c₁, c₂` be the root's children (complete subtrees with `2^{D−1} = L(g)`
+leaves each). If `c₁` were x-only it would contain all `L(g)` x-leaves, so `c₂`
+would be y-only and `ψ_X = c₁` would compute `g` with depth `D − 1`,
+contradicting `D(g) = D`; the cases "`c₁` y-only" and "`c₂` pure" are the same
+with the roles of the children or of x and y swapped. So both `cᵢ` are mixed, the root survives in `ψ_X`,
+and `ψ_X = op(ψ_X(c₁), ψ_X(c₂))` with `uᵢ(x) := cᵢ(x, y*)` (all `y* ∈ S`)
+computed by `ψ_X(cᵢ)`, of depth `≤ D − 1`, with leaf counts summing to `L(g)`.
+Similarly `vᵢ(y) := cᵢ(x*, y)`. For `x*, y* ∈ S`, `uᵢ(x*) = cᵢ(x*, y*) = vᵢ(y*)`,
+so each `uᵢ` is constant (= `κᵢ`) on `S`.
+If `op = OR`: `g = u₁ ∨ u₂`, so `uᵢ ≤ g`; since `g = 1` on `S`, some `κᵢ = 1`, so
+`uᵢ = g` is computed with depth `≤ D − 1` — contradiction. Hence `op = AND` and
+`g = u₁ ∧ u₂` with `L_{≤D−1}(u₁) + L_{≤D−1}(u₂) ≤ L(g)`. The OR statement follows
+by applying this to `¬g` (De Morgan; `L`, `D`, `L_{≤d}` are invariant under
+negation). ∎
+
+*Remark.* Everything up to and including the exclusion of an OR root uses
+only tightness (`L(g) = 2^{D−1}`, hence `L(G) = 2^D`) and `D(g) = D`; only the
+final step uses the decomposition hypothesis. The structural conditions
+(a)–(d) below therefore hold for every tight `g`. The converse of Lemma T is
+false: H1 holds for some tight classes that do have decompositions of cost
+exactly `L(g)` (e.g. `0000000100111101`, both forms; EXACT-1 on 3 bits).
+
+*Review.* Independent adversarial review (`agents/review_lemma_T.md`):
+proof correct (two cosmetic omissions, now fixed), check script and
+`size_depth_closure.cpp` correct (reviewer's own closure: 0 mismatches on all
+65,534 functions), conditions (a)–(d) valid and reproduced with the
+reviewer's own encoding (all four D = 5 instances UNSAT), one miscount
+corrected. An AI review is not a substitute for human expert review.
+
+**Application** (exhaustive decomposition search over the closure tables of
+`size_depth_closure.cpp`, which agree with two other closure programs on all
+65,534 non-constant 4-input functions; script `lemma_t_check.py`, results
+`results/lemma_t_check.json`): of the 34 slack classes with m ≤ 4, 28 are
+tight; Lemma T proves the AND form for 2 of them and the OR form for 11
+(13 instances). Twelve of these (10 with D = 4, 2 with D = 3) independently
+confirm the DRUP-certified SAT results (no disagreement). In particular it
+**proves H1 in the OR form for the D = 5 class `g1 = 0001011001101001`**,
+which the SAT approach could not settle in 1 h. It leaves open
+`g1` (AND form) and `g2 = 0001011011101001` (both forms), for which the
+required decompositions exist.
+
+**The last three instances** (`h1_depth5_structured.py`). The proof of
+Lemma T yields necessary conditions on any depth-`D` formula for `G` in the
+tight case: (a) exactly `L(g)` leaves per side; (b) root gate AND (OR form:
+OR); (c) both root children mixed; (d) no absorption — a pure subtree whose
+sibling contains leaves of the other side evaluates to the identity of the
+parent gate at every anchor (`y* ∈ S` resp. `x* ∈ S`). Adding (a)–(d) to the
+depth-5 CNF, all three instances become UNSAT in ≈ 15 s each (previously
+> 1 h timeouts), and **DRUP proofs for all three were verified** by our
+checker (`certify_depth5_structured.py`,
+`results/certificates_h1_depth5_structured.json`). Controls: with (a)+(d) only,
+the known depth-3 formulas for `XOR₂ ∧ XOR₂'` / `XOR₂ ∨ XOR₂'` are found; with
+all constraints the certified-UNSAT EXACT1₃ instances stay UNSAT.
+
+**Status of H1 for m ≤ 4 (both forms, all 221 full-support classes):**
+holds in every case. Evidence: Lemma 1 (187 classes); plain-encoding DRUP
+certificates (64 instances, independent of Lemma T); Lemma T + closure tables
+(g1 OR); structured-encoding DRUP certificates (g1 AND, g2 AND, g2 OR) —
+**these last three additionally rely on the correctness of the Lemma T
+argument** — a written (not machine-checked) proof that passed an independent
+adversarial review (`agents/review_lemma_T.md`).
+
+**Beyond m ≤ 4.** The 8-variable caterpillar `cat₈` is tight (`L = 8 = 2³`,
+`D = 4`). The plain encoding timed out (40 min) on both 16-variable instances
+`cat₈ ∧ cat₈'` and `cat₈ ∨ cat₈'`; with constraints (a)–(d) both are UNSAT in
+seconds, with verified DRUP proofs (`results/certificates_caterpillar8_structured.json`)
+— again conditional on Lemma T. (Session 2: `cat₈` now has a SAT-free proof via
+Lemma R + Lemma 1′, and `cat₇` — `L = 7`, not tight in the sense of Lemma T —
+is settled in both forms by Lemma S and by Lemma T′; see "Session 2" below.)
+
+### Lead — "cross" hard cores (experiment `h1_cross_core.py`)
+
+For anchors `x*, y*` with `g(x*) = g(y*) = c` (`c = 1` for the AND form,
+`c = 0` for OR), the **cross** `C = {(x, y*)} ∪ {(x*, y)}` carries two copies of
+`g` glued at one point. If no depth-`D(g)` formula agrees with `G` on `C`,
+H1 for `g` reduces to a statement about this much smaller partial function.
+Data (`results/h1_cross_core_final.json`): 64 of the 68 instances completed
+(the run was stopped on the four D = 5 instances, which have no per-call time
+limit in this script). Some cross suffices in **49 of 64** (42 of them with a
+diagonal anchor `x* = y*`). Strong correlation with tightness: the cross
+suffices in **47 of the 52** completed instances of tight classes (`L = 8`) but
+only **2 of the 12** instances of non-tight classes (`L = 7`). This matches
+Lemma T: in the tight case every leaf is indispensable, and the anchor
+restrictions — exactly what the cross contains — already impose the
+no-absorption structure. In non-tight cases spare leaves allow
+anchor-specific absorption, and hardness needs points off the cross.
+
+**Proposition C (proved; a reformulation).** For a diagonal anchor `a`,
+some depth-`≤ d` formula agrees with `G` on the cross `C(a, a)` **iff** there is
+a formula `ψ(z)` of depth `≤ d` whose leaves are split into two disjoint sets
+`P_X ∪ P_Y` such that fixing every leaf of `P_Y` to its value at `z = a` leaves a
+formula computing `g`, and likewise for `P_X`.
+*Proof.* Rename `x_i, y_i ↦ z_i` (and back); restricting `y = a` is exactly
+fixing the `y`-leaves to their values at `a`. ∎
+
+So "the cross forces `D(g)+1`" means exactly: `g` has no *doubly redundant*
+depth-`D(g)` formula (two disjoint leaf sets, each sufficient on its own when
+the other is frozen at `a`). This is a clean combinatorial property of `g`
+that might be provable for structured families; not pursued further yet.
+
+### Session 2 — beyond tightness: Lemmas T′, R, S
+
+Notation: `L_{≤d}(g)` = least number of leaves of a depth-`≤ d` formula for `g`
+(∞ if `d < D(g)`). New tool `tools/formula_sizedepth_sat.py` computes it by
+SAT + CEGAR; validated against the exhaustive closure `size_depth_closure`
+on all 904 (function, depth) pairs with n = 3 and 900 boundary checks
+(`L−1` UNSAT, `L` SAT; 300 random n = 4 functions × 3 depths): 0 mismatches
+(`tools/validation/validate_sizedepth.py`, log alongside; a smaller version
+runs in `test_tools.py`).
+
+**Lemma T′ (depth-tight version of Lemma T).** Let `g` be non-constant,
+`D = D(g)`, and `L_{≤D}(g) ≥ 2^{D−1}`. Then every depth-`≤ D` formula for
+`G = g(x) ∧ g(y)` satisfies conditions (a)–(d) above (with `2^{D−1}` leaves per
+side), and if `g` has no decomposition `g = u₁ ∧ u₂` with
+`L_{≤D−1}(u₁) + L_{≤D−1}(u₂) ≤ 2^{D−1}`, then `D(G) = D + 1`. Dually for OR.
+(If `L_{≤D}(g) > 2^{D−1}`, no depth-`D` formula for `G` exists at all, by
+Lemma 1′, and the statement is vacuous.)
+
+*Proof.* Lemma T uses `L(g)` only through two facts, and both hold for
+`L_{≤D}(g)`. (i) Restricting `y = y* ∈ S` turns `φ` into a formula of depth
+`≤ D` for `g` whose leaves are among the x-leaves of `φ`; so `φ` has
+`≥ L_{≤D}(g) ≥ 2^{D−1}` x-leaves, and likewise y-leaves. Since `φ` has
+`≤ 2^D` leaves, it is the complete tree of depth `D` with exactly `2^{D−1}`
+leaves per side (and `L_{≤D}(g) = 2^{D−1}`). (ii) The simplified restriction
+still has `≥ L_{≤D}(g) = 2^{D−1}` leaves, i.e. *all* x-leaves survive. This is
+the no-absorption property, so the x-skeleton is the same for every
+`y* ∈ S`. From there the proof of Lemma T goes through verbatim with
+`2^{D−1}` in place of `L(g)`: both root children mixed, `uᵢ` constant on `S`,
+the OR root excluded, and the decomposition `g = u₁ ∧ u₂` with leaf counts
+summing to `2^{D−1}`. ∎
+
+Lemma T is the special case `L(g) = 2^{D−1}` (as `L_{≤D}(g) ≥ L(g)`). For
+m ≤ 4 nothing changes (all slack classes have `L_{≤D} = L`), but beyond that
+it is strictly more general: `cat₇` has `L = 7` but `L_{≤4} = 8`: `≥ 8` by
+Lemma R (below), `≤ 8` by the depth-4 formula
+`(x₀ ∨ (x₁∧x₂)) ∨ ((x₁∧x₃) ∧ (x₄ ∨ (x₅∧x₆)))` (checked on all 128 inputs;
+found by the reviewer; our SAT run found another 8-leaf formula).
+`D(cat₇) ≥ 4` is DRUP-certified and was confirmed by the reviewer with an
+exhaustive depth-3 closure (no SAT).
+*Review:* checked step by step by an independent adversarial AI agent
+(`agents/review_session2_adversarial.md`: correct, including (a)–(d), the OR
+root exclusion and the OR form). Not reviewed by a human expert.
+
+**Lemma R (read-once lower bound for caterpillars).** Let `C^∨_1 = C^∧_1 = x₀`,
+`C^∨_r = x₀ ∨ C^∧_{r−1}(x₁, …, x_{r−1})`,
+`C^∧_r = x₀ ∧ C^∨_{r−1}(x₁, …, x_{r−1})`, and `cat_r = C^∨_r`. Every De Morgan
+formula for `C^∨_r` or `C^∧_r` with exactly `r` leaves has depth `r − 1`.
+Hence `L_{≤d}(cat_r) ≥ r + 1` for every `d < r − 1`.
+
+*Proof.*
+1. *Essential variables.* By induction, `C^∨_r` and `C^∧_r` depend on all
+   `r` variables. For `x₀` in `C^∨_r`, set `x₁ = 0`, so that `C^∧_{r−1} = 0`.
+   For `xᵢ` with `i ≥ 1`, set `x₀ = 0` and use the induction hypothesis.
+   `C^∧_r` is dual.
+2. *Reduction.* Any formula for a function with `r` essential variables has
+   `≥ r` leaves (so `L_{≤d}(cat_r) ≥ r + 1` once `r`-leaf formulas are ruled
+   out at depth `d`), and one with exactly `r` leaves reads each variable
+   exactly once. So the root's two
+   subformulas compute `h₁(A)` and `h₂(B)` on disjoint non-empty variable
+   sets with `A ⊔ B = {x₀, …, x_{r−1}}`. Take `f = C^∨_r` with `r ≥ 2`
+   (`C^∧_r` is dual) and `x₀ ∈ A`.
+3. *The root is not AND.* Fixing `x₀ = 1` and the rest of `A` arbitrarily
+   gives `f = 1` for every value of `B`. So `h₂ ≡ 1`, and `f = h₁(A)` would
+   not depend on `B ≠ ∅`.
+4. *The root splits off `x₀` alone.* So the root is OR. Suppose
+   `A' = A ∖ {x₀} ≠ ∅`. Setting `x₀ = 0` gives
+   `C^∧_{r−1}(x₁, …) = h₁(0, A') ∨ h₂(B)`. If `x₁ ∈ A'`, setting `x₁ = 0` makes
+   the left side 0, so `h₂ ≡ 0` and `C^∧_{r−1}` would not depend on `B ≠ ∅`.
+   If `x₁ ∈ B`, symmetrically `h₁(0, ·) ≡ 0` on the rest of `A'`, and
+   `C^∧_{r−1}` would not depend on `A' ≠ ∅`. Hence `A = {x₀}`.
+5. *The children.* From `x₀ = 0`: `h₁(0) = 0` (else `C^∧_{r−1} ≡ 1`) and
+   `h₂ = C^∧_{r−1}`. The B-child is then an `(r−1)`-leaf formula for
+   `C^∧_{r−1}`, which by induction has depth `r − 2`. So `φ` has depth
+   `r − 1`. ∎
+
+This is the classical uniqueness of read-once formulas, specialised to
+caterpillars and proved here to keep the argument self-contained.
+
+**Corollary (cat₈, SAT-free proof of H1 in both forms).**
+* `D(cat₈) ≥ 4`: a depth-3 formula has at most 8 leaves, and by Lemma R an
+  8-leaf formula for `cat₈` has depth 7.
+* `D(cat₈) ≤ 4`: the formula
+  `(((x₆∨x₇)∧(x₁∧x₅))∨((x₁∧x₂)∨(x₀∨x₄)))∧((x₀∨(x₁∧x₂))∨((x₁∧x₃)∨(x₂∧¬x₄)))`
+  computes `cat₈`, checked on all 256 inputs.
+* `L_{≤4}(cat₈) ≥ 9 > 2³`, by Lemma R.
+
+By Lemma 1′, `D(cat₈ ∧ cat₈') = D(cat₈ ∨ cat₈') = 5`. This replaces the
+session-1 argument, which depended on Lemma T plus DRUP. `L_{≤4}(cat₈) ≥ 9` is
+also DRUP-certified (`results/h1_structured.json`).
+
+**Lemma S (survival constraints; valid for every g).** Let `D = D(g)` and
+`ℓ ≤ L_{≤D}(g)`. Let `φ` be any depth-`≤ D` formula, padded to the complete
+tree of depth `D` by `l ↦ (l ∧ l)`, computing `G = g(x) ∧ g(y)`. Then:
+* (c) both root children contain x-leaves and y-leaves;
+* (s) for every `y* ∈ S`, at least `ℓ` x-leaves survive the substitution
+  `y = y*` followed by constant propagation, and symmetrically for y-leaves
+  and `x* ∈ S`.
+
+Here `S = g⁻¹(1)`. For the OR form, `G = g(x) ∨ g(y)` and `S = g⁻¹(0)`.
+
+*Proof.*
+* (s): the simplified formula computes `g` with depth `≤ D`, and its leaves
+  are exactly the survivors.
+* (c): an x-free root child is constant under `y = y*`. If that constant is
+  absorbing, `G(·, y*) = g` would be constant. If it is the identity, the
+  other child would compute `g` with depth `D − 1`.
+
+Padding affects neither argument. ∎
+
+Lemma S is elementary and needs no tightness. Unlike (a)–(d), it does *not*
+rely on Lemma T/T′.
+
+*Encoding* (`experiments/krw_composition/h1_survival.py`): for each anchor,
+three exact (two-directional) definitions on the complete tree:
+* "constant after substitution" (`CF`);
+* "killed by an absorbing constant sibling" (`KL`);
+* "survives" (`SV`).
+
+These feed a cardinality constraint `≥ ℓ`.
+
+*Self-test* (`h1_survival.py selftest`, rewritten after review finding M1 —
+the first version effectively tested the "SAT at the minimum" direction in
+only 28 of 300 trials): (1) for 300 random complete trees fixed by
+assumptions, with random anchor subsets, the model values of "constant" and
+"survives" at **every position and every anchor** equal a direct syntactic
+simulation (16,170 node checks, 0 mismatches); (2) on 100 rejection-sampled
+trees whose minimum survivor count is ≥ 1, the CNF is SAT at `ℓ = min` and
+UNSAT at `ℓ = min + 1` (200 checks, 0 mismatches). The reviewer's own
+per-node test (420k node checks) also found 0 mismatches.
+
+*Control* (`h1_survival.py control`, results in
+`results/h1_survival_control.json`): at depth `D + 1`, where formulas for `G`
+exist, the survival-only CNF **without (c)** (which is valid only at depth
+`D(g)`; the reviewer found 486 of 1,016 real depth-`(D+1)` formulas violating
+it) must be SAT. An earlier ad-hoc run gave SAT for 5 of the 12 strictly slack
+instances before it was stopped; the reviewer's independent control was also
+SAT.
+
+**Results with Lemma S** (`results/h1_survival.json`). Every UNSAT below has
+a verified DRUP certificate. The hypotheses `D(g) ≥ D` and `ℓ ≤ L_{≤D}(g)` are
+DRUP-certified too.
+
+| Instances | `D` | `ℓ` | Lemma S solve time | Plain encoding (session 1) |
+|---|---|---|---|---|
+| The 6 strictly slack classes with m ≤ 4 (`L_{≤4} = 7 < 8`), AND and OR forms (12 instances) | 4 | 7 | 1–22 s each, all UNSAT | 35–126 s each |
+| `cat₇`, AND form | 4 | 8 | 7 s, UNSAT | timeout (40 min) |
+| `cat₇`, OR form | 4 | 8 | 15 s, UNSAT | UNSAT in 23 min (not certified) |
+| `g1`, `g2` (D = 5) | 5 | 16 | run stopped before the survival step (CPU contention); these still rely on Lemma T | — |
+
+So the 12 strictly slack instances with m ≤ 4, and `cat₇` in both forms, now
+have certified refutations that depend only on Lemma S. For `cat₇` this
+removes the dependence on Lemma T′. (The m ≤ 4 instances were already
+certified with the plain encoding in session 1; the point here is speed.)
+`h1_structured.py`, the Lemma T′ route, also refutes `cat₇` in both forms
+(≈ 2 s, DRUP-verified).
+
+**Caterpillars (AND-OR paths)** (`results/caterpillar_sizedepth.json`,
+`caterpillar_ld_points.json`, `caterpillar_split.json`,
+`h1_structured.json`, `h1_survival.json`):
+* **Monotonicity:** `D(cat_r)` is non-decreasing in `r`. Fixing `x_{r−1}` to
+  the identity of the last gate turns `cat_r` into `cat_{r−1}`.
+* **Upper bounds:** the split identity
+  `cat_r = cat_{2k−1}(x₀..x_{2k−2}) ∨ (x₁x₃⋯x_{2k−1} ∧ cat_{r−2k}(x_{2k}..))`
+  gives explicit formulas, verified on all inputs, of depth 5 for every
+  `11 ≤ r ≤ 16` (and depth 7 for `r = 32`, so the method stops there).
+
+| r | D(cat_r) | L = r vs 2^{D−1} | L_{≤D}(cat_r) | H1 status (both forms) |
+|---|---|---|---|---|
+| 2, 3, 5, 6, 9, 10 | 1, 2, 3, 3, 4, 4 | r > 2^{D−1} | — | Lemma 1 (no slack) |
+| 4 | 3 | = | 4 | m ≤ 4 results (DRUP) |
+| 7 | 4 | 7 < 8 | **8** (SAT; ≥ 8 by Lemma R) | depth-tight: Lemma T′ + DRUP, and Lemma S + DRUP |
+| 8 | 4 | = 8 | ≥ 9 (Lemma R; DRUP) | **Lemma 1′, SAT-free** |
+| 11 | 5 | 11 < 16 | **14** (13 UNSAT, 14 SAT) | **strictly slack**; Lemma S run in progress (22 variables) |
+| 12–14 | 5 | < 16 | ≥ r+1 (Lemma R); ≤ 16 (construction, r = 12) | open |
+| 15 | 5 | < 16 | ≥ 16 (Lemma R) | depth-tight or Lemma 1′; SAT check in progress |
+| 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |
+
+How the depths are established:
+* `D(cat₇..cat₁₀) = 4` and `D(cat₁₁) = 5` come from SAT (CEGAR). The depth-4
+  lower bound for `cat₇` is DRUP-certified; the one for `cat₁₁` is pending.
+* `D(cat₁₆) = 5` is fully by hand: Lemma R gives `≥ 5`, and the construction
+  gives `≤ 5`. That makes `cat₁₆` the largest instance of H1 settled here,
+  32 variables in `G`, with a short human-checkable proof.
+
+The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
+Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
+in the literature DB; not verified by us), this family is finite.
+
+**Observation (finiteness for bounded depth).** If `L_{≤D}(g) > 2^{D−1}`,
+H1 holds by Lemma 1′. Otherwise `g` has a formula with `≤ 2^{D−1}` leaves,
+hence `≤ 2^{D−1}` essential variables. So, for each fixed `D₀`, the
+statement "H1 holds for every Boolean function `g` with `D(g) ≤ D₀`" (any
+number of variables) is equivalent to a finite check over functions with at
+most `2^{D₀−1}` essential variables that have depth-`D(g)` formulas with
+`≤ 2^{D(g)−1}` leaves.
+
+For `D₀ = 3` this is already done: slack with `D = 3` forces `≤ 4` leaves,
+hence `≤ 4` variables, which the m ≤ 4 results cover.
+
+For `D₀ = 4` the check covers functions with `k ≤ 8` essential variables and
+depth-4 formulas with `≤ 8` leaves:
+* `k ≤ 4`: done (m ≤ 4 results).
+* `k = 5`: the census below.
+* `k = 8`: exactly the read-once functions whose read-once depth is 4. They
+  are depth-tight, so Lemma T′ applies.
+* `k = 6, 7`: formulas with one or two repeated reads.
+
+The enumeration for `k ≥ 6` needs NPN reduction on 6–8 variables; it is
+feasible in principle but not done. For `D₀ = 5` (up to 16 essential
+variables) it is out of reach.
 
 ## 4. Relation to known work (to be checked)
 

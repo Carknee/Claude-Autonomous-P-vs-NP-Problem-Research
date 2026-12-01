@@ -81,6 +81,8 @@ were blocked by the environment's network policy; web search worked.
 | E2 | A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev, "Finding efficient circuits using SAT-solvers", SAT 2009 | SAT encodings for exact circuit size | Our encoding is in this tradition | BK |
 | E3 | M. Soeken et al., "Classifying functions with exact synthesis", ISMVL 2017 | Exact synthesis classification; partial table 2,2,5,20,34,75 for costs 0–5 (n = 4) | Cross-check of our table | WS |
 | E4 | R. Cox, "Minimal Boolean formulas" (blog, 2011), with A. Healy | Max min formula size (AND/OR count) over 5-variable functions | Possible future cross-check | WS |
+| E5 | U. Brenner, A. Hermann, A. Silvanus, "Constructing depth-optimum circuits for adders and AND-OR paths", arXiv:2012.05550 (Discrete Applied Math., 2022 per search results) | Exponential-time algorithm for optimum-depth AND-OR path circuits; optimum depths for all m ≤ 64; a table reportedly lists optimum depth and optimum size of "strongly depth-optimal formulas" | Our caterpillars `cat_r` are AND-OR paths; their table would cross-check our `D(cat_r)` and possibly give `L_{≤D}(cat_r)`, which decides H1 via Lemma 1′ / T′ (A2b). **Unread** (arxiv.org blocked; thesis host bonndoc.ulb.uni-bonn.de not resolvable in this environment); model (monotone or not) unknown | WS (search snippets only) |
+| E6 | S. B. Grinchuk, AND-OR path / adder depth upper bound `log₂ m + log₂ log₂ m + 3` (cited in E5 and in arXiv:1710.08267) | Upper bound on AND-OR path depth | Caterpillars have unbounded depth slack, so H1 for them is never implied by Lemma 1 for large m | WS (secondary citation only) |
 
 ## Proof complexity
 

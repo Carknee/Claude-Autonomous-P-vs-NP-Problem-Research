@@ -10,10 +10,22 @@
 //     that passed the RUP test against the then-current D.  If unit
 //     propagation on D + {~l : l in C} reaches a conflict, then D |= C.
 //     By induction every clause in D is implied by the original formula F.
-//   * Deletion lines are IGNORED.  Keeping more (implied) clauses can only make
-//     unit propagation stronger; it never introduces a non-implied clause.
-//   * VERIFIED is printed only if unit propagation on D alone (no decisions)
-//     reaches a conflict, i.e. D |= empty clause, hence F is unsatisfiable.
+//   * Deletion lines (session 2) remove one stored copy of the clause with
+//     exactly that literal set.  Clauses that were never stored (unit,
+//     tautological and empty clauses) and deletions that match nothing have
+//     no effect.  Deleting only shrinks D, so D always remains a subset of
+//     {original clauses} U {verified lemmas}: every clause in D is still
+//     implied by F.  Top-level literals are never unassigned, even if the
+//     clause that implied them (a "reason") is deleted later; each such
+//     literal was derived by unit propagation from implied clauses, so it is
+//     itself implied by F.  Let T be the set of top-level literals: every
+//     literal in T is implied by F.  (Version 1 ignored all deletions; that
+//     is also sound, only slower.)
+//   * VERIFIED is printed only if unit propagation on D together with the
+//     top-level literals T (no decisions) reaches a conflict.  Since D and T
+//     are implied by F, F is unsatisfiable.
+//   * Inputs are bounded: variable indices above MAXVAR are a PARSE ERROR
+//     (prevents huge allocations / int overflow on hostile files).
 //
 // Usage: drup_check formula.cnf proof.drat
 #include <cstdio>
@@ -24,6 +36,9 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <algorithm>
+#include <unordered_map>
+#include <cstdint>
 
 using namespace std;
 
@@ -34,12 +49,49 @@ static vector<signed char> val;              // val[var]: 0 unassigned, 1 true, 
 static vector<int> trail;
 static size_t qhead = 0;
 static bool top_conflict = false;
+static vector<char> deleted;                 // deleted[cid]
+static unordered_map<uint64_t, vector<int>> by_key;   // hash of sorted literal set -> clause ids
+
+static vector<int> sorted_set(const vector<int>& c) {
+    vector<int> s(c);
+    sort(s.begin(), s.end());
+    s.erase(unique(s.begin(), s.end()), s.end());
+    return s;
+}
+static uint64_t key_of(const vector<int>& s) {   // s sorted, duplicate-free
+    uint64_t h = 1469598103934665603ULL;
+    for (int l : s) { h ^= (uint64_t)(uint32_t)l; h *= 1099511628211ULL; }
+    return h;
+}
+static void store(int cid) {
+    deleted.push_back(0);
+    by_key[key_of(sorted_set(clauses[cid]))].push_back(cid);
+}
+// remove one stored clause with exactly this literal set (if any)
+static bool delete_clause(const vector<int>& c) {
+    vector<int> s = sorted_set(c);
+    auto it = by_key.find(key_of(s));
+    if (it == by_key.end()) return false;
+    vector<int>& ids = it->second;
+    for (size_t k = 0; k < ids.size(); k++) {
+        int cid = ids[k];
+        if (!deleted[cid] && sorted_set(clauses[cid]) == s) {
+            deleted[cid] = 1;
+            ids.erase(ids.begin() + k);
+            return true;
+        }
+    }
+    return false;
+}
 
 static inline int li(int lit) { return 2 * abs(lit) + (lit < 0); }
 static inline int value(int lit) { int v = val[abs(lit)]; return lit > 0 ? v : -v; }
 static inline void assign(int lit) { val[abs(lit)] = lit > 0 ? 1 : -1; trail.push_back(lit); }
 
+static const int MAXVAR = 1 << 24;
+static void parse_error(const char* what, const std::string& tok);
 static void ensure_var(int v) {
+    if (v > MAXVAR) parse_error("variable index exceeds MAXVAR", std::to_string(v));
     if (v > nvars) {
         nvars = v;
         val.resize(nvars + 1, 0);
@@ -57,6 +109,7 @@ static bool propagate() {
         bool conflict = false;
         for (; i < ws.size(); i++) {
             int cid = ws[i];
+            if (deleted[cid]) continue;          // drop deleted clauses from the watch list
             vector<int>& c = clauses[cid];
             if (conflict) { ws[j++] = cid; continue; }
             if (c[0] == falselit) swap(c[0], c[1]);
@@ -108,6 +161,7 @@ static void add_clause(vector<int> c) {
         if (d.size() >= 2) {
             int cid = clauses.size();
             clauses.push_back(d);
+            store(cid);
             watches[li(clauses[cid][0])].push_back(cid);
             watches[li(clauses[cid][1])].push_back(cid);
         }
@@ -119,6 +173,7 @@ static void add_clause(vector<int> c) {
     }
     int cid = clauses.size();
     clauses.push_back(d);
+    store(cid);
     watches[li(clauses[cid][0])].push_back(cid);
     watches[li(clauses[cid][1])].push_back(cid);
 }
@@ -176,7 +231,7 @@ int main(int argc, char** argv) {
             string a, b, v, cc, extra;
             ss >> a >> b >> v >> cc;
             long lv, lc;
-            if (hv >= 0 || b != "cnf" || !parse_int(v, lv) || !parse_int(cc, lc) || lv < 0 || lc < 0 || (ss >> extra))
+            if (hv >= 0 || a != "p" || b != "cnf" || !parse_int(v, lv) || !parse_int(cc, lc) || lv < 0 || lc < 0 || (ss >> extra))
                 parse_error("bad or duplicate header", line);
             hv = lv; hc = lc; ensure_var(hv > 0 ? hv : 1);
             continue;
@@ -198,7 +253,7 @@ int main(int argc, char** argv) {
     fprintf(stderr, "read %ld clauses, %d vars\n", ncl, nvars);
     ifstream prf(argv[2]);
     if (!prf) parse_error("cannot open proof", argv[2]);
-    long nl = 0, nd = 0;
+    long nl = 0, nd = 0, ndel_applied = 0;
     c.clear(); del = false;
     bool started = false;
     while (!top_conflict && (prf >> tok)) {
@@ -210,7 +265,7 @@ int main(int argc, char** argv) {
         if (!parse_int(tok, x)) parse_error("non-integer token in proof", tok);
         if (x != 0) { ensure_var((int)labs(x)); c.push_back((int)x); started = true; continue; }
         // end of a proof clause
-        if (del) { nd++; }
+        if (del) { nd++; if (delete_clause(c)) ndel_applied++; }
         else {
             nl++;
             if (!rup(c)) {
@@ -223,7 +278,7 @@ int main(int argc, char** argv) {
     }
     if (!top_conflict && started) parse_error("unterminated clause at end of proof", "");
     if (top_conflict) {
-        printf("VERIFIED: formula is unsatisfiable (%ld lemmas checked, %ld deletions ignored)\n", nl, nd);
+        printf("VERIFIED: formula is unsatisfiable (%ld lemmas checked, %ld of %ld deletions applied)\n", nl, ndel_applied, nd);
         return 0;
     }
     printf("FAILED: proof ended without deriving the empty clause (%ld lemmas)\n", nl);

@@ -28,16 +28,20 @@ AND2 = 0b1000
 OR2 = 0b1110
 
 
-def certify(F, n, d, tag, solver="cadical195"):
+def certify(F, n, d, tag, solver="cadical195", timeout=1800, lex_sb=True):
+    """CEGAR to an UNSAT point set, then a DRUP proof of that CNF checked by
+    tools/drup_check.  The same encoding (lex_sb flag) is used for the CEGAR and
+    the certified CNF; both encodings are sound (validated vs closure, n <= 4)."""
     t0 = time.time()
-    res, _, pts, _ = depth_at_most(F, n, d)
+    res, _, pts, _ = depth_at_most(F, n, d, timeout=timeout, lex_sb=lex_sb)
     if res is not False:
-        return {"tag": tag, "status": "not UNSAT (res=%s)" % res}
-    cnf, _ = depth_cnf(F, n, d, pts)
+        return {"tag": tag, "status": "not certified (CEGAR result=%s)" % res,
+                "seconds": round(time.time() - t0, 1)}
+    cnf, _ = depth_cnf(F, n, d, pts, lex_sb=lex_sb)
     ok, msg, plen = certify_unsat(cnf, tag.replace(" ", "_"), solver)
     return {"tag": tag, "n": n, "d": d, "points": len(pts), "clauses": len(cnf),
             "verified": ok, "checker": msg.splitlines()[0] if msg else "",
-            "proof_lines": plen, "seconds": round(time.time() - t0, 1)}
+            "proof_lines": plen, "lex_sb": lex_sb, "seconds": round(time.time() - t0, 1)}
 
 
 def main():

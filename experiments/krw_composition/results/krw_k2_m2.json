@@ -1,0 +1,186 @@
+[
+ {
+  "f": 1,
+  "k": 2,
+  "f_bits": "0001",
+  "g": 1,
+  "m": 2,
+  "g_bits": "0001",
+  "Df": 1,
+  "Dg": 1,
+  "D_comp_upper": 2,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    1,
+    false,
+    0.02,
+    16
+   ]
+  ],
+  "seconds": 0.02
+ },
+ {
+  "f": 1,
+  "k": 2,
+  "f_bits": "0001",
+  "g": 6,
+  "m": 2,
+  "g_bits": "0110",
+  "Df": 1,
+  "Dg": 2,
+  "D_comp_upper": 3,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    2,
+    false,
+    0.02,
+    16
+   ]
+  ],
+  "seconds": 0.02
+ },
+ {
+  "f": 2,
+  "k": 2,
+  "f_bits": "0010",
+  "g": 1,
+  "m": 2,
+  "g_bits": "0001",
+  "Df": 1,
+  "Dg": 1,
+  "D_comp_upper": 2,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    1,
+    false,
+    0.01,
+    16
+   ]
+  ],
+  "seconds": 0.01
+ },
+ {
+  "f": 2,
+  "k": 2,
+  "f_bits": "0010",
+  "g": 6,
+  "m": 2,
+  "g_bits": "0110",
+  "Df": 1,
+  "Dg": 2,
+  "D_comp_upper": 3,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    2,
+    false,
+    0.01,
+    16
+   ]
+  ],
+  "seconds": 0.01
+ },
+ {
+  "f": 6,
+  "k": 2,
+  "f_bits": "0110",
+  "g": 1,
+  "m": 2,
+  "g_bits": "0001",
+  "Df": 2,
+  "Dg": 1,
+  "D_comp_upper": 3,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    2,
+    false,
+    0.01,
+    16
+   ]
+  ],
+  "seconds": 0.01
+ },
+ {
+  "f": 6,
+  "k": 2,
+  "f_bits": "0110",
+  "g": 6,
+  "m": 2,
+  "g_bits": "0110",
+  "Df": 2,
+  "Dg": 2,
+  "D_comp_upper": 4,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    3,
+    false,
+    0.06,
+    16
+   ]
+  ],
+  "seconds": 0.06
+ },
+ {
+  "f": 7,
+  "k": 2,
+  "f_bits": "0111",
+  "g": 1,
+  "m": 2,
+  "g_bits": "0001",
+  "Df": 1,
+  "Dg": 1,
+  "D_comp_upper": 2,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    1,
+    false,
+    0.0,
+    16
+   ]
+  ],
+  "seconds": 0.0
+ },
+ {
+  "f": 7,
+  "k": 2,
+  "f_bits": "0111",
+  "g": 6,
+  "m": 2,
+  "g_bits": "0110",
+  "Df": 1,
+  "Dg": 2,
+  "D_comp_upper": 3,
+  "status": "exact",
+  "defect_lower_bound": 0,
+  "formula": "",
+  "calls": [
+   [
+    2,
+    false,
+    0.02,
+    16
+   ]
+  ],
+  "seconds": 0.02
+ }
+]

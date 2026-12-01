@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.o
+/tools/brute_circuits
+/tools/depth_closure
+/tools/size_closure
+/tools/drup_check/drup_check
+*.cnf
+*.drup

@@ -29,8 +29,17 @@ as statements over all `g`; per NPN representative both forms must be checked.)
 (OR form). Over all 221 full-support NPN classes with m ≤ 4, in **each** form:
 187 hold automatically (Lemma 1), 32 slack classes hold by solver UNSAT at
 depth D(g), and the 2 slack classes with D(g) = 5 timed out in the general
-sweep (dedicated run: `h1_depth5_cases.py`). DRUP certificates:
-`results/certificates_h1_M4.json` (in progress at time of writing).
+sweep (dedicated run: `h1_depth5_cases.py`). **DRUP certificates** (`certify_lower_bounds.py h1 4`, results in
+`results/certificates_h1_M4.json`): **64 of the 68 non-trivial instances
+(all 32 slack classes with D(g) ≤ 4, AND and OR forms) are machine-checked** —
+for each, a CEGAR point set on which no depth-D(g) formula agrees with `g ∘ g'`,
+a DRUP refutation of that CNF, and a `VERIFIED` verdict from our independent
+checker. Together with Lemma 1 for the 187 non-slack classes, **H1 is verified
+for every g on ≤ 4 variables except the two D(g) = 5 classes**
+(`g1 = 0001011001101001`, `g2 = 0001011011101001`), which remain open (1 h runs
+with an extra sound constraint timed out). Trust base: the CNF generator
+(validated against the closure program on all n ≤ 4 functions, but not
+formally verified) and the ~250-line checker.
 
 Stress test on caterpillar functions
 `x₀ ∨ (x₁ ∧ (x₂ ∨ (x₃ ∧ …)))` (read-once, large depth/size slack):

@@ -54,6 +54,7 @@ compositions with positive defect (one open 6-variable case).
 | KRW sweep k=3,m=2 | `results/krw_k3_m2.json` | 63 exact with defect 0; 5 timeouts (all f∘XOR₂ with D(f)=4); XNOR₃∘XOR₂ ≅ XOR₆ defect 0 by Khrapchenko; 4 open (5 ≤ D ≤ 6) |
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
 | H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
+| **H1 DRUP certificates** | `results/certificates_h1_M4.json` | **64/64 VERIFIED** (all D ≤ 4 slack instances, both forms); only the 4 D=5 instances lack certificates |
 | Adversarial review + responses | `agents/` | 3 serious/moderate + 10 minor findings, all addressed |
 
 ## 5. Active investigations
@@ -108,6 +109,9 @@ compositions with positive defect (one open 6-variable case).
 * H1 for the two D=5 classes; H1 in general (any proof must go beyond
   counting).
 * Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 (first non-trivial defect) or 6?
+  KKN partition-LP column generation (`tools/kkn_lp.py`) did not converge in
+  15 min (verified bound only 5.77; LP still at 95.9). Next: exploit the
+  S₃×S₃×Z₂ symmetry to shrink the LP.
   (Khrapchenko: L ≥ 26.46, so 5 ≤ D ≤ 6; SAT at depth 5 timed out after 1 h.
   Plan: a stronger rigorous size bound — e.g. the Karchmer–Kushilevitz–Nisan
   partition LP via column generation — showing L > 32 would give D = 6; or a
@@ -159,4 +163,5 @@ compositions with positive defect (one open 6-variable case).
 Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
-H1 (finite, m ≤ 4): Level 1 (solver evidence; certificates pending).
+H1 (finite, m ≤ 4): Level 2 for all g except the two D=5 classes (machine-checked
+certificates + Lemma 1; trust base: CNF generator + checker); those two: open.

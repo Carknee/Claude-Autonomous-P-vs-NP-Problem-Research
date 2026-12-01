@@ -52,11 +52,11 @@ compositions with positive defect (one open 6-variable case).
 | KRW sweep k=2,m=2 | `results/krw_k2_m2.json` | 8/8 defect 0 |
 | KRW sweep k=2,m=3 | `results/krw_k2_m3.json` | 38 exact with defect 0; XOR₂∘XOR₃: defect 0 by Khrapchenko (D = 6); XOR₂∘EXACT1₃ open (5 ≤ D ≤ 6) |
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
+| H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
 | Adversarial review + responses | `agents/` | 3 serious/moderate + 10 minor findings, all addressed |
 
 ## 5. Active investigations
 
-* H1 OR form (sweep nearly done; only the D=5 classes remain).
 * H1 for the two D=5 slack classes (`g1 = 0001011001101001`, weight ∈ {0,2};
   `g2 = 0001011011101001`), AND and OR forms, with the sound 16/16 leaf-split
   constraint (`h1_depth5_cases.py`).
@@ -118,7 +118,7 @@ compositions with positive defect (one open 6-variable case).
 
 | Experiment | Script | Status |
 |---|---|---|
-| H1 OR sweep | `and_of_copies.py 4 1800 1 OR` | D=4 classes all hold; D=5 classes running |
+| H1 OR sweep | `and_of_copies.py 4 1800 1 OR` | **done**: 187 automatic, 32 UNSAT, 2 timeouts |
 | H1 D=5 cases | `h1_depth5_cases.py 3600` | running |
 | Cross hard cores | `h1_cross_core.py 60` | 64/68 |
 | Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | running |

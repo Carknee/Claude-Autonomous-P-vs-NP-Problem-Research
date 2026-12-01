@@ -24,10 +24,13 @@ as statements over all `g`; per NPN representative both forms must be checked.)
 
 ## 2. Computational evidence
 
-See `experiments/krw_composition/and_of_copies.py` and
-`results/and_of_copies_M4.json`, and the DRUP certificates in
-`results/certificates_h1_M4.json` (filled in as runs complete; see
-RESEARCH_STATE for the current status).
+`experiments/krw_composition/and_of_copies.py`; results
+`results/and_of_copies_M4.json` (AND form) and `results/and_of_copies_M4_OR.json`
+(OR form). Over all 221 full-support NPN classes with m ≤ 4, in **each** form:
+187 hold automatically (Lemma 1), 32 slack classes hold by solver UNSAT at
+depth D(g), and the 2 slack classes with D(g) = 5 timed out in the general
+sweep (dedicated run: `h1_depth5_cases.py`). DRUP certificates:
+`results/certificates_h1_M4.json` (in progress at time of writing).
 
 Stress test on caterpillar functions
 `x₀ ∨ (x₁ ∧ (x₂ ∨ (x₃ ∧ …)))` (read-once, large depth/size slack):

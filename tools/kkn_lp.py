@@ -52,6 +52,30 @@ def _subset_matrix(k):
     return ((idx[:, None] >> np.arange(k)[None, :]) & 1).astype(np.int64)
 
 
+def top_rects(Y, blk, k_top=10):
+    """The k_top best rectangles (by y-weight) of one block, for column generation."""
+    (i, b, S, T) = blk
+    M = Y[np.ix_(S, T)]
+    flip = len(S) > len(T)
+    if flip:
+        M = M.T
+    k = M.shape[0]
+    if k > MAXK:
+        raise ValueError("block too large for exhaustive pricing (k=%d)" % k)
+    sub = _subset_matrix(k)
+    colsums = sub @ M
+    vals = np.where(colsums > 0, colsums, 0).sum(axis=1)
+    order = np.argsort(-vals)[:k_top]
+    out = []
+    for j in order:
+        rows = [r for r in range(k) if sub[j, r]]
+        cols = [c for c in range(M.shape[1]) if colsums[j, c] > 0]
+        if flip:
+            rows, cols = cols, rows
+        out.append((float(vals[j]), [S[r] for r in rows], [T[c] for c in cols]))
+    return out
+
+
 def max_rect(Y, blks, exact=False):
     """Maximum of y(R) over monochromatic rectangles R and an argmax.
     Y: |A| x |B| array (float, or int64 when exact)."""
@@ -82,7 +106,22 @@ def max_rect(Y, blks, exact=False):
     return best, arg
 
 
-def kkn_bound(f, n, max_iter=500, scale=10**6, verbose=False):
+def verified_ratio(y, na, nb, blks, scale=10**6):
+    """Exact (integer) certificate value sum(y)/max_R y(R) for given float duals y."""
+    Yi = np.rint(np.asarray(y).reshape(na, nb) * scale).astype(np.int64)
+    total = int(Yi.sum())
+    mx, _ = max_rect(Yi, blks, exact=True)
+    mx = int(mx)
+    return Fraction(total, mx) if mx > 0 else Fraction(0)
+
+
+def kkn_bound(f, n, max_iter=500, scale=10**6, verbose=False, time_budget=None,
+              k_top=10, verify_every=10):
+    """Returns (best exactly-verified lower bound on L(f), info).  Stops at LP
+    convergence, max_iter, or time_budget seconds; the bound is rigorous in all
+    cases (each candidate dual vector is verified exactly)."""
+    import time as _time
+    t_start = _time.time()
     A, B, blks = blocks(f, n)
     na, nb = len(A), len(B)
     ncell = na * nb
@@ -103,6 +142,7 @@ def kkn_bound(f, n, max_iter=500, scale=10**6, verbose=False):
     for (i, b, S, T) in blks:
         add(S, T)
     y = None
+    best_bound = Fraction(0)
     for it in range(max_iter):
         m = len(cols)
         Aeq = np.zeros((ncell, m))
@@ -116,20 +156,26 @@ def kkn_bound(f, n, max_iter=500, scale=10**6, verbose=False):
             print("  iter %d: LP=%.4f  cols=%d  max y(R)=%.6f" % (it, res.fun, m, v), flush=True)
         if v <= 1 + 1e-9:
             break
+        if it % verify_every == 0:
+            vb_ = verified_ratio(y, na, nb, blks, scale)
+            if vb_ > best_bound:
+                best_bound = vb_
+            if verbose:
+                print("     verified bound so far: %s = %.4f" % (best_bound, float(best_bound)), flush=True)
+        if time_budget is not None and _time.time() - t_start > time_budget:
+            break
         added = add(arg[2], arg[3])
-        # also add the best rectangle of every block (faster convergence)
+        # also add the k_top best rectangles of every block (faster convergence)
         for blk in blks:
-            vb, ab = max_rect(Y, [blk])
-            if vb > 1 + 1e-9:
-                added |= add(ab[2], ab[3])
+            for (vb, Ss, Ts) in top_rects(Y, blk, k_top):
+                if vb > 1 + 1e-9:
+                    added |= add(Ss, Ts)
         if not added:
             break
-    # exact verification with integer weights
-    Yi = np.rint(y.reshape(na, nb) * scale).astype(np.int64)
-    total = int(Yi.sum())
-    mx, _ = max_rect(Yi, blks, exact=True)
-    mx = int(mx)
-    if mx <= 0:
-        return Fraction(0), {"lp_value": float(res.fun)}
-    return Fraction(total, mx), {"lp_value": float(res.fun), "iterations": it + 1,
-                                 "columns": len(cols)}
+    # exact verification with integer weights of the final duals
+    final = verified_ratio(y, na, nb, blks, scale)
+    if final > best_bound:
+        best_bound = final
+    return best_bound, {"lp_value_last": float(res.fun), "iterations": it + 1,
+                        "columns": len(cols), "converged": bool(v <= 1 + 1e-9),
+                        "seconds": round(_time.time() - t_start, 1)}

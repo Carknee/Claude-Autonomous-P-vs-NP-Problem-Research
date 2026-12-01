@@ -128,8 +128,12 @@ def tree_str(tree, n, d, v=1):
 def depth_at_most(f, n, d, solver="cadical195", seed=0, init_points=24, return_cnf=False,
                   timeout=None):
     """Decide D(f) <= d by CEGAR.  Returns (result, tree_or_None, points, cnf_or_None)
-    where result is True / False, or None if `timeout` seconds elapsed."""
-    import threading
+    where result is True / False, or None if `timeout` seconds elapsed.
+
+    Time limits are enforced with chunked conflict budgets (PySAT's CaDiCaL
+    backend does not support interrupt(); an earlier timer-based version
+    therefore only checked the limit between CEGAR iterations -- it never
+    produced wrong answers, but limits were not enforced inside a solve)."""
     rng = random.Random(seed)
     allpts = list(range(1 << n))
     pts = set(rng.sample(allpts, min(init_points, len(allpts))))
@@ -140,15 +144,12 @@ def depth_at_most(f, n, d, solver="cadical195", seed=0, init_points=24, return_c
             if timeout is None:
                 ok = sv.solve()
             else:
-                left = timeout - (time.time() - t_start)
-                if left <= 0:
-                    return None, None, sorted(pts), None
-                timer = threading.Timer(left, sv.interrupt)
-                timer.start()
-                ok = sv.solve_limited(expect_interrupt=True)
-                timer.cancel()
-                if ok is None:
-                    return None, None, sorted(pts), None
+                ok = None
+                while ok is None:
+                    if time.time() - t_start > timeout:
+                        return None, None, sorted(pts), None
+                    sv.conf_budget(20000)
+                    ok = sv.solve_limited()
             if not ok:
                 return False, None, sorted(pts), (cnf if return_cnf else None)
             tree = decode_tree(sv.get_model(), pool, n, d)

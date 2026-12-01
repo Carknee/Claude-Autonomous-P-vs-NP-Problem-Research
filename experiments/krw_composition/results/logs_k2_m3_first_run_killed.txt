@@ -1,0 +1,54 @@
+K=2 M=3: 4 outer classes x 10 inner classes = 40 compositions
+  f=0001 g=00000001 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.1s]
+  f=0001 g=00000111 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0001 g=00000110 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.2s]
+  f=0001 g=00010111 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.2s]
+  f=0001 g=00011000 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0001 g=00011001 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.2s]
+  f=0001 g=00011011 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0001 g=00011110 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.2s]
+  f=0001 g=00010110 Df=1 Dg=4 D(fog)=5 defect=0  [exact, 5.3s]
+  f=0010 g=00000001 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0010 g=00000110 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0010 g=00000111 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0001 g=01101001 Df=1 Dg=4 D(fog)=5 defect=0  [exact, 7.4s]
+  f=0010 g=00010111 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.3s]
+  f=0010 g=00011000 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.2s]
+  f=0010 g=00011001 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.4s]
+  f=0010 g=00011011 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0010 g=00011110 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0010 g=00010110 Df=1 Dg=4 D(fog)=5 defect=0  [exact, 9.1s]
+  f=0110 g=00000001 Df=2 Dg=2 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0110 g=00000110 Df=2 Dg=3 D(fog)=5 defect=0  [exact, 3.7s]
+  f=0110 g=00000111 Df=2 Dg=2 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0010 g=01101001 Df=1 Dg=4 D(fog)=5 defect=0  [exact, 11.9s]
+  f=0110 g=00010111 Df=2 Dg=3 D(fog)=5 defect=0  [exact, 33.7s]
+  f=0110 g=00011000 Df=2 Dg=3 D(fog)=5 defect=0  [exact, 17.1s]
+  f=0110 g=00011001 Df=2 Dg=3 D(fog)=5 defect=0  [exact, 12.7s]
+  f=0110 g=00011011 Df=2 Dg=2 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0110 g=00011110 Df=2 Dg=3 D(fog)=5 defect=0  [exact, 7.0s]
+Exception in thread Thread-49:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 1345, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pysat/solvers.py", line 1214, in interrupt
+    self.solver.interrupt()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pysat/solvers.py", line 2838, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+  f=0110 g=00010110 Df=2 Dg=4 D(fog)<=6 defect>=0  [timeout_at_d=5, 1380.1s]
+  f=0111 g=00000001 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0111 g=00000110 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0111 g=00000111 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0111 g=00010110 Df=1 Dg=4 D(fog)=5 defect=0  [exact, 14.4s]
+  f=0111 g=00010111 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.4s]
+  f=0111 g=00011000 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.3s]
+  f=0111 g=00011001 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.2s]
+  f=0111 g=00011011 Df=1 Dg=2 D(fog)=3 defect=0  [exact, 0.0s]
+  f=0111 g=00011110 Df=1 Dg=3 D(fog)=4 defect=0  [exact, 0.1s]
+  f=0111 g=01101001 Df=1 Dg=4 D(fog)=5 defect=0  [exact, 15.9s]

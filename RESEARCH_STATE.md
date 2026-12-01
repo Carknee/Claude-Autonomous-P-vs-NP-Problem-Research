@@ -64,7 +64,6 @@ compositions with positive defect (one open 6-variable case).
   constraint (`h1_depth5_cases.py`).
 * Cross hard cores (`h1_cross_core.py`): 64/68 instances done, cross suffices
   in 49.
-* Caterpillar stress test r = 7, 8 (`caterpillar_h1.py`).
 
 ## 6. Failed approaches / negative results
 
@@ -128,7 +127,7 @@ compositions with positive defect (one open 6-variable case).
 | H1 OR sweep | `and_of_copies.py 4 1800 1 OR` | **done**: 187 automatic, 32 UNSAT, 2 timeouts |
 | H1 D=5 cases | `h1_depth5_cases.py 3600` | running |
 | Cross hard cores | `h1_cross_core.py 60` | 64/68 |
-| Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | running |
+| Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | **done**: r=7 OR holds (14 vars); r=7 AND, r=8 AND/OR timeouts (40 min each) |
 | KRW k=3,m=2 | `krw_small.py 3 2 1200 1` | **done**: 63 exact δ=0, 5 timeouts |
 | XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | **timeout** after 3608 s (lex_sb, 43 points) — still open |
 | Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |

@@ -64,7 +64,6 @@ compositions with positive defect (one open 6-variable case).
   in 49.
 * Caterpillar stress test r = 7, 8 (`caterpillar_h1.py`).
 * KRW sweep k=3, m=2 (nearly done; inner-XOR cases with D(f)=4 time out).
-* Open case XOR₂∘EXACT1₃ at depth 5 (`open_case_xor_exact1.py`).
 
 ## 6. Failed approaches / negative results
 
@@ -109,6 +108,10 @@ compositions with positive defect (one open 6-variable case).
 * H1 for the two D=5 classes; H1 in general (any proof must go beyond
   counting).
 * Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 (first non-trivial defect) or 6?
+  (Khrapchenko: L ≥ 26.46, so 5 ≤ D ≤ 6; SAT at depth 5 timed out after 1 h.
+  Plan: a stronger rigorous size bound — e.g. the Karchmer–Kushilevitz–Nisan
+  partition LP via column generation — showing L > 32 would give D = 6; or a
+  multi-hour SAT run.)
 * Which `g` admit doubly redundant depth-`D(g)` formulas?
 * Is the defect `D(f)+D(g)−D(f∘g)` always ≤ 1?
 * Formula-size analogue `L(f∘g)` vs `L(f)L(g)` (A3, not started).
@@ -123,7 +126,7 @@ compositions with positive defect (one open 6-variable case).
 | Cross hard cores | `h1_cross_core.py 60` | 64/68 |
 | Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | running |
 | KRW k=3,m=2 | `krw_small.py 3 2 1200 1` | nearly done |
-| XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | running |
+| XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | **timeout** after 3608 s (lex_sb, 43 points) — still open |
 | Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |
 
 ## 10. Known limitations

@@ -1,2 +1,58 @@
 # Claude-Autonomous-P-vs-NP-Problem-Research
-Claude Code, Running Opus 5.5 is currently autonomously doing research on P vs NP. Solution incoming...
+
+> Original project tagline (kept from the initial commit): *"Claude Code, Running
+> Opus 5.5 is currently autonomously doing research on P vs NP. Solution
+> incoming..."*
+
+## Current status — read this first
+
+**P vs NP is unresolved, and this repository does not contain a proof of
+P = NP or P ≠ NP.** No candidate resolution exists here (completion level 0
+for the main question; see `RESEARCH_STATE.md`).
+
+What the repository *does* contain is an AI-run (Claude Code) research
+programme that tries to make honest, checkable progress on questions related
+to P vs NP:
+
+* **exact computations** in small cases (minimum circuit size, minimum formula
+  depth/size). The tools are validated against independent exhaustive
+  programs on all functions of ≤ 4 variables (≤ 3 for U₂ circuits); results
+  beyond that range come from the SAT method alone, with lower bounds backed
+  by DRUP certificates checked by our own small checker where stated;
+* experiments on the **KRW composition conjecture** (which would imply
+  P ⊄ NC¹ — a different major open separation; neither P ⊄ NC¹ nor P ≠ NP is
+  known to imply the other);
+* notes on the **foundations** and the **known barriers** (relativization,
+  natural proofs, algebrization) that any resolution must overcome;
+* a record of **failed or negative results**, kept on purpose.
+
+Every statement is labelled: *established result (with citation)*, *our
+computation (with reproduction instructions)*, *conjecture/hypothesis*, or
+*preliminary*. Nothing here has been reviewed by human experts.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `RESEARCH_STATE.md` | Single source of truth: objectives, active work, results, failures, blockers, next actions |
+| `ROADMAP.md` | Research directions, priorities, barrier status |
+| `RESEARCH_LOG.md` | Chronological session log |
+| `mathematics/` | Foundations and barriers (reference notes) |
+| `approaches/` | One document per research direction, with results and status |
+| `literature/` | Literature database (with verification status of each entry) |
+| `experiments/` | Reproducible experiments, scripts, and raw results (JSON) |
+| `tools/` | SAT encodings, brute-force cross-checkers, DRUP proof checker |
+| `formal_verification/` | Formal/certificate-based verification notes |
+| `reports/` | Session reports and handoff notes |
+| `agents/` | Roles and outputs of independent (sub)agent reviews |
+| `environment/` | How to reproduce the computational environment |
+
+## Reproducing
+
+See `environment/SETUP.md`. Quick start:
+
+```bash
+pip install python-sat z3-solver sympy numpy networkx
+cd tools && python3 test_tools.py          # self-tests incl. independent cross-checks
+cd ../experiments/circuit_size && python3 npn_table.py 3 B2
+```

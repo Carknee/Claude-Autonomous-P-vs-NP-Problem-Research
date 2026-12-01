@@ -72,14 +72,18 @@ k or m = 4).
 | Lemma S refutations: 6 strictly slack m ≤ 4 classes × 2 forms; `cat₇` both forms | `h1_survival.py`, `results/h1_survival.json` | All UNSAT with verified DRUP; reviewer reproduced all 14 with an independent encoding |
 | Caterpillars | `caterpillar_*.py`, `results/caterpillar_*.json`, `h1_structured.json` | `D(cat_r)` for r ≤ 16 (= 5 for 11 ≤ r ≤ 16); H1 for `cat₇` (Lemma S/T′ + DRUP), `cat₈` and `cat₁₆` (Lemma R + Lemma 1′, no SAT); `L_{≤5}(cat₁₁) = 14` (strictly slack) |
 | 5-variable slack census (D = 4) | `tools/slack5_census.cpp`, `results/slack5_census.txt` | Exhaustive: 363 NPN classes (320 depth-tight, 43 strictly slack); cross-checked at n = 4 against the closure data |
+| **H1 for every g on ≤ 5 variables with D(g) ≤ 4 (both forms)** | `h1_census5.py`, `results/h1_census5_final.json`, A2b | All 726 census instances UNSAT under Lemma S; 3 verified DRUP certificates each; with Lemma 1′ and the session-1 m ≤ 4 certificates this covers every such g. Independent of Lemma T |
+| k = 6 slack census | `tools/slack_census64.cpp`, `results/slack6_census.txt` | 716 NPN classes (656 / 54 / 6 with L_{≤4} = 8 / 7 / 6); H1 check running |
 | DRUP checker v2 (deletions applied) | `tools/drup_check/`, `test_tools.py` | Sound by subset argument; ≈ 3× faster; new deletion tests + old attack tests pass |
 
 ## 5. Active investigations
 
-* **H1 census for 5-variable functions with D = 4** (`h1_census5.py`, two
-  shards): Lemma S + DRUP for all 726 instances (363 classes × 2 forms).
-  If all are UNSAT, H1 holds for every function on ≤ 5 variables with
-  `D(g) ≤ 4` (A2b explains why the census covers all other cases).
+* **H1 for the k = 6 slack census** (`h1_census.py results/slack6_census.txt 6`,
+  3 shards): 1,432 instances. If all are UNSAT, then together with k ≤ 5 and
+  the k = 8 batch, H1 for every `g` with `D(g) ≤ 4` would remain open only for
+  `k = 7` essential variables.
+* **Read-once k = 8 batch** (`h1_readonce8.py`): 133 classes, Lemma T′ + DRUP
+  with a Lemma S cross-check.
 * **`cat₁₁` (strictly slack, 22 variables in `G`)**: Lemma S test with 40
   anchors per side (`h1_survival.py --no-hyp-cert cat11_AND cat11_OR`);
   hypotheses `D(cat₁₁) ≥ 5` (certified) and `L_{≤5}(cat₁₁) ≥ 14` (643 MB

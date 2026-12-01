@@ -44,6 +44,11 @@ composition conjecture (see `approaches/A2_krw_composition.md`,
   structural lemma (**Lemma T**, written proof, independently reviewed by an
   AI agent — not machine-checked, not reviewed by a human expert) plus DRUP
   proofs.
+* **H1 for every function on ≤ 5 variables with depth ≤ 4** (session 2):
+  an exhaustive census of the 363 relevant 5-variable classes, each refuted
+  in both forms using an elementary lemma (Lemma S) with checked DRUP proofs.
+  Also H1 for the 16- and 32-variable "caterpillar" instances `cat₈`, `cat₁₆`
+  by short hand proofs (no SAT solver).
 * **Negative result:** leaf-counting arguments provably cannot explain any of
   the 34 non-trivial cases above.
 * **KRW defect data (SAT-solver results, not individually certified):** all

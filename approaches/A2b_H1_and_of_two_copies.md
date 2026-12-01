@@ -425,6 +425,36 @@ The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
 Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
 in the literature DB; not verified by us), this family is finite.
 
+**Theorem-level summary (session 2): H1 holds, in both forms, for every
+Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
+
+The cases:
+* **`D ≤ 2` or no slack:** a slack function with `D ≤ 2` cannot exist, and
+  without slack Lemma 1′ applies.
+* **`D = 3` with slack:** this forces `≤ 4` leaves, hence `≤ 4` variables.
+  Lemma 1 and the 64 plain DRUP certificates of session 1 cover these.
+* **`D = 4` with slack, `≤ 4` essential variables:** the same session-1
+  evidence.
+* **`D = 4` with slack, exactly 5 essential variables:** the 5-variable census
+  (`tools/slack5_census.cpp`, exhaustive) and, for each of its 363 classes
+  and both forms, Lemma S plus three DRUP certificates.
+  * The certificates cover: `D(g) ≥ 4`; `ℓ = L_{≤4}(g)` as a lower bound; and
+    UNSAT of the survival CNF for `G`.
+  * Data: `results/h1_census5_final.json`. 86 of the 726 instances are
+    strictly slack.
+  * Mean survival solve 7.8 s, maximum 155 s.
+
+What it rests on:
+* the elementary Lemmas 1, 1′ and S (Lemma S was reviewed by an AI agent);
+* the census enumerator (cross-checked against the closure data at n = 4,
+  and against an independent 64-bit build at n = 5);
+* the CNF generators (exactness-tested against simulators);
+* the DRUP checker (v1 and v2, both reviewed).
+
+It does **not** use Lemma T or T′. It is a finite statement, verified by
+machine apart from the short written lemmas; it has not been formalised in a
+proof assistant and has not been reviewed by a human expert.
+
 **Observation (finiteness for bounded depth).** If `L_{≤D}(g) > 2^{D−1}`,
 H1 holds by Lemma 1′. Otherwise `g` has a formula with `≤ 2^{D−1}` leaves,
 hence `≤ 2^{D−1}` essential variables. So, for each fixed `D₀`, the
@@ -439,7 +469,8 @@ hence `≤ 4` variables, which the m ≤ 4 results cover.
 For `D₀ = 4` the check covers functions with `k ≤ 8` essential variables and
 depth-4 formulas with `≤ 8` leaves:
 * `k ≤ 4`: done (m ≤ 4 results).
-* `k = 5`: the census below.
+* `k = 5`: **done** (below). All 726 instances (363 classes × 2 forms) are
+  UNSAT under Lemma S, and every certificate is verified.
 * `k = 8`: exactly the read-once functions whose read-once depth is 4. They
   are depth-tight, so Lemma T′ applies.
 * `k = 6`: exhaustive census done (`tools/slack_census64.cpp`, a 64-bit

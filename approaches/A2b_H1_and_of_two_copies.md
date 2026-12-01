@@ -85,6 +85,24 @@ every `x* ∈ g⁻¹(1)`, `uᵢ := φᵢ(x*, ·)` satisfies `u₀ ∧ u₁ = g` 
 derived:** these are exactly the properties of an optimal AND-rooted formula
 for `g` itself, so the product structure must be used more cleverly.
 
+### Attempt 4 — refined counting (size under a depth constraint): provably insufficient
+
+Refinement of Lemma 1: restricting `y = y*` turns a depth-`d` formula for
+`g ∧ g'` into a formula for `g` of depth `≤ d` using only `x`-leaves, so
+`#x-leaves ≥ L_{≤d}(g)` := least leaf count of a depth-`≤ d` formula for `g`;
+likewise for `y`. Hence **H1 holds whenever `L_{≤D(g)}(g) > 2^{D(g)−1}`**
+(Lemma 1′, proved by this argument).
+
+**Computation** (`tools/size_depth_closure.cpp`, exhaustive over all 65,534
+non-constant 4-input functions; consistent with `depth_closure` and
+`size_closure` on every function, 0 mismatches): for **all 34** slack classes,
+`L_{≤D(g)}(g) = L(g) ≤ 2^{D(g)−1}`. So Lemma 1′ explains **none** of them:
+every non-trivial instance of H1 with `m ≤ 4` lies beyond leaf-counting
+arguments of this type (any argument that only counts leaves of restricted
+subformulas). Depth-weighted (Kraft-type) counting also fails as stated,
+because restrictions shorten root-to-leaf paths, which moves Kraft weights in
+the wrong direction.
+
 ## 4. Relation to known work (to be checked)
 
 * H1 is the exact form of KRW for `f = AND₂`. We did not find a reference

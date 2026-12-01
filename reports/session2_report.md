@@ -32,7 +32,7 @@
 | Census of 5-variable functions with `D = 4` and slack | Exhaustive C++ enumeration (12 s), cross-checked at n = 4 | 363 NPN classes (320 depth-tight, 43 strictly slack) |
 | **H1 for every g on ≤ 5 variables with D(g) ≤ 4**: all 363 census classes, both forms (726 instances) | Lemma S + DRUP (3 verified certificates per instance) + Lemma 1′ + session-1 certificates | **Done**; independent of Lemma T |
 | k = 6 slack census: 716 classes | Exhaustive (64-bit census tool) | H1 check running |
-| H1 for the 133 read-once 8-variable classes with `D = 4` | Lemma T′ + DRUP; Lemma S cross-check | **Running** |
+| H1 for the 133 read-once 8-variable classes with `D = 4` (both forms) | Lemma T′ + DRUP (all verified); Lemma S solver cross-check (all UNSAT) | **Done** |
 | Finiteness: "H1 for all `g` with `D(g) ≤ D₀`" is a finite check over `≤ 2^{D₀−1}` essential variables | One-paragraph argument (A2b) | Observation |
 | DRUP checker v2 (applies deletions) | Subset-soundness argument; new tests; focused AI review requested | Tool |
 

@@ -482,7 +482,17 @@ depth-4 formulas with `≤ 8` leaves:
 * `k = 7`: formulas with one repeated read (8 leaves), or read-once with
   7 leaves. Not done: exact NPN reduction on 7 variables is much more
   expensive.
-* `k = 8`: the read-once batch (`h1_readonce8.py`, in progress).
+* `k = 8`: **done** (`h1_readonce8.py`, `results/h1_readonce8_final.json`).
+  There are 261 alternating trees with 8 leaves (the series-parallel count),
+  and 133 of them have read-once depth exactly 4. For every one of the
+  133 classes and both forms:
+  * `D(g) ≥ 4` is DRUP-certified;
+  * the Lemma T′ structured CNF is UNSAT, with a verified DRUP certificate;
+  * the Lemma S survival CNF (`ℓ = 8`) is also UNSAT. This is a solver answer
+    only, but it is independent of Lemma T′.
+
+  So the certified evidence for `k = 8` relies on Lemma T′, which was
+  AI-reviewed; Lemma S gives an uncertified cross-check.
 
 For `D₀ = 5` (up to 16 essential variables) the check is out of reach.
 

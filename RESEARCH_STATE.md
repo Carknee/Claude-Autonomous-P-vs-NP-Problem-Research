@@ -82,8 +82,8 @@ k or m = 4).
   3 shards): 1,432 instances. If all are UNSAT, then together with k ≤ 5 and
   the k = 8 batch, H1 for every `g` with `D(g) ≤ 4` would remain open only for
   `k = 7` essential variables.
-* **Read-once k = 8 batch** (`h1_readonce8.py`): 133 classes, Lemma T′ + DRUP
-  with a Lemma S cross-check.
+* ~~Read-once k = 8 batch~~ **done:** all 133 classes, both forms, UNSAT
+  (Lemma T′ + DRUP; Lemma S solver cross-check). `results/h1_readonce8_final.json`.
 * **`cat₁₁` (strictly slack, 22 variables in `G`)**: **open**. The
   hypotheses are certified (`results/cat11_hypotheses.json`): `D(cat₁₁) ≥ 5`,
   and `L_{≤5}(cat₁₁) ≥ 14` (643 MB proof, verified by checker v2 in 19 min).

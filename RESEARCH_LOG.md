@@ -74,3 +74,16 @@ promising source of a verifiable small theorem; the KRW defect search found
 nothing at k, m ≤ 3 (five cases open). Continue H1 (D=5 cases; structural
 proof via Proposition C), resolve the five open defect cases with stronger
 lower bounds (symmetry-reduced KKN LP), and start A3.
+
+**Cycle 8 — Lemma T and the end of H1 for m ≤ 4.** Analysing why the D=5
+instances resist SAT led to Lemma T (tight case `L(g) = 2^{D−1}`): any
+depth-D formula for `g ∧ g'` must be a complete tree with no absorption on
+x-/y-paths, both root children mixed, and an AND root, which forces a cheap
+AND-decomposition of g. Consequences: (i) a decomposition search over the
+closure tables proves 13 instances, including the previously open OR form of
+g1 (D=5); (ii) the proof's necessary conditions, added to the SAT encoding,
+refute the last three D=5 instances in ≈ 15 s each (DRUP-verified), and also
+the 16-variable caterpillar instances. Independent adversarial review: Lemma T
+correct; one miscount and two cosmetic omissions fixed. **H1 now holds for
+every g on ≤ 4 variables, both forms (Level 2).** Five KRW defect cases remain
+open; 2-hour parallel runs launched.

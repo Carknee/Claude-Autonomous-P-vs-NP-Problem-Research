@@ -19,7 +19,8 @@
 | `D − ⌈log₂ L⌉ ∈ {0,1}` for all non-constant functions with n ≤ 4; exactly 34 NPN classes with slack 1 | Three independent closure programs | Not claimed novel |
 | Lemma 1 (`L(f(g,h)) ≥ L(g)+L(h)` for disjoint g, h) and Lemma 1′ (H1 holds when `L_{≤D}(g) > 2^{D−1}`) | Written proofs, reviewed | Standard restriction arguments; not claimed novel |
 | KRW defect δ = 0 for 111 of the 116 compositions with k, m ≤ 3 tested (all k=m=2; k=2,m=3; k=3,m=2); 5 undecided between δ = 0 and δ = 1; no δ > 0 found | SAT (6-var instances); Khrapchenko for the XOR₆ cases | Small-case data; we found no prior table (quick search; not a novelty claim) |
-| **H1 (`D(g∧g') = D(g)+1`, AND and OR forms) for every g on ≤ 4 variables except two classes with D(g) = 5** | Lemma 1 for 187 classes; 64/64 DRUP certificates checked by our checker for the 32 slack classes with D ≤ 4 | Literature status unknown (A2b §4); a finite statement, not a general theorem |
+| **H1 (`D(g∧g') = D(g)+1`, AND and OR forms) for every g on ≤ 4 variables** (also for the 8-variable caterpillar) | Lemma 1 (187 classes); 64 plain DRUP certificates (D ≤ 4); Lemma T + closure tables (g1 OR); DRUP certificates of Lemma-T-constrained CNFs (g1 AND, g2 AND/OR, cat₈) | Literature status unknown (A2b §4); a finite statement, not a general theorem |
+| **Lemma T** (tight case `L(g) = 2^{D−1}`): no AND-decomposition `g = u₁∧u₂` with `L_{≤D−1}(u₁)+L_{≤D−1}(u₂) ≤ L(g)` ⇒ H1 (AND); dually OR; plus structural necessary conditions (a)–(d) that turned > 1 h timeouts into ≈ 15 s DRUP-certified refutations | Written proof; independent adversarial review (correct; cosmetic fixes applied); cross-checked on 12 certified instances | Not claimed novel without a literature check; new to this project |
 | Leaf-counting arguments (Lemma 1′) explain none of the 34 non-trivial H1 cases | Exhaustive computation of size-under-depth `L_{≤d}` | Negative result about a proof technique |
 
 ## What failed / was found wrong (kept on purpose)
@@ -46,7 +47,7 @@
 
 ## Recommended next steps
 
-1. Settle H1 for the two D=5 classes (`0001011001101001`, `0001011011101001`).
+1. Generalise Lemma T beyond the tight case, or find a counterexample to H1 among non-tight functions on 5–6 variables.
 2. Read arXiv:2611.36230 and KRW 1995 to settle whether H1 is known.
 3. Investigate the cross hard-core phenomenon (A2b): for which g does the
    glued-at-a-point partial function already force depth D(g)+1, and can that

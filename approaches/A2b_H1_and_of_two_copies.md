@@ -179,6 +179,13 @@ certificates (64 instances, independent of Lemma T); Lemma T + closure tables
 argument**, which is human mathematics under independent adversarial review
 (`agents/review_lemma_T.md`).
 
+**Beyond m ≤ 4.** The 8-variable caterpillar `cat₈` is tight (`L = 8 = 2³`,
+`D = 4`). The plain encoding timed out (40 min) on both 16-variable instances
+`cat₈ ∧ cat₈'` and `cat₈ ∨ cat₈'`; with constraints (a)–(d) both are UNSAT in
+seconds, with verified DRUP proofs (`results/certificates_caterpillar8_structured.json`)
+— again conditional on Lemma T. (`cat₇`, L = 7, is not tight; its OR form
+holds by the plain encoding, its AND form remains undecided.)
+
 ### Lead — "cross" hard cores (experiment `h1_cross_core.py`)
 
 For anchors `x*, y*` with `g(x*) = g(y*) = c` (`c = 1` for the AND form,

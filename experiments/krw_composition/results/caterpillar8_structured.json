@@ -1,0 +1,18 @@
+[
+ {
+  "g": "caterpillar_8",
+  "form": "AND",
+  "tested_depth": 4,
+  "result": "H1 holds (D(G)=5)",
+  "points": 368,
+  "seconds": 8.2
+ },
+ {
+  "g": "caterpillar_8",
+  "form": "OR",
+  "tested_depth": 4,
+  "result": "H1 holds (D(G)=5)",
+  "points": 198,
+  "seconds": 6.0
+ }
+]

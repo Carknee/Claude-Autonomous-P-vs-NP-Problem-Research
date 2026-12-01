@@ -106,7 +106,12 @@ the wrong direction.
 ## 4. Relation to known work (to be checked)
 
 * H1 is the exact form of KRW for `f = AND₂`. We did not find a reference
-  that proves or refutes it (quick search only; **not** a novelty claim).
+  that proves or refutes it (two web searches only; **not** a novelty claim).
+  Search results state that KRW is known for *every* outer `f` when the inner
+  function is parity or the universal relation, and (monotone setting) for
+  monotone `f` with inner `g` amenable to lifting (de Rezende–Meir–Nordström–
+  Pitassi–Robere 2020). None of these covers an *arbitrary* inner `g` with
+  `f = AND`, and none is an exact (zero-slack) statement.
 * arXiv:2611.36230 ("Solving one of many instances is almost as hard as
   solving one") appears to study a closely related "choose one of two KW
   instances" problem; it could not be read in session 1 (arxiv.org blocked).

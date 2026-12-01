@@ -125,5 +125,15 @@
   ],
   "anchors_tried": 1,
   "seconds": 2.5
+ },
+ {
+  "g": "0000000101111111",
+  "form": "AND",
+  "D": 4,
+  "L": 7,
+  "cross_forces_D_plus_1": false,
+  "anchor": null,
+  "anchors_tried": 64,
+  "seconds": 53.0
  }
 ]

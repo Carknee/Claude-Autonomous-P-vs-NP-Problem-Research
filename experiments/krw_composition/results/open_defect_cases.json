@@ -34,5 +34,14 @@
   "formula": "",
   "points": 44,
   "seconds": 6328.5
+ },
+ {
+  "f": "01101011",
+  "g": "XOR2",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 46,
+  "seconds": 6879.0
  }
 ]

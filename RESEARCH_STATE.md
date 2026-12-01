@@ -1,6 +1,6 @@
 # RESEARCH_STATE
 
-_Last updated: 2026-12-01, session 1 (late; some runs still in progress — see §9)._
+_Last updated: 2026-12-01, end of session 1 (no runs in progress)._
 
 ## 0. One-paragraph summary
 
@@ -12,8 +12,10 @@ circuit enumerator, an independent strict DRUP proof checker), reproduced
 known small-case results, and opened an exact study of the KRW composition
 conjecture. The main new thread is **H1** — `D(g ∧ g') = D(g) + 1`, the exact
 form of KRW for outer AND — with partial proofs, a negative result about
-counting proofs, solver evidence for all but two classes on ≤ 4 variables,
-and a combinatorial reformulation of "cross" hard cores.
+counting proofs, a new structural lemma (Lemma T) for the tight case, and H1
+settled for every function on ≤ 4 variables (both forms); plus a combinatorial
+reformulation of "cross" hard cores. The KRW defect search found defect 0 for
+all 116 compositions with k, m ≤ 3 tested (solver results, not certified).
 
 ## 1. Objectives
 
@@ -31,10 +33,11 @@ and a combinatorial reformulation of "cross" hard cores.
 ## 3. Most promising approaches (relative, not absolute)
 
 Nothing in sight resolves P vs NP. For verifiable output: (i) settle H1 for
-small `g` completely (two depth-5 classes remain) and look for a structural
-proof (counting is provably insufficient; the cross/"doubly redundant
+small `g` (done for m ≤ 4) and look for a general structural
+proof (Lemma T covers the tight case) (counting is provably insufficient; the cross/"doubly redundant
 formula" reformulation is the current lead); (ii) find or rule out small
-compositions with positive defect (one open 6-variable case).
+compositions with positive defect (none among the 116 with k, m ≤ 3; next:
+k or m = 4).
 
 ## 4. Completed work
 
@@ -51,7 +54,7 @@ compositions with positive defect (one open 6-variable case).
 | n=4 B₂ exact table | `experiments/circuit_size/results/npn_n4_B2.json` | Class distribution {0:2,1:2,2:5,3:20,4:34,5:75,6:72,7:12}; per-function {10,60,456,2474,10624,24184,25008,2720}; **independently confirmed for every one of the 65,536 functions** by exhaustive enumeration of all ≤ 7-gate circuits |
 | KRW sweep k=2,m=2 | `results/krw_k2_m2.json` | 8/8 defect 0 |
 | KRW sweep k=2,m=3 | `results/krw_k2_m3.json` | 38 exact with defect 0; XOR₂∘XOR₃: defect 0 by Khrapchenko (D = 6); XOR₂∘EXACT1₃: defect 0 (solver UNSAT at depth 5 after 105 min; not certified) |
-| KRW sweep k=3,m=2 | `results/krw_k3_m2.json` | 63 exact with defect 0; 5 timeouts (all f∘XOR₂ with D(f)=4); XNOR₃∘XOR₂ ≅ XOR₆ defect 0 by Khrapchenko; EXACT1₃∘XOR₂, 00101001∘XOR₂, 01101000∘XOR₂: defect 0 (solver UNSAT at depth 5 after 56 / 85 / 38 min, `results/open_defect_cases.json`; not DRUP-certified); 1 open (01101011∘XOR₂) |
+| KRW sweep k=3,m=2 | `results/krw_k3_m2.json` | 63 exact with defect 0; 5 timeouts (all f∘XOR₂ with D(f)=4); XNOR₃∘XOR₂ ≅ XOR₆ defect 0 by Khrapchenko; EXACT1₃∘XOR₂, 00101001∘XOR₂, 01101000∘XOR₂, 01101011∘XOR₂: defect 0 (solver UNSAT at depth 5 after 56 / 85 / 38 / 115 min, `results/open_defect_cases.json`; not DRUP-certified). **All 68 decided, all δ = 0** |
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
 | H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
 | **H1 DRUP certificates** | `results/certificates_h1_M4.json` | **64/64 VERIFIED** (all D ≤ 4 slack instances, both forms); only the 4 D=5 instances lack certificates |
@@ -127,11 +130,12 @@ compositions with positive defect (one open 6-variable case).
 | Experiment | Script | Status |
 |---|---|---|
 | H1 OR sweep | `and_of_copies.py 4 1800 1 OR` | **done**: 187 automatic, 32 UNSAT, 2 timeouts |
-| H1 D=5 cases | `h1_depth5_cases.py 3600` | running |
-| Cross hard cores | `h1_cross_core.py 60` | 64/68 |
+| H1 D=5 cases | `h1_depth5_cases.py 3600`, then `h1_depth5_structured.py` | **done**: plain encoding timed out; Lemma-T-constrained CNFs UNSAT + DRUP-verified |
+| Cross hard cores | `h1_cross_core.py 60` | stopped at 64/68 (results in `h1_cross_core_final.json`) |
 | Caterpillar r=7,8 | `caterpillar_h1.py 7 8 2400` | **done**: r=7 OR holds (14 vars); r=7 AND undecided; r=8 AND/OR: timeouts with the plain encoding, **UNSAT + verified DRUP with Lemma T constraints** (16 vars) |
 | KRW k=3,m=2 | `krw_small.py 3 2 1200 1` | **done**: 63 exact δ=0, 5 timeouts |
-| XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | **timeout** after 3608 s (lex_sb, 43 points) — still open |
+| XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | timeout after 3608 s; then settled by `open_defect_cases.py` (D = 6, 105 min) |
+| Last 5 KRW cases | `open_defect_cases.py` (lex_sb, 7200 s each) | **done**: all D = 6, δ = 0 (38–115 min each) |
 | Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |
 
 ## 10. Known limitations
@@ -144,8 +148,8 @@ compositions with positive defect (one open 6-variable case).
 
 ## 11. Next recommended actions
 
-1. Collect the running results; certify H1 UNSAT instances with DRUP
-   (`certify_lower_bounds.py h1 4`).
+1. Generalise Lemma T beyond the tight case, or search for an H1
+   counterexample among non-tight functions on 5–6 variables.
 2. Read arXiv:2611.36230 and KRW 1995 (needs arxiv access or another source).
 3. Study doubly redundant formulas (Proposition C) for structured families.
 4. Start A3 (formula size of compositions).

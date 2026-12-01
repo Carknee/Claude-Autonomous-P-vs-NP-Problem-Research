@@ -87,3 +87,9 @@ the 16-variable caterpillar instances. Independent adversarial review: Lemma T
 correct; one miscount and two cosmetic omissions fixed. **H1 now holds for
 every g on ≤ 4 variables, both forms (Level 2).** Five KRW defect cases remain
 open; 2-hour parallel runs launched.
+
+**Cycle 9 — last KRW cases.** The 2-hour runs settled all five open defect
+cases: XOR₂∘EXACT1₃, EXACT1₃∘XOR₂, 00101001∘XOR₂, 01101000∘XOR₂ and
+01101011∘XOR₂ all have D = 6, δ = 0 (solver UNSAT at depth 5 after 38–115
+min; not DRUP-certified). All 116 compositions with k, m ≤ 3 tested have
+δ = 0. End of session 1; no runs in progress.

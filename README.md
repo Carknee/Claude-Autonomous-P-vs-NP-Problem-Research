@@ -46,10 +46,10 @@ composition conjecture (see `approaches/A2_krw_composition.md`,
   proofs.
 * **Negative result:** leaf-counting arguments provably cannot explain any of
   the 34 non-trivial cases above.
-* **KRW defect data (SAT-solver results, not individually certified):** among
-  116 compositions `f∘g` with `f`, `g` on ≤ 3 variables, 115 have zero defect
-  `D(f)+D(g)−D(f∘g)`; the rest are still undecided (see `RESEARCH_STATE.md`).
-  No positive defect has been found.
+* **KRW defect data (SAT-solver results, not individually certified):** all
+  116 compositions `f∘g` tested with `f`, `g` on ≤ 3 variables have zero
+  defect `D(f)+D(g)−D(f∘g)` (the last five needed 38–115 min of solver time
+  each). No positive defect has been found.
 * **Verified tooling** for exact circuit size, formula depth/size, and
   independently checked UNSAT certificates (validated on all functions of ≤ 4
   variables; adversarially reviewed).

@@ -11,3 +11,6 @@ __pycache__/
 # live logs of running experiments (final copies are saved under results/)
 experiments/**/log_*.txt
 experiments/circuit_size/results_n4_*.log
+# live (incrementally rewritten) result files of running experiments; final copies saved as *_final.json
+experiments/krw_composition/results/h1_cross_core.json
+experiments/krw_composition/results/caterpillar_h1.json

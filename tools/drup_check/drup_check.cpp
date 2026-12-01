@@ -10,16 +10,22 @@
 //     that passed the RUP test against the then-current D.  If unit
 //     propagation on D + {~l : l in C} reaches a conflict, then D |= C.
 //     By induction every clause in D is implied by the original formula F.
-//   * Deletion lines (session 2) remove the matching stored clause (exact
-//     literal set; deletions that match nothing, and deletions of unit
-//     clauses, are ignored).  Deleting only shrinks D, so D always remains a
-//     subset of {original clauses} U {verified lemmas}: every clause in D is
-//     still implied by F.  Literals already assigned at top level stay
-//     assigned; each was derived by unit propagation from implied clauses, so
-//     it is itself implied by F.  (Version 1 ignored all deletions; that is
-//     also sound, only slower.)
-//   * VERIFIED is printed only if unit propagation on D alone (no decisions)
-//     reaches a conflict, i.e. D |= empty clause, hence F is unsatisfiable.
+//   * Deletion lines (session 2) remove one stored copy of the clause with
+//     exactly that literal set.  Clauses that were never stored (unit,
+//     tautological and empty clauses) and deletions that match nothing have
+//     no effect.  Deleting only shrinks D, so D always remains a subset of
+//     {original clauses} U {verified lemmas}: every clause in D is still
+//     implied by F.  Top-level literals are never unassigned, even if the
+//     clause that implied them (a "reason") is deleted later; each such
+//     literal was derived by unit propagation from implied clauses, so it is
+//     itself implied by F.  Let T be the set of top-level literals: every
+//     literal in T is implied by F.  (Version 1 ignored all deletions; that
+//     is also sound, only slower.)
+//   * VERIFIED is printed only if unit propagation on D together with the
+//     top-level literals T (no decisions) reaches a conflict.  Since D and T
+//     are implied by F, F is unsatisfiable.
+//   * Inputs are bounded: variable indices above MAXVAR are a PARSE ERROR
+//     (prevents huge allocations / int overflow on hostile files).
 //
 // Usage: drup_check formula.cnf proof.drat
 #include <cstdio>
@@ -82,7 +88,10 @@ static inline int li(int lit) { return 2 * abs(lit) + (lit < 0); }
 static inline int value(int lit) { int v = val[abs(lit)]; return lit > 0 ? v : -v; }
 static inline void assign(int lit) { val[abs(lit)] = lit > 0 ? 1 : -1; trail.push_back(lit); }
 
+static const int MAXVAR = 1 << 24;
+static void parse_error(const char* what, const std::string& tok);
 static void ensure_var(int v) {
+    if (v > MAXVAR) parse_error("variable index exceeds MAXVAR", std::to_string(v));
     if (v > nvars) {
         nvars = v;
         val.resize(nvars + 1, 0);
@@ -222,7 +231,7 @@ int main(int argc, char** argv) {
             string a, b, v, cc, extra;
             ss >> a >> b >> v >> cc;
             long lv, lc;
-            if (hv >= 0 || b != "cnf" || !parse_int(v, lv) || !parse_int(cc, lc) || lv < 0 || lc < 0 || (ss >> extra))
+            if (hv >= 0 || a != "p" || b != "cnf" || !parse_int(v, lv) || !parse_int(cc, lc) || lv < 0 || lc < 0 || (ss >> extra))
                 parse_error("bad or duplicate header", line);
             hv = lv; hc = lc; ensure_var(hv > 0 ? hv : 1);
             continue;

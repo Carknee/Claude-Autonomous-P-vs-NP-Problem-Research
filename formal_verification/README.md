@@ -14,9 +14,15 @@
    header). **Version 2 (session 2)** applies deletion lines (exact
    literal-set match; unmatched deletions and unit deletions ignored), which
    keeps the clause database a subset of implied clauses and makes checking
-   ≈ 3× faster on our proofs. Version 1 ignored deletions (also sound). Since
-   v2's database is always a subset of v1's, every proof v2 accepts is also
-   accepted by v1. Tests: `test_tools.py::test_drup_deletions` (deletion
+   faster on our proofs (3× on a survival proof, 5× on a 474k-line circuit
+   proof in the review; slower and more memory on a synthetic
+   delete-everything proof). Version 1 ignored deletions (also sound). Every
+   proof v2 accepts is also accepted by v1: at every step v2's clause database
+   and its top-level assignments are subsets of v1's, and both propagate to the
+   full fixpoint (focused review: `agents/review_drup_check_v2.md`, no serious
+   or moderate findings; 21,528 differential checks against a reference
+   checker, sanitizer builds). Inputs with variable indices above 2²⁴ are
+   rejected (review m7). Tests: `test_tools.py::test_drup_deletions` (deletion
    applied, order-insensitive, unmatched ignored, never VERIFIED on
    satisfiable inputs, randomized consistency with deletion-free checking)
    plus the session-1 malformed-input attacks. Certificates recorded before

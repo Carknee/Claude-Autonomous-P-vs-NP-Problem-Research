@@ -98,6 +98,8 @@ def test_drup():
         "overflow": ("p cnf 2 1\n99999999999999999999 0\n", "0\n"),
         "count_mismatch": ("p cnf 1 2\n1 0\n", "0\n"),
         "unterminated": ("p cnf 2 2\n1 2 0\n-1\n", "0\n"),
+        "huge_var": ("p cnf 1073741823 1\n1073741823 0\n", "0\n"),
+        "bad_p_token": ("px cnf 1 1\n1 0\n", "0\n"),
     }
     for name, (c, pr) in attacks.items():
         with open(cnf, "w") as fh:

@@ -8,3 +8,6 @@ __pycache__/
 *.cnf
 *.drup
 *.bundle
+# live logs of running experiments (final copies are saved under results/)
+experiments/**/log_*.txt
+experiments/circuit_size/results_n4_*.log

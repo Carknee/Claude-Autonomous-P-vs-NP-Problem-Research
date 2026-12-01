@@ -58,7 +58,7 @@ backup. Access was restored during the session; all commits pushed.
   form (14 variables); cat₇ AND and cat₈ AND timed out.
 
 **Cycle 7 — KRW sweeps and lower-bound tools.** k=3,m=2: 63 exact defect 0,
-5 inner-XOR timeouts. Six compositions remain undecided between defect 0
+5 inner-XOR timeouts. Five compositions remain undecided between defect 0
 and 1 (XOR₂∘EXACT1₃ and four f∘XOR₂ with D(f)=4). New tools: Khrapchenko
 bound; exactly-verified KKN fractional-partition LP bound (stronger than
 Khrapchenko, e.g. L(XOR₃) = 10 exactly) — too slow to converge on 6-variable
@@ -71,6 +71,6 @@ as expected; the session produced verified infrastructure and a precise
 finite sub-question (H1) with a mostly verified finite range and evidence
 that counting-based proofs cannot settle it. The H1 thread remains the most
 promising source of a verifiable small theorem; the KRW defect search found
-nothing at k, m ≤ 3 (six cases open). Continue H1 (D=5 cases; structural
-proof via Proposition C), resolve the six open defect cases with stronger
+nothing at k, m ≤ 3 (five cases open). Continue H1 (D=5 cases; structural
+proof via Proposition C), resolve the five open defect cases with stronger
 lower bounds (symmetry-reduced KKN LP), and start A3.

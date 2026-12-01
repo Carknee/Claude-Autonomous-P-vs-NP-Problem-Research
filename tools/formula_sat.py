@@ -32,7 +32,18 @@ from pysat.solvers import Solver
 from boolfn import essential_vars
 
 
-def depth_cnf(f, n, d, points):
+def depth_cnf(f, n, d, points, lex_sb=False):
+    """CNF for 'some complete depth-d tree agrees with f on `points`'.
+
+    lex_sb=False: sibling-LEAF symmetry breaking (literal index left <= right).
+    lex_sb=True : at EVERY internal node v, the value vector of the left child
+        on the (sorted) point set is lexicographically <= that of the right
+        child.  Sound: children can be swapped independently at every node
+        without changing any node's function, and the condition at v depends
+        only on the two child functions, so every formula has an orientation
+        satisfying all conditions at once.  (The leaf-literal rule is then
+        omitted, since the two rules could conflict.)
+    """
     pool = IDPool()
     cl = []
     nint = (1 << d) - 1
@@ -55,7 +66,7 @@ def depth_cnf(f, n, d, points):
             for j in range(i + 1, len(sel)):
                 cl.append([-sel[i], -sel[j]])
     # sibling leaf symmetry breaking
-    if d >= 1:
+    if d >= 1 and not lex_sb:
         for u in range(nleaf, 2 * nleaf, 2):
             for a in lits:
                 for b in lits:
@@ -74,6 +85,20 @@ def depth_cnf(f, n, d, points):
                    [a, yv, -yl], [a, yv, -yr], [a, -yv, yl, yr]]
         root = Y(1, t) if d >= 1 else Y(1, t)
         cl.append([root] if (f >> t) & 1 else [-root])
+    if lex_sb and d >= 1:
+        P = sorted(points)
+        for v in range(1, nint + 1):
+            # Y(2v, .) <=lex Y(2v+1, .) over P
+            prev = None  # "prefix equal" variable; None means True
+            for idx, t in enumerate(P):
+                a, b = Y(2 * v, t), Y(2 * v + 1, t)
+                pre = [] if prev is None else [-prev]
+                cl.append(pre + [-a, b])            # prefix equal -> a_t <= b_t
+                if idx + 1 < len(P):
+                    e = pool.id(("E", v, idx))
+                    cl.append(pre + [-a, -b, e])    # prefix equal & a=b -> e
+                    cl.append(pre + [a, b, e])
+                    prev = e
     return cl, pool
 
 
@@ -126,7 +151,7 @@ def tree_str(tree, n, d, v=1):
 
 
 def depth_at_most(f, n, d, solver="cadical195", seed=0, init_points=24, return_cnf=False,
-                  timeout=None):
+                  timeout=None, lex_sb=False):
     """Decide D(f) <= d by CEGAR.  Returns (result, tree_or_None, points, cnf_or_None)
     where result is True / False, or None if `timeout` seconds elapsed.
 
@@ -139,7 +164,7 @@ def depth_at_most(f, n, d, solver="cadical195", seed=0, init_points=24, return_c
     pts = set(rng.sample(allpts, min(init_points, len(allpts))))
     t_start = time.time()
     while True:
-        cnf, pool = depth_cnf(f, n, d, sorted(pts))
+        cnf, pool = depth_cnf(f, n, d, sorted(pts), lex_sb=lex_sb)
         with Solver(name=solver, bootstrap_with=cnf) as sv:
             if timeout is None:
                 ok = sv.solve()
@@ -168,7 +193,7 @@ def trivial_depth_lb(f, n):
     return (k - 1).bit_length()  # ceil(log2 k)
 
 
-def min_depth(f, n, ub=None, solver="cadical195", verbose=False):
+def min_depth(f, n, ub=None, solver="cadical195", verbose=False, lex_sb=False):
     """Exact D(f).  Scans d upward from the trivial lower bound.
 
     Returns (D, tree, log) where log = [(d, result, seconds, #points)].
@@ -183,7 +208,7 @@ def min_depth(f, n, ub=None, solver="cadical195", verbose=False):
             # still verify ub by finding a formula (cheap) unless provided otherwise
             pass
         st = time.time()
-        ok, tree, pts, _ = depth_at_most(f, n, d, solver)
+        ok, tree, pts, _ = depth_at_most(f, n, d, solver, lex_sb=lex_sb)
         log.append((d, ok, round(time.time() - st, 2), len(pts)))
         if verbose:
             print("   d=%d %s %.2fs |P|=%d" % (d, "SAT" if ok else "UNSAT", time.time() - st, len(pts)), flush=True)

@@ -65,9 +65,14 @@ def structured_cnf(F, pts, g, form, use_bd=True):
             cnf += [[-H(v), H(2 * v), H(2 * v + 1)], [H(v), -H(2 * v)], [H(v), -H(2 * v + 1)]]
     # (a) exactly 16 x-leaves
     ind = [HX(u) for u in range(nleaf, 2 * nleaf)]
-    cnf.extend(CardEnc.equals(lits=ind, bound=nleaf // 2, top_id=pool.top, encoding=EncType.seqcounter).clauses)
+    card = CardEnc.equals(lits=ind, bound=nleaf // 2, top_id=pool.top, encoding=EncType.seqcounter)
+    pool.occupy(pool.top + 1, card.nv)     # reserve the encoder's auxiliary variables (review s2 m2)
+    pool.top = max(pool.top, card.nv)
+    cnf.extend(card.clauses)
     A = lambda v: pool.id(("A", v))  # noqa: E731  True = AND
     S = anchors(g, form)
+    ptset = set(pts)
+    assert all((ys << m) in ptset and ys in ptset for ys in S), "anchor points must be in the point set"
     if use_bd:
         cnf.append([A(1)] if form == "AND" else [-A(1)])                       # (b)
         cnf += [[HX(2)], [HY(2)], [HX(3)], [HY(3)]]                             # (c)

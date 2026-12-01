@@ -1,5 +1,65 @@
 [
  {
+  "case": "c5_000003fd_AND",
+  "g_tt": "00000000000000000000001111111101",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1503 lemmas checked, 442 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6368 lemmas checked, 8978 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 49,
+  "survival_seconds": 8.7,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (59773 lemmas checked, 63251 deletions ignored)",
+   "clauses": 36580,
+   "proof_lines": 123162
+  },
+  "seconds": 14.3,
+  "key": "000003fd_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_000003fd_OR",
+  "g_tt": "00000000000000000000001111111101",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1503 lemmas checked, 442 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6368 lemmas checked, 8978 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 75,
+  "survival_seconds": 6.7,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (128256 lemmas checked, 146801 deletions ignored)",
+   "clauses": 65180,
+   "proof_lines": 277299
+  },
+  "seconds": 13.5,
+  "key": "000003fd_OR",
+  "orbit": 3840
+ },
+ {
   "case": "c5_00001ff3_AND",
   "g_tt": "00000000000000000001111111110011",
   "m": 5,
@@ -57,6 +117,126 @@
   },
   "seconds": 9.3,
   "key": "00001ff3_OR",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_0001038b_AND",
+  "g_tt": "00000000000000010000001110001011",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2028 lemmas checked, 741 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (11592 lemmas checked, 13924 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 57,
+  "survival_seconds": 5.9,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (63907 lemmas checked, 70261 deletions ignored)",
+   "clauses": 37836,
+   "proof_lines": 134409
+  },
+  "seconds": 9.5,
+  "key": "0001038b_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_0001038b_OR",
+  "g_tt": "00000000000000010000001110001011",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2028 lemmas checked, 741 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (11592 lemmas checked, 13924 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 75,
+  "survival_seconds": 2.2,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (128116 lemmas checked, 139638 deletions ignored)",
+   "clauses": 67572,
+   "proof_lines": 268798
+  },
+  "seconds": 10.1,
+  "key": "0001038b_OR",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000108bb_AND",
+  "g_tt": "00000000000000010000100010111011",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2269 lemmas checked, 1637 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5776 lemmas checked, 7415 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 52,
+  "survival_seconds": 4.7,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (67010 lemmas checked, 78275 deletions ignored)",
+   "clauses": 36752,
+   "proof_lines": 145447
+  },
+  "seconds": 8.2,
+  "key": "000108bb_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_000108bb_OR",
+  "g_tt": "00000000000000010000100010111011",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2269 lemmas checked, 1637 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5776 lemmas checked, 7415 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 74,
+  "survival_seconds": 3.1,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (122196 lemmas checked, 130909 deletions ignored)",
+   "clauses": 65920,
+   "proof_lines": 253953
+  },
+  "seconds": 8.2,
+  "key": "000108bb_OR",
   "orbit": 3840
  },
  {
@@ -300,6 +480,66 @@
   "orbit": 7680
  },
  {
+  "case": "c5_0001a8ff_AND",
+  "g_tt": "00000000000000011010100011111111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1719 lemmas checked, 440 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6233 lemmas checked, 14551 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 53,
+  "survival_seconds": 2.4,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (74395 lemmas checked, 87683 deletions ignored)",
+   "clauses": 41992,
+   "proof_lines": 162293
+  },
+  "seconds": 6.0,
+  "key": "0001a8ff_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_0001a8ff_OR",
+  "g_tt": "00000000000000011010100011111111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1719 lemmas checked, 440 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6233 lemmas checked, 14551 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 64,
+  "survival_seconds": 1.8,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (169147 lemmas checked, 150238 deletions ignored)",
+   "clauses": 56576,
+   "proof_lines": 319908
+  },
+  "seconds": 10.5,
+  "key": "0001a8ff_OR",
+  "orbit": 3840
+ },
+ {
   "case": "c5_0001eaef_AND",
   "g_tt": "00000000000000011110101011101111",
   "m": 5,
@@ -477,6 +717,66 @@
   },
   "seconds": 8.1,
   "key": "0003447f_OR",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000345ef_AND",
+  "g_tt": "00000000000000110100010111101111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2905 lemmas checked, 3461 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (14560 lemmas checked, 16201 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 54,
+  "survival_seconds": 4.2,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (68532 lemmas checked, 73132 deletions ignored)",
+   "clauses": 42448,
+   "proof_lines": 141797
+  },
+  "seconds": 8.3,
+  "key": "000345ef_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000345ef_OR",
+  "g_tt": "00000000000000110100010111101111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2905 lemmas checked, 3461 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (14560 lemmas checked, 16201 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 67,
+  "survival_seconds": 4.1,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (110839 lemmas checked, 125251 deletions ignored)",
+   "clauses": 57944,
+   "proof_lines": 236446
+  },
+  "seconds": 10.0,
+  "key": "000345ef_OR",
   "orbit": 7680
  },
  {
@@ -720,6 +1020,126 @@
   "orbit": 7680
  },
  {
+  "case": "c5_00063377_AND",
+  "g_tt": "00000000000001100011001101110111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1557 lemmas checked, 485 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6477 lemmas checked, 8445 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 50,
+  "survival_seconds": 1.5,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (68212 lemmas checked, 79088 deletions ignored)",
+   "clauses": 40624,
+   "proof_lines": 147402
+  },
+  "seconds": 5.1,
+  "key": "00063377_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_00063377_OR",
+  "g_tt": "00000000000001100011001101110111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1557 lemmas checked, 485 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6477 lemmas checked, 8445 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 64,
+  "survival_seconds": 1.0,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (108424 lemmas checked, 123107 deletions ignored)",
+   "clauses": 56576,
+   "proof_lines": 233620
+  },
+  "seconds": 5.8,
+  "key": "00063377_OR",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_0006f0f7_AND",
+  "g_tt": "00000000000001101111000011110111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1400 lemmas checked, 333 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (4991 lemmas checked, 6288 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 49,
+  "survival_seconds": 1.2,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (74163 lemmas checked, 85614 deletions ignored)",
+   "clauses": 41364,
+   "proof_lines": 160312
+  },
+  "seconds": 5.0,
+  "key": "0006f0f7_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_0006f0f7_OR",
+  "g_tt": "00000000000001101111000011110111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1400 lemmas checked, 333 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (4991 lemmas checked, 6288 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 62,
+  "survival_seconds": 0.9,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (97871 lemmas checked, 113579 deletions ignored)",
+   "clauses": 54468,
+   "proof_lines": 213066
+  },
+  "seconds": 4.9,
+  "key": "0006f0f7_OR",
+  "orbit": 3840
+ },
+ {
   "case": "c5_000733f3_AND",
   "g_tt": "00000000000001110011001111110011",
   "m": 5,
@@ -837,6 +1257,186 @@
   },
   "seconds": 12.7,
   "key": "000737f7_OR",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_00076667_AND",
+  "g_tt": "00000000000001110110011001100111",
+  "m": 5,
+  "D": 4,
+  "ell": 7,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1767 lemmas checked, 465 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 7",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2127 lemmas checked, 1995 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 59,
+  "survival_seconds": 22.0,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (178388 lemmas checked, 181270 deletions ignored)",
+   "clauses": 44632,
+   "proof_lines": 360497
+  },
+  "seconds": 39.0,
+  "key": "00076667_AND",
+  "orbit": 1920
+ },
+ {
+  "case": "c5_00076667_OR",
+  "g_tt": "00000000000001110110011001100111",
+  "m": 5,
+  "D": 4,
+  "ell": 7,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1767 lemmas checked, 465 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 7",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2127 lemmas checked, 1995 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 64,
+  "survival_seconds": 5.0,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (300668 lemmas checked, 323187 deletions ignored)",
+   "clauses": 56416,
+   "proof_lines": 624045
+  },
+  "seconds": 38.1,
+  "key": "00076667_OR",
+  "orbit": 1920
+ },
+ {
+  "case": "c5_0007a2f7_AND",
+  "g_tt": "00000000000001111010001011110111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2293 lemmas checked, 976 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5594 lemmas checked, 5991 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 57,
+  "survival_seconds": 6.3,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (77459 lemmas checked, 92401 deletions ignored)",
+   "clauses": 45012,
+   "proof_lines": 170552
+  },
+  "seconds": 13.3,
+  "key": "0007a2f7_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_0007a2f7_OR",
+  "g_tt": "00000000000001111010001011110111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2293 lemmas checked, 976 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5594 lemmas checked, 5991 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 64,
+  "survival_seconds": 7.1,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (101441 lemmas checked, 124601 deletions ignored)",
+   "clauses": 55380,
+   "proof_lines": 226117
+  },
+  "seconds": 19.8,
+  "key": "0007a2f7_OR",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_0007aaef_AND",
+  "g_tt": "00000000000001111010101011101111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2399 lemmas checked, 1941 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5655 lemmas checked, 10725 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 54,
+  "survival_seconds": 1.4,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (77609 lemmas checked, 94608 deletions ignored)",
+   "clauses": 44840,
+   "proof_lines": 173264
+  },
+  "seconds": 4.6,
+  "key": "0007aaef_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_0007aaef_OR",
+  "g_tt": "00000000000001111010101011101111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2399 lemmas checked, 1941 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5655 lemmas checked, 10725 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 60,
+  "survival_seconds": 1.0,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (93556 lemmas checked, 106670 deletions ignored)",
+   "clauses": 52360,
+   "proof_lines": 200261
+  },
+  "seconds": 4.9,
+  "key": "0007aaef_OR",
   "orbit": 7680
  },
  {
@@ -958,6 +1558,66 @@
   "seconds": 10.2,
   "key": "0007f2f7_OR",
   "orbit": 7680
+ },
+ {
+  "case": "c5_0007f7f0_AND",
+  "g_tt": "00000000000001111111011111110000",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2304 lemmas checked, 1326 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (11065 lemmas checked, 9598 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 52,
+  "survival_seconds": 1.2,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (108689 lemmas checked, 96263 deletions ignored)",
+   "clauses": 43928,
+   "proof_lines": 204980
+  },
+  "seconds": 7.5,
+  "key": "0007f7f0_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_0007f7f0_OR",
+  "g_tt": "00000000000001111111011111110000",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2304 lemmas checked, 1326 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (11065 lemmas checked, 9598 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 59,
+  "survival_seconds": 0.8,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (89325 lemmas checked, 98579 deletions ignored)",
+   "clauses": 51904,
+   "proof_lines": 188418
+  },
+  "seconds": 3.5,
+  "key": "0007f7f0_OR",
+  "orbit": 3840
  },
  {
   "case": "c5_0007f7f3_AND",
@@ -1260,6 +1920,126 @@
   "orbit": 7680
  },
  {
+  "case": "c5_000f77bf_AND",
+  "g_tt": "00000000000011110111011110111111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1469 lemmas checked, 382 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5077 lemmas checked, 6773 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 60,
+  "survival_seconds": 3.1,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (92250 lemmas checked, 105385 deletions ignored)",
+   "clauses": 51164,
+   "proof_lines": 199100
+  },
+  "seconds": 7.5,
+  "key": "000f77bf_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000f77bf_OR",
+  "g_tt": "00000000000011110111011110111111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1469 lemmas checked, 382 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5077 lemmas checked, 6773 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 57,
+  "survival_seconds": 3.6,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (80968 lemmas checked, 90798 deletions ignored)",
+   "clauses": 47404,
+   "proof_lines": 171950
+  },
+  "seconds": 7.5,
+  "key": "000f77bf_OR",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000ff1af_AND",
+  "g_tt": "00000000000011111111000110101111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2602 lemmas checked, 2407 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6345 lemmas checked, 5323 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 54,
+  "survival_seconds": 1.7,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (81673 lemmas checked, 86671 deletions ignored)",
+   "clauses": 46036,
+   "proof_lines": 168816
+  },
+  "seconds": 6.5,
+  "key": "000ff1af_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000ff1af_OR",
+  "g_tt": "00000000000011111111000110101111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2602 lemmas checked, 2407 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6345 lemmas checked, 5323 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 58,
+  "survival_seconds": 1.0,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (91843 lemmas checked, 94918 deletions ignored)",
+   "clauses": 50252,
+   "proof_lines": 186843
+  },
+  "seconds": 5.9,
+  "key": "000ff1af_OR",
+  "orbit": 7680
+ },
+ {
   "case": "c5_000ff1f0_AND",
   "g_tt": "00000000000011111111000111110000",
   "m": 5,
@@ -1440,6 +2220,66 @@
   "orbit": 7680
  },
  {
+  "case": "c5_000ff3df_AND",
+  "g_tt": "00000000000011111111001111011111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1425 lemmas checked, 450 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5091 lemmas checked, 6615 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 61,
+  "survival_seconds": 3.4,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (95566 lemmas checked, 108824 deletions ignored)",
+   "clauses": 51620,
+   "proof_lines": 205165
+  },
+  "seconds": 7.7,
+  "key": "000ff3df_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_000ff3df_OR",
+  "g_tt": "00000000000011111111001111011111",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1425 lemmas checked, 450 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (5091 lemmas checked, 6615 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 55,
+  "survival_seconds": 2.3,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (114381 lemmas checked, 103695 deletions ignored)",
+   "clauses": 46492,
+   "proof_lines": 219155
+  },
+  "seconds": 8.1,
+  "key": "000ff3df_OR",
+  "orbit": 7680
+ },
+ {
   "case": "c5_00199999_AND",
   "g_tt": "00000000000110011001100110011001",
   "m": 5,
@@ -1498,6 +2338,66 @@
   "seconds": 16.2,
   "key": "00199999_OR",
   "orbit": 3840
+ },
+ {
+  "case": "c5_001bff0b_AND",
+  "g_tt": "00000000000110111111111100001011",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2419 lemmas checked, 1783 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6130 lemmas checked, 9368 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 53,
+  "survival_seconds": 0.9,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (80576 lemmas checked, 87486 deletions ignored)",
+   "clauses": 45580,
+   "proof_lines": 168393
+  },
+  "seconds": 5.2,
+  "key": "001bff0b_AND",
+  "orbit": 7680
+ },
+ {
+  "case": "c5_001bff0b_OR",
+  "g_tt": "00000000000110111111111100001011",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (2419 lemmas checked, 1783 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6130 lemmas checked, 9368 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 58,
+  "survival_seconds": 0.8,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (92452 lemmas checked, 107792 deletions ignored)",
+   "clauses": 50252,
+   "proof_lines": 200481
+  },
+  "seconds": 4.6,
+  "key": "001bff0b_OR",
+  "orbit": 7680
  },
  {
   "case": "c5_001fbb1b_AND",
@@ -1618,5 +2518,65 @@
   "seconds": 5.5,
   "key": "003fff04_OR",
   "orbit": 7680
+ },
+ {
+  "case": "c5_007f7f0a_AND",
+  "g_tt": "00000000011111110111111100001010",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "AND",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (3044 lemmas checked, 3569 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (4334 lemmas checked, 4582 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 57,
+  "survival_seconds": 1.8,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (89671 lemmas checked, 101524 deletions ignored)",
+   "clauses": 48600,
+   "proof_lines": 192659
+  },
+  "seconds": 6.3,
+  "key": "007f7f0a_AND",
+  "orbit": 3840
+ },
+ {
+  "case": "c5_007f7f0a_OR",
+  "g_tt": "00000000011111110111111100001010",
+  "m": 5,
+  "D": 4,
+  "ell": 8,
+  "form": "OR",
+  "anchor_limit": null,
+  "D_lower_bound_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (3044 lemmas checked, 3569 deletions ignored)"
+  },
+  "ell_certificate": {
+   "claim": "L_<=4(g) >= 8",
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (4334 lemmas checked, 4582 deletions ignored)"
+  },
+  "survival": "UNSAT: D(G) > 4, H1 holds (Lemma S)",
+  "points": 55,
+  "survival_seconds": 0.7,
+  "survival_certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (86113 lemmas checked, 91171 deletions ignored)",
+   "clauses": 47688,
+   "proof_lines": 179592
+  },
+  "seconds": 3.1,
+  "key": "007f7f0a_OR",
+  "orbit": 3840
  }
 ]

@@ -203,8 +203,9 @@ adversarial review (`agents/review_lemma_T.md`).
 `D = 4`). The plain encoding timed out (40 min) on both 16-variable instances
 `cat₈ ∧ cat₈'` and `cat₈ ∨ cat₈'`; with constraints (a)–(d) both are UNSAT in
 seconds, with verified DRUP proofs (`results/certificates_caterpillar8_structured.json`)
-— again conditional on Lemma T. (`cat₇`, L = 7, is not tight; its OR form
-holds by the plain encoding, its AND form remains undecided.)
+— again conditional on Lemma T. (Session 2: `cat₈` now has a SAT-free proof via
+Lemma R + Lemma 1′, and `cat₇` — `L = 7`, not tight in the sense of Lemma T —
+is settled in both forms by Lemma S and by Lemma T′; see "Session 2" below.)
 
 ### Lead — "cross" hard cores (experiment `h1_cross_core.py`)
 
@@ -242,7 +243,9 @@ Notation: `L_{≤d}(g)` = least number of leaves of a depth-`≤ d` formula for 
 (∞ if `d < D(g)`). New tool `tools/formula_sizedepth_sat.py` computes it by
 SAT + CEGAR; validated against the exhaustive closure `size_depth_closure`
 on all 904 (function, depth) pairs with n = 3 and 900 boundary checks
-(`L−1` UNSAT, `L` SAT) on random n = 4 functions: 0 mismatches.
+(`L−1` UNSAT, `L` SAT; 300 random n = 4 functions × 3 depths): 0 mismatches
+(`tools/validation/validate_sizedepth.py`, log alongside; a smaller version
+runs in `test_tools.py`).
 
 **Lemma T′ (depth-tight version of Lemma T).** Let `g` be non-constant,
 `D = D(g)`, and `L_{≤D}(g) ≥ 2^{D−1}`. Then every depth-`≤ D` formula for
@@ -267,10 +270,17 @@ summing to `2^{D−1}`. ∎
 
 Lemma T is the special case `L(g) = 2^{D−1}` (as `L_{≤D}(g) ≥ L(g)`). For
 m ≤ 4 nothing changes (all slack classes have `L_{≤D} = L`), but beyond that
-it is strictly more general: `cat₇` has `L = 7` but `L_{≤4} = 8` (below).
-*Not yet independently reviewed* (the change is small, but it is a change).
+it is strictly more general: `cat₇` has `L = 7` but `L_{≤4} = 8`: `≥ 8` by
+Lemma R (below), `≤ 8` by the depth-4 formula
+`(x₀ ∨ (x₁∧x₂)) ∨ ((x₁∧x₃) ∧ (x₄ ∨ (x₅∧x₆)))` (checked on all 128 inputs;
+found by the reviewer; our SAT run found another 8-leaf formula).
+`D(cat₇) ≥ 4` is DRUP-certified and was confirmed by the reviewer with an
+exhaustive depth-3 closure (no SAT).
+*Review:* checked step by step by an independent adversarial AI agent
+(`agents/review_session2_adversarial.md`: correct, including (a)–(d), the OR
+root exclusion and the OR form). Not reviewed by a human expert.
 
-**Lemma R (read-once lower bound for caterpillars).** Let `C₁ = x₀`,
+**Lemma R (read-once lower bound for caterpillars).** Let `C^∨_1 = C^∧_1 = x₀`,
 `C^∨_r = x₀ ∨ C^∧_{r−1}(x₁, …, x_{r−1})`,
 `C^∧_r = x₀ ∧ C^∨_{r−1}(x₁, …, x_{r−1})`, and `cat_r = C^∨_r`. Every De Morgan
 formula for `C^∨_r` or `C^∧_r` with exactly `r` leaves has depth `r − 1`.
@@ -281,8 +291,10 @@ Hence `L_{≤d}(cat_r) ≥ r + 1` for every `d < r − 1`.
    `r` variables. For `x₀` in `C^∨_r`, set `x₁ = 0`, so that `C^∧_{r−1} = 0`.
    For `xᵢ` with `i ≥ 1`, set `x₀ = 0` and use the induction hypothesis.
    `C^∧_r` is dual.
-2. *Reduction.* A formula with `r` leaves for a function with `r` essential
-   variables reads each variable exactly once. So the root's two
+2. *Reduction.* Any formula for a function with `r` essential variables has
+   `≥ r` leaves (so `L_{≤d}(cat_r) ≥ r + 1` once `r`-leaf formulas are ruled
+   out at depth `d`), and one with exactly `r` leaves reads each variable
+   exactly once. So the root's two
    subformulas compute `h₁(A)` and `h₂(B)` on disjoint non-empty variable
    sets with `A ⊔ B = {x₀, …, x_{r−1}}`. Take `f = C^∨_r` with `r ≥ 2`
    (`C^∧_r` is dual) and `x₀ ∈ A`.
@@ -345,12 +357,23 @@ three exact (two-directional) definitions on the complete tree:
 
 These feed a cardinality constraint `≥ ℓ`.
 
-*Self-test:* for 300 random complete trees fixed by assumptions, the CNF is
-SAT at `ℓ = min` survivors and UNSAT at `min + 1`, matching a direct
-simulation of constant propagation in every trial.
+*Self-test* (`h1_survival.py selftest`, rewritten after review finding M1 —
+the first version effectively tested the "SAT at the minimum" direction in
+only 28 of 300 trials): (1) for 300 random complete trees fixed by
+assumptions, with random anchor subsets, the model values of "constant" and
+"survives" at **every position and every anchor** equal a direct syntactic
+simulation (16,170 node checks, 0 mismatches); (2) on 100 rejection-sampled
+trees whose minimum survivor count is ≥ 1, the CNF is SAT at `ℓ = min` and
+UNSAT at `ℓ = min + 1` (200 checks, 0 mismatches). The reviewer's own
+per-node test (420k node checks) also found 0 mismatches.
 
-*Control:* at depth `D + 1`, where formulas for `G` exist, the survival-only
-CNF is SAT, as it must be.
+*Control* (`h1_survival.py control`, results in
+`results/h1_survival_control.json`): at depth `D + 1`, where formulas for `G`
+exist, the survival-only CNF **without (c)** (which is valid only at depth
+`D(g)`; the reviewer found 486 of 1,016 real depth-`(D+1)` formulas violating
+it) must be SAT. An earlier ad-hoc run gave SAT for 5 of the 12 strictly slack
+instances before it was stopped; the reviewer's independent control was also
+SAT.
 
 **Results with Lemma S** (`results/h1_survival.json`). Every UNSAT below has
 a verified DRUP certificate. The hypotheses `D(g) ≥ D` and `ℓ ≤ L_{≤D}(g)` are

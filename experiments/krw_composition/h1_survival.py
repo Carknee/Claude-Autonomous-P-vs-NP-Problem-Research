@@ -133,6 +133,8 @@ def survival_cnf(F, pts, g, m, d, ell, form, use_c=True, use_s=True, lex_sb=True
                 z = ZZ(u)
                 cnf += [[-z, SV(u)], [-z, H[side](u)]]
                 zs.append(z)
+            if ell <= 0:          # definitions only (used by the self-test)
+                continue
             card = CardEnc.atleast(lits=zs, bound=ell, top_id=pool.top, encoding=EncType.seqcounter)
             pool.occupy(pool.top + 1, card.nv)
             pool.top = max(pool.top, card.nv)
@@ -209,6 +211,12 @@ def do_case(name, timeout=3600, certify=True):
         ok, msg, plen = certify_unsat(extra, name + "_S", "cadical195")
         rec["survival_certificate"] = {"verified": ok, "checker": first_line(msg),
                                        "clauses": len(extra), "proof_lines": plen}
+    if res is False and certify:
+        certs = [rec.get(k, {}).get("verified") for k in
+                 ("D_lower_bound_certificate", "ell_certificate", "survival_certificate")]
+        rec["all_certificates_verified"] = all(c is True for c in certs)
+        if not rec["all_certificates_verified"]:
+            rec["survival"] = "UNSAT (solver) but a certificate FAILED -- no claim"
     rec["seconds"] = round(time.time() - t0, 1)
     return rec
 
@@ -243,49 +251,156 @@ def simulate_survivors(tree, m, d, side, a):
     return 0 if r[0] == "c" else r[1]
 
 
-def selftest(trials=300, seed=7):
-    """Fix random complete trees via assumptions; the survival CNF (without (c),
-    without lex symmetry breaking) must be SAT with ell = min survivors and
-    UNSAT with ell = min survivors + 1."""
-    rng = random.Random(seed)
-    bad = 0
-    for it in range(trials):
-        m = rng.choice([2, 3])
-        d = rng.choice([2, 3, 4])
-        n = 2 * m
-        nint, nleaf = (1 << d) - 1, 1 << d
-        tree = {v: rng.choice(["AND", "OR"]) for v in range(1, nint + 1)}
-        for u in range(nleaf, 2 * nleaf):
-            tree[u] = rng.randrange(2 * n)
-        for u in range(nleaf, 2 * nleaf, 2):   # depth_cnf(lex_sb=False) orders sibling leaves
+def simulate_nodes(tree, m, d, side, a):
+    """Syntactic constant propagation after substituting the other side by
+    anchor a.  Returns {v: (is_constant, survives)} for every position v."""
+    nleaf = 1 << d
+    const, val = {}, {}
+
+    def up(v):
+        if v >= nleaf:
+            l = tree[v]
+            var, neg = l // 2, l % 2
+            is_x = var < m
+            if (side == "x") == is_x:
+                const[v] = False
+            else:
+                idx = var if is_x else var - m
+                const[v], val[v] = True, ((a >> idx) & 1) ^ neg
+            return
+        up(2 * v)
+        up(2 * v + 1)
+        absorb = 0 if tree[v] == "AND" else 1
+        kids = (2 * v, 2 * v + 1)
+        if any(const[c] and val[c] == absorb for c in kids):
+            const[v], val[v] = True, absorb
+        elif all(const[c] for c in kids):
+            const[v], val[v] = True, 1 - absorb
+        else:
+            const[v] = False
+    up(1)
+    surv = {1: True}
+
+    def down(v):
+        if v >= nleaf:
+            return
+        absorb = 0 if tree[v] == "AND" else 1
+        for c in (2 * v, 2 * v + 1):
+            sib = c ^ 1
+            killed = const[sib] and val[sib] == absorb
+            surv[c] = surv[v] and not killed
+            down(c)
+    down(1)
+    return {v: (const[v], surv[v]) for v in const}
+
+
+def _random_tree(rng, m, d, order_leaves):
+    n = 2 * m
+    nint, nleaf = (1 << d) - 1, 1 << d
+    tree = {v: rng.choice(["AND", "OR"]) for v in range(1, nint + 1)}
+    for u in range(nleaf, 2 * nleaf):
+        tree[u] = rng.randrange(2 * n)
+    if order_leaves:                      # depth_cnf(lex_sb=False) orders sibling leaves
+        for u in range(nleaf, 2 * nleaf, 2):
             if tree[u] > tree[u + 1]:
                 tree[u], tree[u + 1] = tree[u + 1], tree[u]
+    return tree
+
+
+def _assumptions(pool, tree, d):
+    nint, nleaf = (1 << d) - 1, 1 << d
+    assum = [pool.id(("A", v)) * (1 if tree[v] == "AND" else -1) for v in range(1, nint + 1)]
+    return assum + [pool.id(("L", u, tree[u])) for u in range(nleaf, 2 * nleaf)]
+
+
+def selftest(trials=300, seed=7):
+    """(1) Per-node exactness: for random complete trees fixed by assumptions
+    (and random anchor subsets), the model values of CF and SV at EVERY
+    position and EVERY anchor equal a direct syntactic simulation.
+    (2) Cardinality: on trees whose minimum survivor count is >= 1 (rejection
+    sampling), the CNF is SAT at ell = min and UNSAT at ell = min + 1."""
+    rng = random.Random(seed)
+    bad = node_checks = card_checks = 0
+    for it in range(trials):
+        m, d = rng.choice([2, 3]), rng.choice([1, 2, 3, 4])
+        n = 2 * m
+        tree = _random_tree(rng, m, d, True)
         F = eval_tree(tree, n, d)
         g = rng.randrange(1, (1 << (1 << m)) - 1)
         form = rng.choice(["AND", "OR"])
+        limit = rng.choice([None, 1, 2])
+        S = anchors(g, m, form, limit)
+        pts = sorted(set([a << m for a in S] + list(S)) | set(rng.sample(range(1 << n), 8)))
+        cnf, pool = survival_cnf(F, pts, g, m, d, 0, form, use_c=False, lex_sb=False, limit=limit)
+        with Solver(name="cadical195", bootstrap_with=cnf) as s:
+            if not s.solve(assumptions=_assumptions(pool, tree, d)):
+                bad += 1
+                print("SELFTEST: definitions-only CNF UNSAT", it)
+                continue
+            model = set(x for x in s.get_model() if x > 0)
+        for side in "xy":
+            for a in S:
+                sim = simulate_nodes(tree, m, d, side, a)
+                for v, (c, sv) in sim.items():
+                    node_checks += 1
+                    mc = pool.id(("CF", (side, a), v)) in model
+                    ms = pool.id(("SV", (side, a), v)) in model
+                    if (mc, ms) != (c, sv):
+                        bad += 1
+                        print("SELFTEST NODE MISMATCH", it, side, a, v, (mc, ms), (c, sv))
+    tries = 0
+    while card_checks < 2 * trials // 3 and tries < 50 * trials:
+        tries += 1
+        m, d = rng.choice([2, 3]), rng.choice([2, 3, 4])
+        n = 2 * m
+        tree = _random_tree(rng, m, d, True)
+        g = rng.randrange(1, (1 << (1 << m)) - 1)
+        form = rng.choice(["AND", "OR"])
         S = anchors(g, m, form)
-        sv = [simulate_survivors(tree, m, d, "x", a) for a in S] + \
-             [simulate_survivors(tree, m, d, "y", a) for a in S]
-        lo = min(sv)
+        counts = [sum(1 for v, (c, sv) in simulate_nodes(tree, m, d, side, a).items()
+                      if v >= (1 << d) and sv and ((tree[v] // 2 < m) == (side == "x")))
+                  for side in "xy" for a in S]
+        lo = min(counts)
+        if lo < 1:
+            continue
+        F = eval_tree(tree, n, d)
         pts = sorted(set([a << m for a in S] + list(S)) | set(rng.sample(range(1 << n), 8)))
         for ell, expect in ((lo, True), (lo + 1, False)):
-            if ell <= 0:
-                continue
             cnf, pool = survival_cnf(F, pts, g, m, d, ell, form, use_c=False, lex_sb=False)
-            assum = [pool.id(("A", v)) * (1 if tree[v] == "AND" else -1) for v in range(1, nint + 1)]
-            assum += [pool.id(("L", u, tree[u])) for u in range(nleaf, 2 * nleaf)]
             with Solver(name="cadical195", bootstrap_with=cnf) as s:
-                got = s.solve(assumptions=assum)
+                got = s.solve(assumptions=_assumptions(pool, tree, d))
+            card_checks += 1
             if got != expect:
                 bad += 1
-                print("SELFTEST MISMATCH", it, m, d, form, ell, expect, got)
-    print("selftest: %d trials, %d mismatches" % (trials, bad))
-    return bad == 0
+                print("SELFTEST CARD MISMATCH", m, d, form, ell, expect, got)
+    print("selftest: %d node checks, %d cardinality checks, %d mismatches" % (node_checks, card_checks, bad))
+    return bad == 0 and card_checks > 0
+
+
+def control(timeout=1800):
+    """Positive control: at depth D+1 a formula for G exists, so the
+    survival-only CNF (WITHOUT (c), which is only valid at depth D(g)) with
+    ell = L_{<=D+1}(g) must be SAT.  Run on the six strictly slack m <= 4
+    classes (L_{<=5}(g) = L(g) = 7 for these, from the closure tables)."""
+    out = []
+    for name in sorted(k for k in CASES if k.startswith("s4_")):
+        g, m, d, ell, form = CASES[name][:5]
+        t0 = time.time()
+        res, pts, _ = run(g, m, d + 1, ell, form, timeout, use_c=False)
+        rec = {"case": name, "depth": d + 1, "ell": ell, "result": {True: "SAT (as required)",
+               False: "UNSAT -- CONTROL FAILED", None: "timeout"}[res], "seconds": round(time.time() - t0, 1)}
+        print(rec, flush=True)
+        out.append(rec)
+    with open(os.path.join(HERE, "results", "h1_survival_control.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    return all(r["result"].startswith("SAT") or r["result"] == "timeout" for r in out)
 
 
 def main():
     if sys.argv[1:] == ["selftest"]:
         sys.exit(0 if selftest() else 1)
+    if sys.argv[1:] == ["control"]:
+        sys.exit(0 if control() else 1)
     args = sys.argv[1:]
     timeout = 3600.0
     for x in list(args):

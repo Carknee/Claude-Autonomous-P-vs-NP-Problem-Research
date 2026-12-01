@@ -81,10 +81,14 @@ def structured_cnf(F, pts, g, m, d, form):
         for H in (HX, HY):
             cnf += [[-H(v), H(2 * v), H(2 * v + 1)], [H(v), -H(2 * v)], [H(v), -H(2 * v + 1)]]
     ind = [HX(u) for u in range(nleaf, 2 * nleaf)]                                   # (a)
-    cnf.extend(CardEnc.equals(lits=ind, bound=nleaf // 2, top_id=pool.top,
-                              encoding=EncType.seqcounter).clauses)
+    card = CardEnc.equals(lits=ind, bound=nleaf // 2, top_id=pool.top, encoding=EncType.seqcounter)
+    pool.occupy(pool.top + 1, card.nv)     # reserve the encoder's auxiliary variables
+    pool.top = max(pool.top, card.nv)
+    cnf.extend(card.clauses)
     A = lambda v: pool.id(("A", v))  # noqa: E731
     S = anchors(g, m, form)
+    ptset = set(pts)
+    assert all((ys << m) in ptset and ys in ptset for ys in S), "anchor points must be in the point set"
     cnf.append([A(1)] if form == "AND" else [-A(1)])                                 # (b)
     cnf += [[HX(2)], [HY(2)], [HX(3)], [HY(3)]]                                      # (c)
     Y = lambda v, t: pool.id(("Y", v, t))  # noqa: E731
@@ -173,6 +177,10 @@ def do_case(name, timeout=3600):
         ok3, msg3, plen = certify_unsat(extra, name + "_struct", "cadical195")
         rec["structured_certificate"] = {"verified": ok3, "checker": first_line(msg3),
                                          "clauses": len(extra), "proof_lines": plen}
+        certs = [rec["D_lower_bound_certificate"]["verified"], rec["L_lower_bound_certificate"]["verified"], ok3]
+        rec["all_certificates_verified"] = all(c is True for c in certs)
+        if not rec["all_certificates_verified"]:
+            rec["structured"] = "UNSAT (solver) but a certificate FAILED -- no claim"
     rec["seconds"] = round(time.time() - t0, 1)
     return rec
 

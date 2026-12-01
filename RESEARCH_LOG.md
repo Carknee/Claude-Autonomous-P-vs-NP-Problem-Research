@@ -29,3 +29,48 @@ all defects 0; two compositions with XOR outer and depth-4 inner pending.
 **Cycle 3 — depth/size slack.** Computed `D − ⌈log₂ L⌉` for all NPN classes
 n ≤ 4: values in {0,1}; 1 slack class at n=3, 34 at n=4. Proved Lemma 1
 (size additivity), reducing H1 to slack classes.
+
+**Cycle 4 — adversarial review.** An independent agent tried to break every
+tool and claim. Findings reproduced by the main session before acting:
+S1 exactly-s circuit CNF is not monotone in s (single-s certificates are not
+lower bounds) → `certify_circuit_lower_bound` certifies all s < s₀;
+S2 H1 tested only in AND form → OR form added; S3 checker parser accepted
+malformed input (VERIFIED on a satisfiable file with a `%` line) → strict
+parser + 6 attack tests; 10 minor issues fixed. Separately found: CaDiCaL in
+PySAT has no `interrupt()`, so time limits were unenforced inside solves →
+conflict-budget loop. No reported number was wrong.
+
+**Cycle 5 — GitHub.** Pushes failed with 403 for the first ~1.5 h (Claude
+GitHub App lacked write access); a git bundle was sent to the user as a
+backup. Access was restored during the session; all commits pushed.
+
+**Cycle 6 — H1 deepening.**
+* OR-form sweep: 187 automatic, 32 UNSAT, 2 timeouts (same as AND form).
+* 64/64 DRUP certificates VERIFIED for all D ≤ 4 slack instances (both
+  forms). H1 now verified for every g on ≤ 4 variables except two D=5
+  classes (1 h runs with an extra sound 16/16 leaf-split constraint time out).
+* Size-under-depth closure: Lemma 1′ explains none of the 34 slack classes
+  (negative result: counting is insufficient).
+* Cross hard cores: the glued-at-a-point partial function already forces
+  depth D+1 in most (not all) instances; Proposition C reformulates this as
+  the absence of "doubly redundant" depth-D formulas.
+* Caterpillars: D(cat_r) has slack ≤ 1 for r ≤ 9; H1 holds for cat₇ in OR
+  form (14 variables); cat₇ AND and cat₈ AND timed out.
+
+**Cycle 7 — KRW sweeps and lower-bound tools.** k=3,m=2: 63 exact defect 0,
+5 inner-XOR timeouts. Six compositions remain undecided between defect 0
+and 1 (XOR₂∘EXACT1₃ and four f∘XOR₂ with D(f)=4). New tools: Khrapchenko
+bound; exactly-verified KKN fractional-partition LP bound (stronger than
+Khrapchenko, e.g. L(XOR₃) = 10 exactly) — too slow to converge on 6-variable
+instances in 15 min. Lex child-order symmetry breaking for the depth SAT
+encoding (validated; ~2× faster on tested instances). n=4 B₂ circuit table
+independently confirmed for all 65,536 functions (brute force ≤ 7 gates).
+
+**Strategic reassessment (end of session 1).** No progress on P vs NP itself,
+as expected; the session produced verified infrastructure and a precise
+finite sub-question (H1) with a mostly verified finite range and evidence
+that counting-based proofs cannot settle it. The H1 thread remains the most
+promising source of a verifiable small theorem; the KRW defect search found
+nothing at k, m ≤ 3 (six cases open). Continue H1 (D=5 cases; structural
+proof via Proposition C), resolve the six open defect cases with stronger
+lower bounds (symmetry-reduced KKN LP), and start A3.

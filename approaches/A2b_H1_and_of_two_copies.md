@@ -103,6 +103,29 @@ subformulas). Depth-weighted (Kraft-type) counting also fails as stated,
 because restrictions shorten root-to-leaf paths, which moves Kraft weights in
 the wrong direction.
 
+### Lead — "cross" hard cores (experiment `h1_cross_core.py`)
+
+For anchors `x*, y*` with `g(x*) = g(y*) = c` (`c = 1` for the AND form,
+`c = 0` for OR), the **cross** `C = {(x, y*)} ∪ {(x*, y)}` carries two copies of
+`g` glued at one point. If no depth-`D(g)` formula agrees with `G` on `C`,
+H1 for `g` reduces to a statement about this much smaller partial function.
+Partial data (56 of 68 instances at time of writing): some cross suffices in
+44; for the rest no tested anchor pair works, so their hardness needs points
+off the cross. Final numbers: `results/h1_cross_core_final.json`.
+
+**Proposition C (proved; a reformulation).** For a diagonal anchor `a`,
+some depth-`≤ d` formula agrees with `G` on the cross `C(a, a)` **iff** there is
+a formula `ψ(z)` of depth `≤ d` whose leaves are split into two disjoint sets
+`P_X ∪ P_Y` such that fixing every leaf of `P_Y` to its value at `z = a` leaves a
+formula computing `g`, and likewise for `P_X`.
+*Proof.* Rename `x_i, y_i ↦ z_i` (and back); restricting `y = a` is exactly
+fixing the `y`-leaves to their values at `a`. ∎
+
+So "the cross forces `D(g)+1`" means exactly: `g` has no *doubly redundant*
+depth-`D(g)` formula (two disjoint leaf sets, each sufficient on its own when
+the other is frozen at `a`). This is a clean combinatorial property of `g`
+that might be provable for structured families; not pursued further yet.
+
 ## 4. Relation to known work (to be checked)
 
 * H1 is the exact form of KRW for `f = AND₂`. We did not find a reference

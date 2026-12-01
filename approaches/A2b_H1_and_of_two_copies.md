@@ -352,6 +352,56 @@ simulation of constant propagation in every trial.
 *Control:* at depth `D + 1`, where formulas for `G` exist, the survival-only
 CNF is SAT, as it must be.
 
+**Results with Lemma S** (`results/h1_survival.json`). Every UNSAT below has
+a verified DRUP certificate. The hypotheses `D(g) ≥ D` and `ℓ ≤ L_{≤D}(g)` are
+DRUP-certified too.
+
+| Instances | `D` | `ℓ` | Lemma S solve time | Plain encoding (session 1) |
+|---|---|---|---|---|
+| The 6 strictly slack classes with m ≤ 4 (`L_{≤4} = 7 < 8`), AND and OR forms (12 instances) | 4 | 7 | 1–22 s each, all UNSAT | 35–126 s each |
+| `cat₇`, AND form | 4 | 8 | 7 s, UNSAT | timeout (40 min) |
+| `cat₇`, OR form | 4 | 8 | 15 s, UNSAT | UNSAT in 23 min (not certified) |
+| `g1`, `g2` (D = 5) | 5 | 16 | run stopped before the survival step (CPU contention); these still rely on Lemma T | — |
+
+So the 12 strictly slack instances with m ≤ 4, and `cat₇` in both forms, now
+have certified refutations that depend only on Lemma S. For `cat₇` this
+removes the dependence on Lemma T′. (The m ≤ 4 instances were already
+certified with the plain encoding in session 1; the point here is speed.)
+`h1_structured.py`, the Lemma T′ route, also refutes `cat₇` in both forms
+(≈ 2 s, DRUP-verified).
+
+**Caterpillars (AND-OR paths)** (`results/caterpillar_sizedepth.json`,
+`caterpillar_ld_points.json`, `caterpillar_split.json`,
+`h1_structured.json`, `h1_survival.json`):
+* **Monotonicity:** `D(cat_r)` is non-decreasing in `r`. Fixing `x_{r−1}` to
+  the identity of the last gate turns `cat_r` into `cat_{r−1}`.
+* **Upper bounds:** the split identity
+  `cat_r = cat_{2k−1}(x₀..x_{2k−2}) ∨ (x₁x₃⋯x_{2k−1} ∧ cat_{r−2k}(x_{2k}..))`
+  gives explicit formulas, verified on all inputs, of depth 5 for every
+  `11 ≤ r ≤ 16` (and depth 7 for `r = 32`, so the method stops there).
+
+| r | D(cat_r) | L = r vs 2^{D−1} | L_{≤D}(cat_r) | H1 status (both forms) |
+|---|---|---|---|---|
+| 2, 3, 5, 6, 9, 10 | 1, 2, 3, 3, 4, 4 | r > 2^{D−1} | — | Lemma 1 (no slack) |
+| 4 | 3 | = | 4 | m ≤ 4 results (DRUP) |
+| 7 | 4 | 7 < 8 | **8** (SAT; ≥ 8 by Lemma R) | depth-tight: Lemma T′ + DRUP, and Lemma S + DRUP |
+| 8 | 4 | = 8 | ≥ 9 (Lemma R; DRUP) | **Lemma 1′, SAT-free** |
+| 11 | 5 | 11 < 16 | **14** (13 UNSAT, 14 SAT) | **strictly slack**; Lemma S run in progress (22 variables) |
+| 12–14 | 5 | < 16 | ≥ r+1 (Lemma R); ≤ 16 (construction, r = 12) | open |
+| 15 | 5 | < 16 | ≥ 16 (Lemma R) | depth-tight or Lemma 1′; SAT check in progress |
+| 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |
+
+How the depths are established:
+* `D(cat₇..cat₁₀) = 4` and `D(cat₁₁) = 5` come from SAT (CEGAR). The depth-4
+  lower bound for `cat₇` is DRUP-certified; the one for `cat₁₁` is pending.
+* `D(cat₁₆) = 5` is fully by hand: Lemma R gives `≥ 5`, and the construction
+  gives `≤ 5`. That makes `cat₁₆` the largest instance of H1 settled here,
+  32 variables in `G`, with a short human-checkable proof.
+
+The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
+Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
+in the literature DB; not verified by us), this family is finite.
+
 ## 4. Relation to known work (to be checked)
 
 * H1 is the exact form of KRW for `f = AND₂`. We did not find a reference

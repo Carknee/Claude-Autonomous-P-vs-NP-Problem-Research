@@ -170,24 +170,33 @@ def first_line(msg):
     return msg.splitlines()[0] if msg else ""
 
 
+_CERT_CACHE = {}   # per-function hypothesis certificates (shared by the AND and OR forms)
+
+
 def do_case(name, timeout=3600, certify=True):
     g, m, d, ell, form = CASES[name][:5]
     limit = CASES[name][5] if len(CASES[name]) > 5 else None
     rec = {"case": name, "g_tt": format(g, "0%db" % (1 << m)), "m": m, "D": d, "ell": ell, "form": form,
            "anchor_limit": limit}
     t0 = time.time()
-    res, _, pts, _ = depth_at_most(g, m, d - 1)
-    assert res is False
-    res2, tree, _, _ = depth_at_most(g, m, d)
-    assert res2 is True and eval_tree(tree, m, d) == g
-    if certify:
-        ok, msg, _ = certify_unsat(depth_cnf(g, m, d - 1, pts)[0], name + "_D", "cadical195")
-        rec["D_lower_bound_certificate"] = {"verified": ok, "checker": first_line(msg)}
-    r3, _, pts3 = sd_exists(g, m, d, ell - 1)
-    assert r3 is False, "ell > L_<=D(g)"
-    if certify:
-        ok, msg, _ = certify_unsat(sizedepth_cnf(g, m, d, ell - 1, pts3)[0], name + "_L", "cadical195")
-        rec["ell_certificate"] = {"claim": "L_<=%d(g) >= %d" % (d, ell), "verified": ok, "checker": first_line(msg)}
+    ckey = (g, m, d, ell, certify)
+    if ckey not in _CERT_CACHE:
+        hyp = {}
+        res, _, pts, _ = depth_at_most(g, m, d - 1)
+        assert res is False
+        res2, tree, _, _ = depth_at_most(g, m, d)
+        assert res2 is True and eval_tree(tree, m, d) == g
+        if certify:
+            ok, msg, _ = certify_unsat(depth_cnf(g, m, d - 1, pts)[0], name + "_D", "cadical195")
+            hyp["D_lower_bound_certificate"] = {"verified": ok, "checker": first_line(msg)}
+        r3, _, pts3 = sd_exists(g, m, d, ell - 1)
+        assert r3 is False, "ell > L_<=D(g)"
+        if certify:
+            ok, msg, _ = certify_unsat(sizedepth_cnf(g, m, d, ell - 1, pts3)[0], name + "_L", "cadical195")
+            hyp["ell_certificate"] = {"claim": "L_<=%d(g) >= %d" % (d, ell), "verified": ok,
+                                      "checker": first_line(msg)}
+        _CERT_CACHE[ckey] = hyp
+    rec.update(_CERT_CACHE[ckey])
     t1 = time.time()
     res, pts, extra = run(g, m, d, ell, form, timeout, limit=limit)
     rec["survival"] = {False: "UNSAT: D(G) > %d, H1 holds (Lemma S)" % d,

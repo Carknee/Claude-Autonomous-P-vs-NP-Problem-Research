@@ -79,7 +79,11 @@ is a copy of `g` on fresh variables. Hence **H1 holds for every `g` with
 | Sweep | #compositions | Defect distribution | Status |
 |---|---|---|---|
 | k=2, m=2 | 8 | all δ = 0 | exact |
-| k=2, m=3 | 40 | see `results/krw_k2_m3.json` | running |
+| k=2, m=3 | 40 | 38 exact δ = 0; XOR₂∘XOR₃ δ = 0 via Khrapchenko (D(XOR₆) = 6); XOR₂∘EXACT1₃ open (5 ≤ D ≤ 6) | done |
+| k=3, m=2 | 68 | 63 exact δ = 0; 5 timeouts, all of the form f∘XOR₂ with D(f) = 4 (5 ≤ D ≤ 6); XNOR₃∘XOR₂ ≅ XOR₆ has δ = 0 via Khrapchenko | done |
+
+No composition with δ > 0 was found among the 116 small compositions tested;
+six remain undecided between δ = 0 and δ = 1 (see RESEARCH_STATE §8).
 
 **Depth/size slack census** (two independent closure programs):
 `D(f) − ⌈log₂ L(f)⌉ ∈ {0, 1}` for every non-constant NPN class with n ≤ 4;

@@ -55,6 +55,7 @@ compositions with positive defect (one open 6-variable case).
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
 | H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
 | **H1 DRUP certificates** | `results/certificates_h1_M4.json` | **64/64 VERIFIED** (all D ≤ 4 slack instances, both forms); only the 4 D=5 instances lack certificates |
+| **Lemma T** (tight case `L(g) = 2^{D−1}`; proof in A2b) | `lemma_t_check.py`, `results/lemma_t_check.json` | Proves 13 instances by a human-readable argument + closure tables: 12 confirm DRUP results independently; **1 new: H1 OR form for the D=5 class g1** |
 | Adversarial review + responses | `agents/` | 3 serious/moderate + 10 minor findings, all addressed |
 
 ## 5. Active investigations
@@ -105,8 +106,9 @@ compositions with positive defect (one open 6-variable case).
 
 ## 8. Unresolved questions
 
-* H1 for the two D=5 classes; H1 in general (any proof must go beyond
-  counting).
+* H1 for the three remaining D=5 instances (g1 AND, g2 AND, g2 OR); H1 in
+  general (any proof must go beyond counting; Lemma T shows how tightness +
+  decomposition structure can replace counting).
 * Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 (first non-trivial defect) or 6?
   KKN partition-LP column generation (`tools/kkn_lp.py`) did not converge in
   15 min (verified bound only 5.77; LP still at 95.9). Next: exploit the
@@ -162,5 +164,6 @@ compositions with positive defect (one open 6-variable case).
 Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
-H1 (finite, m ≤ 4): Level 2 for all g except the two D=5 classes (machine-checked
-certificates + Lemma 1; trust base: CNF generator + checker); those two: open.
+H1 (finite, m ≤ 4): Level 2 for all g and both forms except 3 instances
+(machine-checked certificates + Lemmas 1 and T); open: g1 AND, g2 AND, g2 OR
+(g1 = 0001011001101001, g2 = 0001011011101001).

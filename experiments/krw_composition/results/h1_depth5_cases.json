@@ -6,5 +6,13 @@
   "result": "timeout",
   "points": 61,
   "seconds": 3606.1
+ },
+ {
+  "g": "g1",
+  "g_tt": "0001011001101001",
+  "form": "OR",
+  "result": "timeout",
+  "points": 49,
+  "seconds": 3601.0
  }
 ]

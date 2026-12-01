@@ -115,6 +115,49 @@ subformulas). Depth-weighted (Kraft-type) counting also fails as stated,
 because restrictions shorten root-to-leaf paths, which moves Kraft weights in
 the wrong direction.
 
+### Lemma T — the tight case (proved; settles one D = 5 instance)
+
+**Lemma T.** Let `g` be non-constant with `L(g) = 2^{D(g)−1}` (write `D = D(g)`),
+and let `g'` be a copy on disjoint variables. If `g` has **no** decomposition
+`g = u₁ ∧ u₂` with `L_{≤D−1}(u₁) + L_{≤D−1}(u₂) ≤ L(g)`, then
+`D(g ∧ g') = D + 1`. Dually, if `g` has no decomposition `g = w₁ ∨ w₂` with
+`L_{≤D−1}(w₁) + L_{≤D−1}(w₂) ≤ L(g)`, then `D(g ∨ g') = D + 1`.
+
+*Proof.* Suppose `φ` has depth `≤ D` and computes `G = g(x) ∧ g(y)`. By
+Lemma 1, `L(G) = 2L(g) = 2^D`, so `φ` has exactly `2^D` leaves: it is the
+complete tree of depth `D`, and (restricting `y`, resp. `x`) it has exactly
+`L(g)` x-leaves and `L(g)` y-leaves. Let `S = g⁻¹(1)`. For `y* ∈ S`, `φ|_{y=y*}`
+computes `g` and simplifies to a formula with at most `L(g)` leaves, hence no
+x-leaf is deleted: no gate on a path to an x-leaf is absorbed. Consequently
+the simplified formula — the *x-skeleton* `ψ_X` (delete y-only subtrees,
+bypass their parents) — is the same for every `y* ∈ S`; likewise a y-skeleton
+`ψ_Y` for every `x* ∈ S`.
+Let `c₁, c₂` be the root's children (complete subtrees with `2^{D−1} = L(g)`
+leaves each). If `c₁` were x-only it would contain all `L(g)` x-leaves, so `c₂`
+would be y-only and `ψ_X = c₁` would compute `g` with depth `D − 1`,
+contradicting `D(g) = D`. So both `cᵢ` are mixed, the root survives in `ψ_X`,
+and `ψ_X = op(ψ_X(c₁), ψ_X(c₂))` with `uᵢ(x) := cᵢ(x, y*)` (all `y* ∈ S`)
+computed by `ψ_X(cᵢ)`, of depth `≤ D − 1`, with leaf counts summing to `L(g)`.
+Similarly `vᵢ(y) := cᵢ(x*, y)`. For `x*, y* ∈ S`, `uᵢ(x*) = cᵢ(x*, y*) = vᵢ(y*)`,
+so each `uᵢ` is constant (= `κᵢ`) on `S`.
+If `op = OR`: `g = u₁ ∨ u₂`, so `uᵢ ≤ g`; since `g = 1` on `S`, some `κᵢ = 1`, so
+`uᵢ = g` is computed with depth `≤ D − 1` — contradiction. Hence `op = AND` and
+`g = u₁ ∧ u₂` with `L_{≤D−1}(u₁) + L_{≤D−1}(u₂) ≤ L(g)`. The OR statement follows
+by applying this to `¬g` (De Morgan; `L`, `D`, `L_{≤d}` are invariant under
+negation). ∎
+
+**Application** (exhaustive decomposition search over the closure tables of
+`size_depth_closure.cpp`, which agree with two other closure programs on all
+65,534 non-constant 4-input functions; script `lemma_t_check.py`, results
+`results/lemma_t_check.json`): of the 34 slack classes with m ≤ 4, 28 are
+tight; Lemma T proves the AND form for 2 of them and the OR form for 11
+(13 instances). Twelve of these are D = 4 instances, which independently
+confirm the DRUP-certified SAT results (no disagreement). In particular it
+**proves H1 in the OR form for the D = 5 class `g1 = 0001011001101001`**,
+which the SAT approach could not settle in 1 h. It leaves open
+`g1` (AND form) and `g2 = 0001011011101001` (both forms), for which the
+required decompositions exist.
+
 ### Lead — "cross" hard cores (experiment `h1_cross_core.py`)
 
 For anchors `x*, y*` with `g(x*) = g(y*) = c` (`c = 1` for the AND form,

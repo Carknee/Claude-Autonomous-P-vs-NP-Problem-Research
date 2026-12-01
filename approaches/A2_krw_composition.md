@@ -84,9 +84,9 @@ is a copy of `g` on fresh variables. Hence **H1 holds for every `g` with
 
 No composition with δ > 0 was found among the 116 small compositions tested;
 five remained undecided after the sweeps; a 2-hour follow-up
-(`open_defect_cases.py`) settled EXACT1₃∘XOR₂, 00101001∘XOR₂ and 01101000∘XOR₂
-(D = 6, δ = 0; solver UNSAT, not certified). Still undecided: XOR₂∘EXACT1₃ and
-01101011∘XOR₂ (see `results/open_defect_cases.json`).
+(`open_defect_cases.py`) settled XOR₂∘EXACT1₃, EXACT1₃∘XOR₂, 00101001∘XOR₂ and
+01101000∘XOR₂ (D = 6, δ = 0; solver UNSAT after 38–105 min, not certified).
+Still undecided: 01101011∘XOR₂ (see `results/open_defect_cases.json`).
 
 **Depth/size slack census** (two independent closure programs):
 `D(f) − ⌈log₂ L(f)⌉ ∈ {0, 1}` for every non-constant NPN class with n ≤ 4;

@@ -50,7 +50,7 @@ compositions with positive defect (one open 6-variable case).
 | Khrapchenko lower-bound tool | `tools/khrapchenko.py` | Reproduces L(XOR_n) ≥ n² |
 | n=4 B₂ exact table | `experiments/circuit_size/results/npn_n4_B2.json` | Class distribution {0:2,1:2,2:5,3:20,4:34,5:75,6:72,7:12}; per-function {10,60,456,2474,10624,24184,25008,2720}; **independently confirmed for every one of the 65,536 functions** by exhaustive enumeration of all ≤ 7-gate circuits |
 | KRW sweep k=2,m=2 | `results/krw_k2_m2.json` | 8/8 defect 0 |
-| KRW sweep k=2,m=3 | `results/krw_k2_m3.json` | 38 exact with defect 0; XOR₂∘XOR₃: defect 0 by Khrapchenko (D = 6); XOR₂∘EXACT1₃ open (5 ≤ D ≤ 6) |
+| KRW sweep k=2,m=3 | `results/krw_k2_m3.json` | 38 exact with defect 0; XOR₂∘XOR₃: defect 0 by Khrapchenko (D = 6); XOR₂∘EXACT1₃: defect 0 (solver UNSAT at depth 5 after 105 min; not certified) |
 | KRW sweep k=3,m=2 | `results/krw_k3_m2.json` | 63 exact with defect 0; 5 timeouts (all f∘XOR₂ with D(f)=4); XNOR₃∘XOR₂ ≅ XOR₆ defect 0 by Khrapchenko; EXACT1₃∘XOR₂, 00101001∘XOR₂, 01101000∘XOR₂: defect 0 (solver UNSAT at depth 5 after 56 / 85 / 38 min, `results/open_defect_cases.json`; not DRUP-certified); 1 open (01101011∘XOR₂) |
 | H1, AND form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4.json` | 187 automatic (Lemma 1), 32 solver-UNSAT, 2 timeouts (the D=5 classes) |
 | H1, OR form, all 221 full-support classes m ≤ 4 | `results/and_of_copies_M4_OR.json` | 187 automatic, 32 solver-UNSAT, 2 timeouts (same D=5 classes) |
@@ -109,7 +109,7 @@ compositions with positive defect (one open 6-variable case).
 * H1 in general (any proof must go beyond counting; Lemma T shows how
   tightness + decomposition structure can replace counting). For m ≤ 4 it is
   settled (see completion levels below).
-* Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 (first non-trivial defect) or 6?
+* ~~Is `D(XOR₂ ∘ EXACT1₃)` equal to 5 or 6?~~ Settled: 6 (solver, 105 min).
   KKN partition-LP column generation (`tools/kkn_lp.py`) did not converge in
   15 min (verified bound only 5.77; LP still at 95.9). Next: exploit the
   S₃×S₃×Z₂ symmetry to shrink the LP.

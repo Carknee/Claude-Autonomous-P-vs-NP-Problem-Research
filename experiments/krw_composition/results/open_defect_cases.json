@@ -1,0 +1,11 @@
+[
+ {
+  "f": "00010110",
+  "g": "XOR2",
+  "tested_depth": 5,
+  "result": "D = 6 (defect 0)",
+  "formula": "",
+  "points": 45,
+  "seconds": 3393.3
+ }
+]

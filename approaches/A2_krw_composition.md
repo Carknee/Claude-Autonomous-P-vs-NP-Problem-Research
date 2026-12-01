@@ -83,8 +83,10 @@ is a copy of `g` on fresh variables. Hence **H1 holds for every `g` with
 | k=3, m=2 | 68 | 63 exact δ = 0; 5 timeouts, all of the form f∘XOR₂ with D(f) = 4 (5 ≤ D ≤ 6); XNOR₃∘XOR₂ ≅ XOR₆ has δ = 0 via Khrapchenko | done |
 
 No composition with δ > 0 was found among the 116 small compositions tested;
-five remain undecided between δ = 0 and δ = 1 (XOR₂∘EXACT1₃ and four f∘XOR₂
-with D(f) = 4; see RESEARCH_STATE §8).
+five remained undecided after the sweeps; a 2-hour follow-up
+(`open_defect_cases.py`) settled EXACT1₃∘XOR₂ (D = 6, δ = 0; solver UNSAT, not
+yet certified). Still undecided: XOR₂∘EXACT1₃ and f∘XOR₂ for
+f ∈ {00101001, 01101000, 01101011} (see `results/open_defect_cases.json`).
 
 **Depth/size slack census** (two independent closure programs):
 `D(f) − ⌈log₂ L(f)⌉ ∈ {0, 1}` for every non-constant NPN class with n ≤ 4;

@@ -7,3 +7,4 @@ __pycache__/
 /tools/drup_check/drup_check
 *.cnf
 *.drup
+*.bundle

@@ -241,26 +241,32 @@ k or m = 4).
 
 * All computations are finite and small (≤ 16 variables); they cannot imply
   asymptotic statements.
-* Results on > 4 variables rest on the SAT encodings alone (validated on
-  n ≤ 4); DRUP certificates exist only where stated.
+* Results on > 4 variables rest on the SAT encodings (exactness-tested
+  against simulators, validated on n ≤ 4) plus DRUP certificates where
+  stated; for the `D ≤ 4` result every refutation and hypothesis is
+  certified.
 * Literature DB entries marked `BK` need bibliographic re-verification.
 
 ## 11. Next recommended actions
 
-1. ~~Finish `D(g) ≤ 4`~~ **done** (H1 for every `g` with `D(g) ≤ 4`).
-   Next: an independent review of the whole `D ≤ 4` chain (finiteness
-   observation, case split, and the three census tools), and a Lean
-   formalisation of Lemmas 1′ and S once Lean is permitted.
+1. ~~Finish `D(g) ≤ 4`~~ **done** (H1 for every non-constant `g` with
+   `D(g) ≤ 4`); ~~independent review of the chain~~ **done**
+   (`agents/review_D4_chain.md`: no serious/moderate findings).
+   Remaining: Lean formalisation of Lemmas 1′, S, K once Lean is permitted;
+   a human expert review would be the next validation step.
 2. A human proof of H1 for the strictly slack case. Lemma S settles every
    computed instance, but only by SAT. Look for further valid constraints
    (e.g. per-root-child survival bounds) that make `cat₁₁` and `D = 5` slack
    functions tractable.
-3. `D₀ = 5` is out of reach by enumeration (up to 16 essential variables).
-   Structured families (caterpillars `cat₁₁–cat₁₅`, other AND-OR trees) are
-   the realistic next targets.
-4. Read arXiv:2611.36230, KRW 1995 and the AND-OR path literature (needs
+3. `D₀ = 5` is out of reach by enumeration: Lemma K removes `k = 16`, but
+   `k ≤ 15` essential variables remain. Structured families (caterpillars
+   `cat₁₁–cat₁₅`, other AND-OR trees) are the realistic next targets.
+4. **H2, exact KRW for outer XOR₂**: `D(g ⊕ g') = D(g) + 2`? Session 1 found
+   defect 0 for all m ≤ 3 (solver). An analogue of Lemma S is valid: every
+   restriction `y = b` yields `g` or `¬g`, so every `b` is an anchor. This
+   is the natural next exact case, with m = 4 as the first new range.
+5. Read arXiv:2611.36230, KRW 1995 and the AND-OR path literature (needs
    network access or another source).
-5. Lean formalisation of Lemmas 1′, R, S once installation is permitted.
 6. Start A3 (formula size of compositions).
 
 ## 12. Session-specific blockers
@@ -281,8 +287,13 @@ H1 (finite, m ≤ 4, both forms, all g): holds in every case — **Level 2**
 machine-checked independently of Lemma T: the 4 D = 5 instances now have
 Lemma S + DRUP certificates. Lemma S is a short written proof that was
 AI-reviewed; it has not been machine-formalised.
-**Session 2:** **H1 for every `g` with `D(g) ≤ 4` (any number of variables,
-both forms) — Level 2**, under the same caveats (machine-checked modulo the
-written Lemmas 1′ and S; not formalised; AI review only), independent of
-Lemma T/T′. Not Level 3+: it is a finite special case of KRW, not a
+**Session 2:** **H1 for every non-constant `g` with `D(g) ≤ 4` (any number of
+variables, both forms) — Level 2.**
+* It rests on the written Lemmas 1′, S and K, census completeness, the CNF
+  generators and the DRUP checker.
+* It is independent of Lemma T/T′.
+* Two independent AI reviews found no gap. It is not formalised and has had
+  no human review.
+
+It is not Level 3 or above: it is a finite special case of KRW, not a
 resolution of anything.

@@ -1,0 +1,28 @@
+# D = 4 NPN classes on <= 4 essential variables with L_<=4 = 9 (tools/size_depth_closure.cpp 4 4; exhaustive)
+# columns: tt hex (on its essential variables), m, L_<=4
+16 4 9
+6b 4 9
+11a 4 9
+12c 4 9
+13c 4 9
+182 4 9
+187 4 9
+198 4 9
+1bd 4 9
+1e9 4 9
+33d 4 9
+358 4 9
+359 4 9
+35e 4 9
+36e 4 9
+37c 4 9
+37d 4 9
+3d4 4 9
+67e 4 9
+6b3 4 9
+6b6 4 9
+6b7 4 9
+77a 4 9
+7b1 4 9
+7b4 4 9
+7bc 4 9

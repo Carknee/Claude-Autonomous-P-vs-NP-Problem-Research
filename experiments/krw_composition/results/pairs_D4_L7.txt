@@ -1,0 +1,7 @@
+# the 6 D = 4 classes on <= 4 variables with L_<=4 = 7 (subset of pairs_D4_m4_classes.txt)
+017f 4 7
+01ae 4 7
+01eb 4 7
+03db 4 7
+06f6 4 7
+07f2 4 7

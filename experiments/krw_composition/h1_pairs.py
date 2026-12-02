@@ -32,6 +32,7 @@ with f = g it produces the identical clause list (checked by `selftest`).
 
 Usage: python3 h1_pairs.py selftest
        python3 h1_pairs.py run CLASSFILE D SHARD NSHARDS [--timeout=S]
+       python3 h1_pairs.py cross FILE_A FILE_B D SHARD NSHARDS [--timeout=S]   (all f in A x g in B)
            CLASSFILE lines: "<tt hex> <m> <L_<=D>"  (all with D(f) = D)
 Output: results/h1_pairs_<base>_shard<k>.json
 """
@@ -229,22 +230,46 @@ def instances(classes, D):
     return res
 
 
+def instances_cross(A, B, D, lmax_a=None):
+    """All pairs (f in A, g in B) with lf + lg <= 2^D, x 4 forms."""
+    res = []
+    for i, (f, mf, lf) in enumerate(A):
+        for j, (g, mg, lg) in enumerate(B):
+            if lf + lg > (1 << D):
+                continue
+            gneg = ((1 << (1 << mg)) - 1) ^ g
+            for form in ("AND", "OR"):
+                for neg in (False, True):
+                    res.append(("x%d_%d_%s%s" % (i, j, form, "_negg" if neg else ""),
+                                (f, mf, lf, gneg if neg else g, mg, lg, form)))
+    return res
+
+
 def main():
     if sys.argv[1:2] == ["selftest"]:
         selftest()
         return
-    assert sys.argv[1] == "run"
-    path, D, shard, nsh = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
+    assert sys.argv[1] in ("run", "cross")
+    if sys.argv[1] == "cross":          # cross FILE_A FILE_B D SHARD NSHARDS
+        pa, pb = sys.argv[2], sys.argv[3]
+        D, shard, nsh = int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
+        rest = sys.argv[7:]
+        inst = instances_cross(load_classes(pa), load_classes(pb), D)
+        base = "%s_x_%s" % (os.path.splitext(os.path.basename(pa))[0], os.path.splitext(os.path.basename(pb))[0])
+        path = pa
+    else:
+        path, D, shard, nsh = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
+        rest = sys.argv[6:]
+        inst = instances(load_classes(path), D)
+        base = os.path.splitext(os.path.basename(path))[0]
     timeout = 1800
-    for a in sys.argv[6:]:
+    for a in rest:
         if a.startswith("--timeout="):
             timeout = int(a.split("=")[1])
-    classes = load_classes(path)
-    inst = instances(classes, D)
-    base = os.path.splitext(os.path.basename(path))[0]
+    classes = None
     out_path = os.path.join(HERE, "results", "h1_pairs_%s_shard%d.json" % (base, shard))
     done = {r["key"]: r for r in json.load(open(out_path))} if os.path.exists(out_path) else {}
-    print("classes %d, instances %d (shard %d/%d)" % (len(classes), len(inst), shard, nsh), flush=True)
+    print("instances %d (shard %d/%d)" % (len(inst), shard, nsh), flush=True)
     for idx, (key, (f, mf, lf, g, mg, lg, form)) in enumerate(inst):
         if idx % nsh != shard or key in done:
             continue

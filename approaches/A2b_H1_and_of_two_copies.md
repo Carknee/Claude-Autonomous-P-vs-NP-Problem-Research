@@ -623,6 +623,40 @@ depth-4 formulas with `≤ 8` leaves:
 
 For `D₀ = 5` (up to 16 essential variables) the check is out of reach.
 
+### H1′ — two different functions (stress test, session 2)
+
+**Question (H1′).** For `f`, `g` on disjoint variables with
+`D(f) = D(g) = D`, is `D(f ∧ g) = D(f ∨ g) = D + 1`? H1 is the case `g = f`.
+If H1′ failed while H1 held, the proof of H1 would have to use that the two
+copies are equal.
+* *Reduction.* Output negation maps `AND(f, g)` to `OR(¬f, ¬g)`. So over NPN
+  representatives four instances per unordered pair suffice: `AND(f,g)`,
+  `AND(f,¬g)`, `OR(f,g)` and `OR(f,¬g)`. The diagonal `f = g` adds the new
+  cases `AND(g,¬g)` and `OR(g,¬g)`.
+* *Lemma S carries over.* The proof of (c) uses `D(f) = D(g) = D`. Each side
+  needs at least its own `L_{≤D}` survivors at the anchors of the other
+  function.
+* *Counting.* It settles every pair with `L_{≤D}(f) + L_{≤D}(g) > 2^D`.
+
+*Generator* (`h1_pairs.py`). It mirrors `survival_cnf`.
+* For `f = g` it produces the identical clause list (6 cases checked).
+* Asymmetric positive controls are SAT with a verified formula: depth
+  `D + 1`, (c) off, `ℓ = L_{≤D+1}`, and `f ≠ g` with `m_f ≠ m_g`
+  (12 cases).
+
+*Results, depth 4, all functions on ≤ 4 variables:*
+* **All pairs of the 30 classes with `L_{≤4} ≤ 8`.** That is 465 unordered
+  pairs including the diagonal, and **1,800 instances**. All are UNSAT
+  under Lemma S, each with a verified DRUP certificate
+  (`results/h1_pairs_D4_m4_final.json`; mean 2.4 s, maximum 26 s). The
+  hypotheses `D = 4` and `L_{≤4} ≥ ℓ` are DRUP-certified for all 30 classes
+  (`results/hyp_pairs_D4_m4_classes.json`).
+* **The remaining pairs.** `L_{≤4} = 7` (6 classes) against `L_{≤4} = 9`
+  (26 classes, from the exhaustive `size_depth_closure 4 4`; that run also
+  independently confirms the 30 classes with `L_{≤4} ≤ 8`). This is
+  624 instances, and the run is in progress. All other pairs of depth-4
+  functions on ≤ 4 variables are settled by counting.
+
 ## 4. Relation to known work (to be checked)
 
 * H1 is the exact form of KRW for `f = AND₂`. We did not find a reference

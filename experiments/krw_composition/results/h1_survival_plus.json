@@ -1,0 +1,121 @@
+[
+ {
+  "case": "bounds_cat7",
+  "g_tt": "eeeaeeeaeeeaeaeaeeeaeaeaeeeaeaea",
+  "m": 7,
+  "D": 4,
+  "L_le_D": 8,
+  "bounds": {
+   "AND": {
+    "scan": [
+     [
+      8,
+      "UNSAT"
+     ]
+    ],
+    "certificates": [
+     {
+      "claim": "no AND-root formula with <= 8 leaves",
+      "verified": true,
+      "checker": "VERIFIED: formula is unsatisfiable (26540 lemmas checked, 30837 of 30838 deletions applied)"
+     }
+    ],
+    "value": 9,
+    "meaning": "> 8"
+   },
+   "OR": {
+    "scan": [
+     [
+      8,
+      "SAT"
+     ]
+    ],
+    "value": 8,
+    "meaning": "= 8"
+   }
+  },
+  "seconds": 2.4
+ },
+ {
+  "case": "bounds_s4_0",
+  "g_tt": "17f",
+  "m": 4,
+  "D": 4,
+  "L_le_D": 7,
+  "bounds": {
+   "AND": {
+    "scan": [
+     [
+      7,
+      "SAT"
+     ]
+    ],
+    "value": 7,
+    "meaning": "= 7"
+   },
+   "OR": {
+    "scan": [
+     [
+      7,
+      "SAT"
+     ]
+    ],
+    "value": 7,
+    "meaning": "= 7"
+   }
+  },
+  "seconds": 0.0
+ },
+ {
+  "case": "cat7_AND",
+  "l_AND": 9,
+  "l_OR": 8,
+  "anchor_limit": null,
+  "points": 194,
+  "result": "UNSAT: D(G) > 4, H1 holds (Lemma S+)",
+  "solve_seconds": 2.9,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (470774 lemmas checked, 522301 of 522301 deletions applied)"
+  }
+ },
+ {
+  "case": "cat7_OR",
+  "l_AND": 9,
+  "l_OR": 8,
+  "anchor_limit": null,
+  "points": 114,
+  "result": "UNSAT: D(G) > 4, H1 holds (Lemma S+)",
+  "solve_seconds": 8.0,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (397053 lemmas checked, 455262 of 455262 deletions applied)"
+  }
+ },
+ {
+  "case": "s4_0_AND",
+  "l_AND": 7,
+  "l_OR": 7,
+  "anchor_limit": null,
+  "points": 48,
+  "result": "UNSAT: D(G) > 4, H1 holds (Lemma S+)",
+  "solve_seconds": 8.5,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (142135 lemmas checked, 144665 of 144665 deletions applied)"
+  }
+ },
+ {
+  "case": "s4_0_OR",
+  "l_AND": 7,
+  "l_OR": 7,
+  "anchor_limit": null,
+  "points": 48,
+  "result": "UNSAT: D(G) > 4, H1 holds (Lemma S+)",
+  "solve_seconds": 18.1,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (188048 lemmas checked, 188003 of 188003 deletions applied)"
+  }
+ }
+]

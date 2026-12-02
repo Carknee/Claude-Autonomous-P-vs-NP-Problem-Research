@@ -399,6 +399,51 @@ certified with the plain encoding in session 1; the point here is speed.)
 `h1_structured.py`, the Lemma T′ route, also refutes `cat₇` in both forms
 (≈ 2 s, DRUP-verified).
 
+**Lemma S+ (root refinement of Lemma S).** For `g` with `D(g) = D ≥ 1` let
+`ℓ_∧(g)` be the least number of leaves of a depth-`≤ D` formula for `g` with
+an AND root. Equivalently, `ℓ_∧(g) = min{L_{≤D−1}(u) + L_{≤D−1}(v) : g = u ∧ v}`.
+Define `ℓ_∨(g)` dually, so that `L_{≤D}(g) = min(ℓ_∧, ℓ_∨)`. Let `φ` be any
+depth-`D` formula for `G = g(x) op g(y)` (either form). If the root of `φ` is
+an AND gate, then at every anchor at least `ℓ_∧(g)` leaves of the free side
+survive; if it is an OR gate, at least `ℓ_∨(g)`. In particular, if
+`ℓ_op(g) > 2^{D−1}`, the root of `φ` cannot be `op`: both sides would need
+more than `2^{D−1}` leaves.
+
+*Proof.* Substituting the anchor turns `φ` into a depth-`≤ D` formula computing
+`g`. Take a root AND with children `c₁, c₂`; OR is dual.
+* If `c₁` became the constant 0, `g` would be constant.
+* If `c₁` became the constant 1, then `g = c₂|` would have depth `≤ D − 1`.
+
+So both children survive constant propagation. The simplified formula is
+`F₁ ∧ F₂` with `depth(Fᵢ) ≤ D − 1` and `g = F₁ ∧ F₂` as functions. Its
+leaves, which are exactly the survivors, number at least
+`L_{≤D−1}(F₁) + L_{≤D−1}(F₂) ≥ ℓ_∧(g)`. Padding `l ↦ l ∧ l` only adds
+survivors and keeps the root. ∎
+
+The proof uses that the formula depth equals `D(g)`. At depth `D + 1` a
+child may become the identity constant, so no positive control at `D + 1`
+exists for this refinement.
+
+*Encoding and tests* (`experiments/krw_composition/h1_survival_plus.py`):
+* *Values.* `ℓ_∧` and `ℓ_∨` are computed by `formula_sizedepth_sat` with the
+  root gate fixed. Each UNSAT step is DRUP-certified. A value above
+  `2^{D−1}` is recorded only as such.
+* *Constraint.* "root = op → #survivors ≥ ℓ_op", per anchor and side. It is
+  encoded as a cardinality constraint over the Lemma S survivor indicators
+  plus padding variables equivalent to the negated root literal.
+* *Self-test.* On 400 random trees fixed by assumptions, with random anchors
+  and random bounds, the CNF is SAT exactly when the simulated survivor
+  counts satisfy the condition (125 SAT / 275 UNSAT cases, 0 mismatches).
+* *Results* (`results/h1_survival_plus.json`):
+  * `cat₇` has `ℓ_∨ = 8` and `ℓ_∧ > 8` (certified). So in either form, a
+    depth-4 formula for `G` would need an OR root. Both forms are UNSAT under
+    S+ in 3 s and 8 s, against 7 s and 15 s with Lemma S, and both are
+    certified.
+  * The strictly slack class `s4_0` has `ℓ_∧ = ℓ_∨ = 7`, so S+ adds nothing
+    there.
+  * The refinement can only help where the two root types differ in cost.
+    The target is `cat₁₁`, where `ℓ_∧` is not yet computed.
+
 **Caterpillars (AND-OR paths)** (`results/caterpillar_sizedepth.json`,
 `caterpillar_ld_points.json`, `caterpillar_split.json`,
 `h1_structured.json`, `h1_survival.json`):

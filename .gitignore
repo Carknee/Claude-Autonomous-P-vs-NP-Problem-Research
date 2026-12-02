@@ -30,3 +30,5 @@ experiments/krw_composition/results/hyp_slack7_census_shard*.json
 experiments/krw_composition/log_hyp7_*.txt
 experiments/krw_composition/log_survival_control.txt
 experiments/krw_composition/log_plus_*.txt
+experiments/krw_composition/results/h2_xor_m*_shard*.json
+experiments/krw_composition/log_h2_*.txt

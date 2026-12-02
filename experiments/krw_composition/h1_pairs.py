@@ -60,8 +60,11 @@ def anchor_set(h, m, form):
     return [t for t in range(1 << m) if ((h >> t) & 1) == c]
 
 
-def pairs_cnf(F, pts, f, mf, lf, g, mg, lg, d, form, use_c=True, lex_sb=True):
-    """Depth-d CNF for F = f(x) op g(y) (x = low mf bits) plus Lemma S (c), (s)."""
+def pairs_cnf(F, pts, f, mf, lf, g, mg, lg, d, form, use_c=True, lex_sb=True, anchors=None):
+    """Depth-d CNF for F = f(x) op g(y) (x = low mf bits) plus Lemma S (c), (s).
+    anchors=(B, A) overrides the anchor sets: B = y-values substituted for the
+    x-side survival, A = x-values substituted for the y-side survival (used by
+    h2_xor.py, where every value is an anchor)."""
     n = mf + mg
     cnf, pool = depth_cnf(F, n, d, pts, lex_sb=lex_sb)
     nint, nleaf = (1 << d) - 1, 1 << d
@@ -83,8 +86,10 @@ def pairs_cnf(F, pts, f, mf, lf, g, mg, lg, d, form, use_c=True, lex_sb=True):
     Y = lambda v, t: pool.id(("Y", v, t))  # noqa: E731
     # side x: substitute y = b for b in g^{-1}(c), need >= lf surviving x-leaves
     # side y: substitute x = a for a in f^{-1}(c), need >= lg surviving y-leaves
-    plan = (("x", anchor_set(g, mg, form), lambda b: b << mf, lf),
-            ("y", anchor_set(f, mf, form), lambda a: a, lg))
+    if anchors is None:
+        anchors = (anchor_set(g, mg, form), anchor_set(f, mf, form))
+    plan = (("x", anchors[0], lambda b: b << mf, lf),
+            ("y", anchors[1], lambda a: a, lg))
     for side, S, point, ell in plan:
         for a in S:
             t = point(a)

@@ -64,7 +64,7 @@ within 10 min, so larger controls are too slow.
   * `EXACT1₃` (`D = 4`): the survival run **timed out after 30 min**. In
     session 1 the plain encoding refuted depth 5 after 105 min (solver
     only, not certified). A 3-hour retry with certification is in progress.
-* **m = 4:** classes with `D(g) ≤ 3` are in progress. Classes with
+* **m = 4, `D(g) ≤ 3`:** **all 57 classes UNSAT, certified** (3 with `D = 2`, 54 with `D = 3`; mean 4.1 s, maximum 13 s; `results/h2_xor_m4_maxD3_shard0.json`). The remaining 151 classes have `D(g) = 4` (149) or `D(g) = 5` (2); a 6-class sample with a 20-min limit is running to test feasibility. Classes with
   `D(g) = 4` would need depth-5 refutations on 8 variables. Judging from
   `EXACT1₃` (6 variables), those are out of reach for this encoding without
   further structure.

@@ -1,0 +1,340 @@
+[
+ {
+  "g": "11a",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1140 lemmas checked, 246 of 246 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15488 lemmas checked, 13839 of 13839 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "12c",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1233 lemmas checked, 1620 of 1620 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (17116 lemmas checked, 17013 of 17013 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "13c",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1184 lemmas checked, 949 of 949 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (17240 lemmas checked, 15324 of 15324 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "16",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (784 lemmas checked, 237 of 237 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (14406 lemmas checked, 13910 of 13910 deletions applied)"
+  },
+  "seconds": 1.6
+ },
+ {
+  "g": "182",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1216 lemmas checked, 344 of 344 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (14331 lemmas checked, 13038 of 13038 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "187",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (906 lemmas checked, 244 of 244 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15295 lemmas checked, 14825 of 14825 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "198",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1139 lemmas checked, 579 of 579 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15204 lemmas checked, 13454 of 13454 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "1bd",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1272 lemmas checked, 793 of 793 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (17912 lemmas checked, 18012 of 18012 deletions applied)"
+  },
+  "seconds": 0.9
+ },
+ {
+  "g": "1e9",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1242 lemmas checked, 977 of 977 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15333 lemmas checked, 13755 of 13755 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "33d",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1122 lemmas checked, 356 of 356 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (17029 lemmas checked, 18117 of 18117 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "358",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1338 lemmas checked, 745 of 745 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15312 lemmas checked, 13754 of 13754 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "359",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (919 lemmas checked, 269 of 269 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (13984 lemmas checked, 14186 of 14186 deletions applied)"
+  },
+  "seconds": 0.5
+ },
+ {
+  "g": "35e",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (931 lemmas checked, 238 of 238 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15449 lemmas checked, 13908 of 13908 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "36e",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (968 lemmas checked, 222 of 222 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15331 lemmas checked, 13403 of 13403 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "37c",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1168 lemmas checked, 529 of 529 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15174 lemmas checked, 13299 of 13299 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "37d",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1347 lemmas checked, 1768 of 1768 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (9185 lemmas checked, 6657 of 6657 deletions applied)"
+  },
+  "seconds": 0.5
+ },
+ {
+  "g": "3d4",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (853 lemmas checked, 261 of 261 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (14110 lemmas checked, 13768 of 13768 deletions applied)"
+  },
+  "seconds": 0.6
+ },
+ {
+  "g": "67e",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1237 lemmas checked, 330 of 330 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (14872 lemmas checked, 13692 of 13692 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "6b",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (887 lemmas checked, 220 of 220 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (6176 lemmas checked, 5315 of 5315 deletions applied)"
+  },
+  "seconds": 0.3
+ },
+ {
+  "g": "6b3",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1205 lemmas checked, 690 of 690 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (12902 lemmas checked, 10790 of 10790 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "6b6",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1158 lemmas checked, 358 of 358 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15643 lemmas checked, 14051 of 14051 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "6b7",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1253 lemmas checked, 353 of 353 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (10680 lemmas checked, 8202 of 8202 deletions applied)"
+  },
+  "seconds": 0.5
+ },
+ {
+  "g": "77a",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1166 lemmas checked, 301 of 301 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (16309 lemmas checked, 15385 of 15385 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "7b1",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1330 lemmas checked, 754 of 754 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15928 lemmas checked, 14463 of 14463 deletions applied)"
+  },
+  "seconds": 0.7
+ },
+ {
+  "g": "7b4",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1454 lemmas checked, 378 of 378 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (13681 lemmas checked, 13567 of 13567 deletions applied)"
+  },
+  "seconds": 0.5
+ },
+ {
+  "g": "7bc",
+  "ell": 9,
+  "D_ge_4": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1303 lemmas checked, 802 of 802 deletions applied)"
+  },
+  "L_ge_ell": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (15161 lemmas checked, 14166 of 14166 deletions applied)"
+  },
+  "seconds": 0.6
+ }
+]

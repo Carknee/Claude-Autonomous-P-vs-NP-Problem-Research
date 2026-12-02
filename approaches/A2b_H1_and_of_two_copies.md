@@ -653,9 +653,28 @@ copies are equal.
   (`results/hyp_pairs_D4_m4_classes.json`).
 * **The remaining pairs.** `L_{≤4} = 7` (6 classes) against `L_{≤4} = 9`
   (26 classes, from the exhaustive `size_depth_closure 4 4`; that run also
-  independently confirms the 30 classes with `L_{≤4} ≤ 8`). This is
-  624 instances, and the run is in progress. All other pairs of depth-4
-  functions on ≤ 4 variables are settled by counting.
+  independently confirms the 30 classes with `L_{≤4} ≤ 8`). All
+  **624 instances** are UNSAT with verified certificates
+  (`results/h1_pairs_D4_L7xL9_final.json`; mean 1.1 s). The partner
+  hypotheses are certified 26/26 (`results/hyp_pairs_D4_L9_partners.json`).
+  All other pairs of depth-4 functions on ≤ 4 variables are settled by
+  counting.
+* **Depth ≤ 3: by hand.**
+  * *Depth ≤ 2.* `L_{≤D} ≥ D + 1` gives `L_{≤D}(f) + L_{≤D}(g) > 2^D` for
+    `D ≤ 2`, so counting settles these.
+  * *Depth 3.* Counting leaves only pairs with `L_{≤3} = 4` on both sides.
+    By the closure data, every such function has 4 essential variables, so
+    it is read-once with read-once depth 3.
+  * A depth-3 formula for `f op g` (8 essential variables, at most
+    8 leaves) would be read-once. But the read-once depth of `f op g` is at
+    least 4. For example, at an AND root:
+    * a read-once AND-tree of depth 3 contributes Kraft weight
+      `Σ 2^{dᵢ} > 4` through its root's children;
+    * an OR-tree contributes weight 8;
+    * so the total exceeds 8.
+* **Depth 5:** `g1` and `g2` are the only depth-5 classes on ≤ 4 variables,
+  both with `L_{≤5} = 16`. The 8 new instances (`(g1, g2)` in four forms, and
+  `(gᵢ, ¬gᵢ)` in two forms each) are running.
 
 ## 4. Relation to known work (to be checked)
 

@@ -1,0 +1,3 @@
+# the two D = 5 NPN classes on 4 variables (g1, g2; L_<=5 = 16, certified in results/log_h1_survival_d5_final.txt)
+1669 4 16
+16e9 4 16

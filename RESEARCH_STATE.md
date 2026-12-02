@@ -24,10 +24,16 @@ consequences: H1 for the caterpillars `cat₇`, `cat₈`, `cat₁₆` (the latte
 SAT-free). The headline result: through a finiteness observation (only
 `≤ 8` essential variables matter at depth 4) and exhaustive censuses for
 k = 5, 6, 7, 8 essential variables, **H1 holds for every Boolean function
-`g` with `D(g) ≤ 4`, with any number of variables, in both forms.** Every
-refutation and every hypothesis is DRUP-verified; the result is independent
-of Lemma T/T′; it is Level 2 (machine-checked modulo the short written
-Lemmas 1′ and S; not formalised; no human expert review).
+`g` (non-constant) with `D(g) ≤ 4`, with any number of variables, in both
+forms.** Every refutation and every hypothesis is DRUP-verified, and the
+result is independent of Lemma T/T′. It is Level 2. It rests on:
+* the short written Lemmas 1′, S and K;
+* the completeness of the census enumerators (cross-checked; independently
+  re-derived by reviewers for k = 5, 6, 7);
+* the correctness of the CNF generators (exactness-tested);
+* the DRUP checker.
+
+It is not formalised and has had no human expert review.
 Stress tests:
 * H1′ holds for every pair of equal-depth functions on ≤ 4 variables, so
   within that range H1 does not depend on the two copies being equal.
@@ -89,7 +95,7 @@ k or m = 4).
 | k = 6 slack census | `tools/slack_census64.cpp`, `results/slack6_census.txt` | 716 NPN classes (656 / 54 / 6 with L_{≤4} = 8 / 7 / 6) |
 | H1 for every g with D(g) ≤ 4 and ≠ 7 essential variables (intermediate; superseded below) | `h1_census6_final.json`, `h1_readonce8_final.json`, A2b | k = 6: 1,432/1,432 UNSAT (survival certificates verified). k = 8: 133/133 classes UNSAT (Lemma T′ + DRUP) |
 | k = 7 slack census | `tools/slack_census_patterns.cpp`, `results/slack7_census.txt` | 452 NPN classes (407 / 45 with L_{≤4} = 8 / 7); tool reproduces k = 5, 6 exactly; independently re-derived by the adversarial review (`agents/review_k7_census.md`) |
-| **H1 for every g with D(g) ≤ 4 (any number of variables, both forms)** | `h1_census7_final.json`, `hyp_census7_final.json`, `h1_readonce8_lemmaS_final.json`, A2b "Result (session 2)" | k = 7: 904/904 UNSAT with verified certificates, hypotheses certified 452/452; k = 6 hypotheses certified 716/716; k = 8 Lemma S certificates 266/266. Merged outputs re-checked by `verify_census_results.py` (0 problems). Independent of Lemma T/T′ |
+| **H1 for every g with D(g) ≤ 4 (any number of variables, both forms)** | `h1_census7_final.json`, `hyp_census7_final.json`, `h1_readonce8_lemmaS_final.json`, A2b "Result (session 2)" | k = 7: 904/904 UNSAT with verified certificates, hypotheses certified 452/452; k = 6 hypotheses certified 716/716; k = 8 Lemma S certificates 266/266. Merged k = 6, 7 outputs re-checked by `verify_census_results.py` (0 problems); k = 5, 8 checked by the second reviewer's scripts. k = 8 also by hand (Lemma K). Second adversarial review of the whole chain: no serious/moderate findings (`agents/review_D4_chain.md`). Independent of Lemma T/T′ |
 | H1′ for every pair of equal-depth functions on ≤ 4 variables | `h1_pairs.py`, `results/h1_pairs_*_final.json` | 1,800 + 624 (D = 4) + 8 (D = 5) instances, all UNSAT with verified certificates; hypotheses certified; D ≤ 3 by hand |
 | Lemma S+ (root refinement) | `h1_survival_plus.py`, A2b | Proof; encoding self-test (400 trees); `cat₇`: AND root impossible (certified); no help for `cat₁₁` (`ℓ_∧ = ℓ_∨ = 14`) |
 | Partial-function H1 | `partial_h1.py`, `results/partial_h1_*.json` | Holds for all 10 + 224 NP classes (m = 2, 3) and 500 random m = 4 cases, both promise variants |
@@ -99,8 +105,8 @@ k or m = 4).
 
 * ~~H1 for the k = 6 slack census~~ **done:** all 1,432 instances are UNSAT
   with verified survival certificates (`results/h1_census6_final.json`).
-  **H1 for every `g` with `D(g) ≤ 4` is now open only for `g` with exactly 7
-  essential variables.**
+  (At that point only `g` with exactly 7 essential variables remained; that
+  case was closed later in session 2.)
 * ~~Lemma S retry on `g1`, `g2`~~ **done:** all 4 instances are UNSAT with
   every certificate verified. **H1 for m ≤ 4 is now independent of Lemma T.**
 * ~~k = 6 hypothesis certificates~~ **done:** 716/716 verified.

@@ -44,17 +44,21 @@ composition conjecture (see `approaches/A2_krw_composition.md`,
   structural lemma (**Lemma T**, written proof, independently reviewed by an
   AI agent — not machine-checked, not reviewed by a human expert) plus DRUP
   proofs.
-* **H1 for every Boolean function of depth ≤ 4, with any number of
-  variables** (session 2).
+* **H1 for every non-constant Boolean function of depth ≤ 4, with any
+  number of variables** (session 2).
   * *Reduction.* A one-paragraph argument reduces this to functions with at
     most 8 essential variables. Exhaustive censuses then list the relevant
     classes: 363 on 5 variables, 716 on 6, 452 on 7 and 133 read-once on 8.
   * *Evidence.* Every class is refuted in both forms using an elementary
     lemma (Lemma S), with DRUP proofs checked by our own checker. The
     hypotheses of every class are certified as well.
-  * *Status.* It is a finite, machine-checked result modulo short written
-    lemmas. It is not formalised in a proof assistant, has not been reviewed
-    by a human expert, and its novelty is unknown.
+  * *Status.* It is a finite, machine-checked result. It rests on short
+    written lemmas, census completeness, the CNF generators and our proof
+    checker. Two independent AI reviews found no gap. It is not formalised
+    in a proof assistant, has not been reviewed by a human expert, and its
+    novelty is unknown.
+  * The 8-variable case also has a short hand proof (Lemma K), valid at
+    every depth.
   * *Also:* H1 for the 16- and 32-variable "caterpillar" instances `cat₈` and
     `cat₁₆`, by short hand proofs (no SAT solver).
 * **Stress tests of H1** (session 2). The two-function version

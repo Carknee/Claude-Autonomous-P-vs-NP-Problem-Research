@@ -7,10 +7,11 @@ as statements over all `g`; per NPN representative both forms must be checked.)
 
 **Level:** conjecture with partial proof (Level 1). H1 is the exact
 (zero-slack) form of the KRW conjecture for the outer function `f = AND₂`.
-Verified intermediate results (Level 2): H1 for every `g` on ≤ 4 variables
-(session 1), and **H1 for every `g` with `D(g) ≤ 4`, any number of
-variables** (session 2; machine-checked modulo the written Lemmas 1′ and S;
-see "Result (session 2)" in §3).
+Verified intermediate results (Level 2): H1 for every non-constant `g` on
+≤ 4 variables (session 1), and **H1 for every non-constant `g` with
+`D(g) ≤ 4`, any number of variables** (session 2; see "Result (session 2)"
+in §3 for exactly what it rests on). (Constant `g` must be excluded: with
+literal leaves only, `0 = x ∧ ¬x` has depth 1, and so does `0 ∧ 0'`.)
 
 ## 1. What is proved
 
@@ -526,8 +527,8 @@ The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
 Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
 in the literature DB; not verified by us), this family is finite.
 
-**Result (session 2): H1 holds, in both forms, for every Boolean function
-`g` with `D(g) ≤ 4`, with any number of variables.** That is,
+**Result (session 2): H1 holds, in both forms, for every non-constant
+Boolean function `g` with `D(g) ≤ 4`, with any number of variables.** That is,
 `D(g ∧ g') = D(g ∨ g') = D(g) + 1` whenever `D(g) ≤ 4`, where `g'` is a copy
 of `g` on disjoint variables.
 
@@ -552,8 +553,11 @@ of `g` on disjoint variables.
 | 7 | 452 | pattern-enumeration census (`slack_census_patterns.cpp`; reproduces k = 5, 6; independently re-derived by the adversarial review); **904 refutations, all verified** (`h1_census7_final.json`; mean 84 s, maximum 25 min); hypotheses certified 452/452 (`hyp_census7_final.json`) |
 | 8 | 133 | **by hand: Lemma K** (no SAT needed). Also computationally: read-once functions of read-once depth 4 (alternating-tree enumeration; count 133 of 261 independently reproduced); 266 Lemma S refutations, all verified (`h1_readonce8_lemmaS_final.json`); `D(g) ≥ 4` certified; also refuted via Lemma T′ |
 
-*Merging and checking.* All shard outputs of the census runs are merged and
-re-checked by `verify_census_results.py`. It confirms, for every class:
+*Merging and checking.* The k = 6 and k = 7 shard outputs are merged and
+re-checked by `verify_census_results.py`. (The k = 5 records predate its
+`all_certificates_verified` field, and k = 8 has its own format. Both were
+checked by the second reviewer's independent scripts, see
+`agents/review_D4_chain.md`.) For every class, the check confirms:
 * both forms are present;
 * the parameters match;
 * the verdict is UNSAT;
@@ -561,6 +565,19 @@ re-checked by `verify_census_results.py`. It confirms, for every class:
 * the hypothesis certificates are present.
 
 The result is 0 problems for k = 6 and k = 7.
+
+*Lemma 1′ restated in full* (its first proof sits in §3, "Attempt 4").
+Let `g` be non-constant with `D = D(g)`, and let `φ` be a formula of depth
+`≤ D` for `G = g(x) ∧ g(y)`.
+1. Pick `b` with `g(b) = 1`, substitute `y = b`, and propagate constants.
+   The result is a formula of depth `≤ D` that computes the non-constant
+   `g(x)`.
+2. Its leaves are among the x-leaves of `φ`, so `φ` has at least
+   `L_{≤D}(g)` x-leaves. Symmetrically it has at least `L_{≤D}(g)` y-leaves.
+3. A formula of depth `≤ D` has at most `2^D` leaves. So
+   `L_{≤D}(g) > 2^{D−1}` is impossible, and `D(G) ≥ D + 1`.
+4. The OR form is the same, with `g(b) = 0`. The upper bound
+   `D(G) ≤ D + 1` is trivial.
 
 *What it rests on:*
 * the elementary Lemmas 1, 1′ and S. The proofs are written in this file;
@@ -593,7 +610,8 @@ Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
 variables is not 7. In particular it covers every `g` on at most 6
 variables. Everything for k ≤ 6 and k = 8 is DRUP-certified and independent
 of Lemma T/T′ (for k = 8 the Lemma S certificates were completed in session 2). The case of exactly 7 essential
-variables is **open**.
+variables was open at this point; it was closed later in session 2 (see the
+result above).
 
 The cases:
 * **`D ≤ 2` or no slack:** a slack function with `D ≤ 2` cannot exist, and
@@ -634,8 +652,11 @@ essential variables and `D = D(g) ≥ 1`. If `k ≥ 2^{D−1}`, then H1 holds fo
   variable exactly once, so `g` is read-once with read-once depth
   `rd(g) = D` (`rd(g) ≥ D(g) = D`).
   * *Kraft rule.* Read-once formulas of a read-once function are exactly
-    the binary refinements of its unique alternating AND/OR tree (classical
-    uniqueness). So a node whose children have read-once depths `dᵢ` has
+    the binary refinements of its unique alternating AND/OR tree. This is
+    classical uniqueness: see `literature/LITERATURE_DB.md` entry K11,
+    cited from background knowledge and not re-verified here. The second
+    reviewer also checked the Kraft rule against exhaustive enumeration of
+    binary arrangements on small cases. So a node whose children have read-once depths `dᵢ` has
     read-once depth `min{d : Σ 2^{dᵢ} ≤ 2^d}`.
   * Since `rd(g) = D`, the children of the root of `g` satisfy
     `Σ 2^{dᵢ} > 2^{D−1}`.

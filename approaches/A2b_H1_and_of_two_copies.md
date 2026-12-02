@@ -384,10 +384,16 @@ DRUP-certified too.
 | The 6 strictly slack classes with m ≤ 4 (`L_{≤4} = 7 < 8`), AND and OR forms (12 instances) | 4 | 7 | 1–22 s each, all UNSAT | 35–126 s each |
 | `cat₇`, AND form | 4 | 8 | 7 s, UNSAT | timeout (40 min) |
 | `cat₇`, OR form | 4 | 8 | 15 s, UNSAT | UNSAT in 23 min (not certified) |
-| `g1`, `g2` (D = 5) | 5 | 16 | run stopped before the survival step (CPU contention); these still rely on Lemma T | — |
+| `g1`, `g2` (D = 5), AND and OR forms (4 instances) | 5 | 16 | **26–34 s each, all UNSAT** (retry with checker v2; the first attempt stalled in v1 on the 2.7M-lemma `ℓ` certificate) | timeout (1 h) |
 
-So the 12 strictly slack instances with m ≤ 4, and `cat₇` in both forms, now
-have certified refutations that depend only on Lemma S. For `cat₇` this
+So the 12 strictly slack instances with m ≤ 4, `cat₇` in both forms, **and
+the four D = 5 instances `g1`, `g2`** now have certified refutations that
+depend only on Lemma S. Consequently **H1 for every g on ≤ 4 variables (both
+forms) no longer depends on Lemma T**. It rests on:
+* Lemma 1 (187 classes);
+* 64 plain-encoding DRUP certificates;
+* 4 Lemma S DRUP certificates, plus certified `D(g) ≥ 5` and
+  `L_{≤5}(g) ≥ 16` (`results/h1_survival_final.json`). For `cat₇` this
 removes the dependence on Lemma T′. (The m ≤ 4 instances were already
 certified with the plain encoding in session 1; the point here is speed.)
 `h1_structured.py`, the Lemma T′ route, also refutes `cat₇` in both forms
@@ -431,8 +437,9 @@ Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
 *Extended later in session 2:* the k = 6 census and the k = 8 read-once batch
 (below) extend this to every `g` with `D(g) ≤ 4` whose number of essential
 variables is not 7. In particular it covers every `g` on at most 6
-variables. The k = 6 hypotheses are solver-checked rather than certified;
-the certified k = 8 evidence uses Lemma T′. The case of exactly 7 essential
+variables. Everything for k ≤ 6 is DRUP-certified and independent of Lemma
+T/T′. The certified k = 8 evidence uses Lemma T′; DRUP certificates for its
+Lemma S cross-check are being produced. The case of exactly 7 essential
 variables is **open**.
 
 The cases:
@@ -489,10 +496,11 @@ depth-4 formulas with `≤ 8` leaves:
   `results/h1_census6_final.json`): all 1,432 instances (716 classes × 2
   forms) are UNSAT under Lemma S, each with a verified DRUP certificate.
   120 of them are strictly slack. Mean solve 11.3 s, maximum 549 s.
-  * *Trust note:* for k = 6 the hypotheses `D(g) = 4` and `ℓ = L_{≤4}(g)` come
-    from the exhaustive census. They were re-checked by solver assertions
-    in every case (depth 3 UNSAT, depth 4 SAT, `ℓ − 1` leaves UNSAT) but were
-    **not** DRUP-certified, unlike k = 5.
+  * *Trust note:* the hypotheses `D(g) ≥ 4` and `L_{≤4}(g) ≥ ℓ` were first
+    taken from the exhaustive census (with solver assertions). They were
+    then **DRUP-certified for all 716 classes** (`certify_census_hyp.py`,
+    `results/hyp_census6_final.json`), so k = 6 now has the same evidence
+    level as k = 5.
 * `k = 7`: formulas with one repeated read (8 leaves), or read-once with
   7 leaves. Not done: exact NPN reduction on 7 variables is much more
   expensive.

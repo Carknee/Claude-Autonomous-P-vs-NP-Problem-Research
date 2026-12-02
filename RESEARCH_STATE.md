@@ -83,8 +83,9 @@ k or m = 4).
   with verified survival certificates (`results/h1_census6_final.json`).
   **H1 for every `g` with `D(g) ≤ 4` is now open only for `g` with exactly 7
   essential variables.**
-* Lemma S retry on `g1`, `g2` (D = 5) with checker v2. If it succeeds, the
-  m ≤ 4 result becomes independent of Lemma T.
+* ~~Lemma S retry on `g1`, `g2`~~ **done:** all 4 instances are UNSAT with
+  every certificate verified. **H1 for m ≤ 4 is now independent of Lemma T.**
+* ~~k = 6 hypothesis certificates~~ **done:** 716/716 verified.
 * DRUP certificates for the Lemma S refutations of the 133 read-once k = 8
   classes, to remove the dependence on Lemma T′.
 * ~~Read-once k = 8 batch~~ **done:** all 133 classes, both forms, UNSAT
@@ -210,7 +211,10 @@ Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
 H1 (finite, m ≤ 4, both forms, all g): holds in every case — **Level 2**
-(verified intermediate result). All but 4 instances are machine-checked
-independently of Lemma T; the 4 instances g1 OR, g1 AND, g2 AND, g2 OR also
-rely on Lemma T (written proof; passed independent adversarial AI review; not
-machine-checked; no human expert review).
+(verified intermediate result). Since session 2, every instance is
+machine-checked independently of Lemma T: the 4 D = 5 instances now have
+Lemma S + DRUP certificates. Lemma S is a short written proof that was
+AI-reviewed; it has not been machine-formalised.
+**Session 2:** H1 for every `g` with `D(g) ≤ 4` and ≠ 7 essential variables
+(incl. all `g` on ≤ 6 variables) — **Level 2**, under the same caveats; the
+k = 8 part currently relies on Lemma T′ for its certificates.

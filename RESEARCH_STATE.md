@@ -101,6 +101,11 @@ k or m = 4).
   or more anchors.
 * **`cat₁₅`: open.** "`L_{≤5}(cat₁₅) ≤ 16`?" timed out after 3 h. Lemma R
   gives `≥ 16`, the construction `≤ 23`.
+* **H1′ (two-function H1, session 2):** `D(f ∧ g) = D + 1` for disjoint
+  `f ≠ g` with `D(f) = D(g) = D`? The generator is ready and self-tested
+  (`h1_pairs.py`). A 1,800-instance batch over the 30 depth-4 classes on
+  ≤ 4 variables is queued for when cores free up. It is a stress test of
+  whether H1 depends on the two copies being equal.
 * Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
   49); doubly redundant formulas (Proposition C).
 
@@ -143,6 +148,12 @@ k or m = 4).
   has both root children mixed and, at every anchor, ≥ `L_{≤D}(g)` leaves that
   survive constant propagation. Encoded exactly in SAT; ≈ 10× faster than the
   plain encoding on the strictly slack m ≤ 4 classes.
+* **Lemma S+ (session 2):** if the root of such a formula is `op`, at least
+  `ℓ_op(g)` survive, where `ℓ_op(g)` is the least number of leaves of a
+  depth-`D` formula for `g` with an `op` root. So the root type is excluded
+  when `ℓ_op > 2^{D−1}`; for `cat₇` the root would have to be OR in both
+  forms (certified). It helps only where the two root types differ in cost;
+  the target is `cat₁₁`.
 * **Proposition C:** the cross `C(a,a)` forces depth `> d` iff `g` has no
   depth-`d` "doubly redundant" formula (two disjoint leaf sets, each
   sufficient when the other is frozen at `a`).

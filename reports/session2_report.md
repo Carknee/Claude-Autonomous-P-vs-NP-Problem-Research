@@ -33,7 +33,7 @@
 | **H1 for every g on ≤ 5 variables with D(g) ≤ 4**: all 363 census classes, both forms (726 instances) | Lemma S + DRUP (3 verified certificates per instance) + Lemma 1′ + session-1 certificates | **Done**; independent of Lemma T |
 | k = 6 slack census: 716 classes; **H1 for all of them, both forms (1,432 instances)** | Exhaustive census; Lemma S + verified DRUP for every survival refutation; hypotheses from the census + solver assertions (not certified) | **Done** |
 | **Consequence: H1 for every g with D(g) ≤ 4 except possibly g with exactly 7 essential variables** (covers all g on ≤ 6 variables) | The rows above + Lemma 1′ + finiteness observation | Finite, machine-checked modulo the written lemmas |
-| H1 for the 133 read-once 8-variable classes with `D = 4` (both forms) | Lemma T′ + DRUP (all verified); Lemma S solver cross-check (all UNSAT) | **Done** |
+| H1 for the 133 read-once 8-variable classes with `D = 4` (both forms) | Lemma T′ + DRUP (all verified), and independently Lemma S + DRUP (266/266 verified) | **Done**; independent of Lemma T′ |
 | Finiteness: "H1 for all `g` with `D(g) ≤ D₀`" is a finite check over `≤ 2^{D₀−1}` essential variables | One-paragraph argument (A2b) | Observation |
 | DRUP checker v2 (applies deletions) | Subset-soundness argument; new tests; focused AI review requested | Tool |
 

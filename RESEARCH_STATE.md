@@ -89,8 +89,8 @@ k or m = 4).
 * ~~Lemma S retry on `g1`, `g2`~~ **done:** all 4 instances are UNSAT with
   every certificate verified. **H1 for m ≤ 4 is now independent of Lemma T.**
 * ~~k = 6 hypothesis certificates~~ **done:** 716/716 verified.
-* DRUP certificates for the Lemma S refutations of the 133 read-once k = 8
-  classes, to remove the dependence on Lemma T′.
+* ~~Lemma S certificates for k = 8~~ **done:** all 266 verified; k = 8 is
+  now independent of Lemma T′ (`results/h1_readonce8_lemmaS_final.json`).
 * ~~Read-once k = 8 batch~~ **done:** all 133 classes, both forms, UNSAT
   (Lemma T′ + DRUP; Lemma S solver cross-check). `results/h1_readonce8_final.json`.
 * **`cat₁₁` (strictly slack, 22 variables in `G`)**: **open**. The
@@ -197,10 +197,10 @@ k or m = 4).
 | k = 5 slack census + H1 | `slack5_census.cpp`, `h1_census5.py` | **done**: 363 classes, 726/726 UNSAT, all certificates verified |
 | k = 6 slack census + H1 + hypotheses | `slack_census64.cpp`, `h1_census.py`, `certify_census_hyp.py` | **done**: 716 classes, 1,432/1,432 UNSAT, 716/716 hypotheses certified |
 | k = 8 read-once batch | `h1_readonce8.py` | **done**: 133 classes, both forms UNSAT (Lemma T′ + DRUP) |
-| Lemma S certificates for k = 8 | `certify_readonce8_lemmaS.py` | **running** (266 instances; all verified so far) |
+| Lemma S certificates for k = 8 | `certify_readonce8_lemmaS.py` | **done**: 266/266 verified |
 | k = 7 slack census | `slack_census_patterns.cpp 7` | **done**: 452 classes (validated by reproducing k = 5, 6) |
 | k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **running** (904 instances; all UNSAT with verified certificates so far) |
-| k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7` | queued after the H1 check |
+| k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7 {0..3} 4` | **running** |
 | `cat₁₁` Lemma S | `h1_survival.py cat11_AND` | timed out (2.3 h); open |
 | `cat₁₅` `L_{≤5} ≤ 16`? | `cat_ld_point.py` | timed out (3 h); open |
 
@@ -247,5 +247,5 @@ machine-checked independently of Lemma T: the 4 D = 5 instances now have
 Lemma S + DRUP certificates. Lemma S is a short written proof that was
 AI-reviewed; it has not been machine-formalised.
 **Session 2:** H1 for every `g` with `D(g) ≤ 4` and ≠ 7 essential variables
-(incl. all `g` on ≤ 6 variables) — **Level 2**, under the same caveats; the
-k = 8 part currently relies on Lemma T′ for its certificates.
+(incl. all `g` on ≤ 6 variables) — **Level 2**, under the same caveats, and
+independent of Lemma T/T′ (the k = 8 Lemma S certificates are complete).

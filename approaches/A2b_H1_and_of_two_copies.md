@@ -116,6 +116,47 @@ subformulas). Depth-weighted (Kraft-type) counting also fails as stated,
 because restrictions shorten root-to-leaf paths, which moves Kraft weights in
 the wrong direction.
 
+### Attempt 5 (session 2) — induction on the KW game through partial functions: does not close
+
+*Setting.* A sub-protocol of the KW game for `G = g(x) ∧ g(y)` holds
+sub-rectangles, not full preimages. So the natural induction hypothesis is
+H1 for **partial functions**. For disjoint non-empty `S₁, Z₁` (x side) and
+`S₂, Z₂` (y side), with `Wᵢ = Sᵢ ∪ Zᵢ`:
+* Alice holds `S₁ × S₂`;
+* Bob holds `(Z₁ × W₂) ∪ (W₁ × Z₂)`;
+* the claim is that the depth is at least `d + 1` when
+  `D(S₁, Z₁) = D(S₂, Z₂) = d`.
+
+*Data* (`partial_h1.py`, `results/partial_h1_*.json`). For `S₁ = S₂`,
+`Z₁ = Z₂`, the claim holds for:
+* every NP class of partial functions on m = 2 (10 classes) and m = 3
+  (224 classes, depths 0–4);
+* both variants of Bob's other copy (`W` or all of `{0,1}^m`).
+
+A random m = 4 sample is running.
+
+*Why the naive induction fails anyway.*
+* *Bob's first move.* Suppose Bob speaks first (AND root). He may split
+  `Z₁ = Z₁' ∪ Z₁''` and `Z₂ = Z₂' ∪ Z₂''` so that:
+  * sub-game 1 is x-hard and y-easy: `D(S₁, Z₁') = d − 1`,
+    `D(S₂, Z₂') ≤ d − 2`;
+  * sub-game 2 is the reverse.
+* *Consistency.* Such a split is consistent with `D(Sᵢ, Zᵢ) = d` on both
+  sides. The hypothesis "equal depths ⇒ +1" then gives only `≥ d − 1` for
+  each sub-game, so there is no contradiction.
+* *What would be needed.* Closing the step requires a lower bound for an
+  AND of parts with **unequal** depths, and that is not a function of the
+  depths. Both examples below have `D(x) = 0` and `D(g) = 2`:
+  * `D(x ∧ y₁ ∧ (y₂ ∨ y₃)) = 2`, via `(x ∧ y₁) ∧ (y₂ ∨ y₃)`;
+  * `D(x ∧ (y₁ ∨ (y₂ ∧ y₃))) = 3`: it is read-once with Kraft depth 3,
+    and a depth-2 formula would need to be read-once.
+
+So an inductive proof must carry a finer invariant than `D`, for example
+the set of achievable leaf-depth profiles. This is the same obstruction that
+the direct-sum literature on KRW meets. Recorded as a failed route; the
+partial-function data only says the induction hypothesis itself is not
+refuted at small sizes.
+
 ### Lemma T — the tight case (proved; settles one D = 5 instance)
 
 **Lemma T.** Let `g` be non-constant with `L(g) = 2^{D(g)−1}` (write `D = D(g)`),

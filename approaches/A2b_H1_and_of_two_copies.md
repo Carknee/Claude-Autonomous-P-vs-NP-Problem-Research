@@ -483,7 +483,9 @@ exists for this refinement.
   * The strictly slack class `s4_0` has `ℓ_∧ = ℓ_∨ = 7`, so S+ adds nothing
     there.
   * The refinement can only help where the two root types differ in cost.
-    The target is `cat₁₁`, where `ℓ_∧` is not yet computed.
+    **For `cat₁₁` it does not help:** `ℓ_∧(cat₁₁) = ℓ_∨(cat₁₁) = 14`. Both
+    values come from SAT, with a decoded depth-5 formula checked on all
+    inputs (3 min). So `cat₁₁` stays open.
 
 **Caterpillars (AND-OR paths)** (`results/caterpillar_sizedepth.json`,
 `caterpillar_ld_points.json`, `caterpillar_split.json`,
@@ -501,7 +503,7 @@ exists for this refinement.
 | 4 | 3 | = | 4 | m ≤ 4 results (DRUP) |
 | 7 | 4 | 7 < 8 | **8** (SAT; ≥ 8 by Lemma R) | depth-tight: Lemma T′ + DRUP, and Lemma S + DRUP |
 | 8 | 4 | = 8 | ≥ 9 (Lemma R; DRUP) | **Lemma 1′, SAT-free** |
-| 11 | 5 | 11 < 16 | **14** (13 UNSAT with a 643 MB DRUP proof; 14 SAT) | **strictly slack; open.** Lemma S with 40 anchors per side timed out on the AND form after 2.3 h of solving (`results/log_h1_survival_cat11_final.txt`); OR form not run (stopped to free CPU) |
+| 11 | 5 | 11 < 16 | **14** (13 UNSAT with a 643 MB DRUP proof; 14 SAT, with both an AND and an OR root) | **strictly slack; open.** Lemma S with 40 anchors per side timed out on the AND form after 2.3 h of solving (`results/log_h1_survival_cat11_final.txt`); OR form not run (stopped to free CPU). Lemma S+ adds nothing (`ℓ_∧ = ℓ_∨`) |
 | 12–14 | 5 | < 16 | ≥ r+1 (Lemma R); ≤ 16 (construction, r = 12) | open |
 | 15 | 5 | < 16 | ≥ 16 (Lemma R); ≤ 23 (construction) | open: "≤ 16 leaves at depth 5?" timed out after 3 h (`results/caterpillar_ld_points_final.json`) |
 | 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |

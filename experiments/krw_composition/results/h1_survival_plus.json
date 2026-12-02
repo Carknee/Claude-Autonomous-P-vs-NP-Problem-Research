@@ -1,5 +1,35 @@
 [
  {
+  "case": "bounds_cat11",
+  "g_tt": "eeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaeaeeeaeeeaeeeaeaeaeeeaeaeaeeeaeaea",
+  "m": 11,
+  "D": 5,
+  "L_le_D": 14,
+  "bounds": {
+   "AND": {
+    "scan": [
+     [
+      14,
+      "SAT"
+     ]
+    ],
+    "value": 14,
+    "meaning": "= 14"
+   },
+   "OR": {
+    "scan": [
+     [
+      14,
+      "SAT"
+     ]
+    ],
+    "value": 14,
+    "meaning": "= 14"
+   }
+  },
+  "seconds": 178.6
+ },
+ {
   "case": "bounds_cat7",
   "g_tt": "eeeaeeeaeeeaeaeaeeeaeaeaeeeaeaea",
   "m": 7,

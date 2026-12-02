@@ -154,8 +154,8 @@ k or m = 4).
   `ℓ_op(g)` survive, where `ℓ_op(g)` is the least number of leaves of a
   depth-`D` formula for `g` with an `op` root. So the root type is excluded
   when `ℓ_op > 2^{D−1}`; for `cat₇` the root would have to be OR in both
-  forms (certified). It helps only where the two root types differ in cost;
-  the target is `cat₁₁`.
+  forms (certified). It helps only where the two root types differ in cost.
+  It does not help for `cat₁₁` (`ℓ_∧ = ℓ_∨ = 14`).
 * **Proposition C:** the cross `C(a,a)` forces depth `> d` iff `g` has no
   depth-`d` "doubly redundant" formula (two disjoint leaf sets, each
   sufficient when the other is frozen at `a`).

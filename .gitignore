@@ -21,3 +21,8 @@ experiments/krw_composition/results/h1_survival.json
 experiments/krw_composition/results/caterpillar_ld_points.json
 experiments/krw_composition/results/h1_slack6_census_shard*.json
 experiments/krw_composition/results/h1_readonce8_lemmaS.json
+experiments/krw_composition/results/hyp_slack6_census_shard*.json
+experiments/krw_composition/results/h1_slack7_census_shard*.json
+experiments/krw_composition/results/h1_pairs_*_shard*.json
+experiments/krw_composition/log_pairs_*.txt
+experiments/krw_composition/log_partial_*.txt

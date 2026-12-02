@@ -1,6 +1,6 @@
 # Research Roadmap
 
-Last reassessed: 2026-12-01 (end of session 1).
+Last reassessed: 2026-12-02 (session 2; A2b row updated).
 
 **Honest framing.** P vs NP is open. Every known general technique is blocked
 by at least one of the barriers in `mathematics/barriers.md`. The realistic
@@ -23,7 +23,7 @@ strict falsification protocol.
 |---|---|---|---|---|---|---|
 | A1 | Exact circuit complexity of small functions (SAT + certificates) | Ground-truth data on C(f) for small n; test gate-elimination-type conjectures | Finite computations are not themselves subject to barriers, but they can never prove asymptotic bounds | Infrastructure + data; may suggest which explicit functions are hardest | High (working, validated) | n = 5 symmetric functions; certify lower bounds with DRUP |
 | A2 | KRW composition conjecture — exact small-case data | Find/characterise defects δ(f,g) = D(f)+D(g)−D(f∘g); test candidate strengthened forms | KRW is a non-natural, non-relativizing *target* (it is a statement about specific functions); proving it is open for decades | KRW ⇒ P ⊄ NC¹ (a separation logically independent of P ≠ NP as far as known) | Medium for data; very low for a proof | k,m ≤ 3 done: all 116 compositions δ = 0 (solver, not certified); next: DRUP-certify, then k or m = 4 |
-| A2b | H1: D(g ∧ g') = D(g)+1 (exact KRW for outer AND/OR) | Holds for all g on ≤ 4 variables, both forms (Level 2; Lemma T for the tight case); counting proofs provably insufficient | as A2 | A clean finite theorem; possibly a general structural lemma | Medium (finite); low (general proof) | Generalise Lemma T beyond the tight case; doubly-redundant-formula characterisation (Prop. C); literature check (arXiv:2611.36230) |
+| A2b | H1: D(g ∧ g') = D(g)+1 (exact KRW for outer AND/OR) | Session 1: all g on ≤ 4 variables (Level 2). Session 2: Lemmas T′, R, S; every g with D(g) ≤ 4 except exactly 7 essential variables (check running); caterpillars cat₇, cat₈, cat₁₆; counting proofs provably insufficient | as A2 | A clean finite theorem; possibly a general structural lemma | Medium (finite); low (general proof) | Finish k = 7; human proof for the strictly slack case; cat₁₁–cat₁₅; literature check (arXiv:2611.36230) |
 | A3 | Formula-size multiplicativity L(f∘g) vs L(f)L(g) | Exact small cases | as A2 | Relates to Andreev-type n³ bounds | Medium | Build exact formula-size SAT tool |
 | A4 | Algorithms ⇒ lower bounds (Williams program) | Faster-than-brute-force SAT/CAPP algorithms for circuit classes | Non-natural (uses diagonalisation + algorithms); proven to work for ACC⁰ | Could extend NEXP/NQP lower bounds | Low in this environment | Literature study; identify a small class where a new algorithm is plausible |
 | A5 | Proof complexity | Lower bounds for stronger proof systems on small instances (exact minimum refutation sizes) | Super-polynomial bounds for all proof systems ⇒ NP ≠ coNP ⇒ P ≠ NP; current frontier far from that | Data, possible conjectures | Medium for data | Exact shortest-resolution experiments on PHP / Tseitin |

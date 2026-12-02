@@ -116,6 +116,47 @@ subformulas). Depth-weighted (Kraft-type) counting also fails as stated,
 because restrictions shorten root-to-leaf paths, which moves Kraft weights in
 the wrong direction.
 
+### Attempt 5 (session 2) — induction on the KW game through partial functions: does not close
+
+*Setting.* A sub-protocol of the KW game for `G = g(x) ∧ g(y)` holds
+sub-rectangles, not full preimages. So the natural induction hypothesis is
+H1 for **partial functions**. For disjoint non-empty `S₁, Z₁` (x side) and
+`S₂, Z₂` (y side), with `Wᵢ = Sᵢ ∪ Zᵢ`:
+* Alice holds `S₁ × S₂`;
+* Bob holds `(Z₁ × W₂) ∪ (W₁ × Z₂)`;
+* the claim is that the depth is at least `d + 1` when
+  `D(S₁, Z₁) = D(S₂, Z₂) = d`.
+
+*Data* (`partial_h1.py`, `results/partial_h1_*.json`). For `S₁ = S₂`,
+`Z₁ = Z₂`, the claim holds for:
+* every NP class of partial functions on m = 2 (10 classes) and m = 3
+  (224 classes, depths 0–4);
+* both variants of Bob's other copy (`W` or all of `{0,1}^m`).
+
+On 500 random partial functions with m = 4 (each point defined with probability 0.7; depths 0–4, of which 94 have depth 4) it also holds in both variants (`results/partial_h1_sample_m4.json`, seed 2).
+
+*Why the naive induction fails anyway.*
+* *Bob's first move.* Suppose Bob speaks first (AND root). He may split
+  `Z₁ = Z₁' ∪ Z₁''` and `Z₂ = Z₂' ∪ Z₂''` so that:
+  * sub-game 1 is x-hard and y-easy: `D(S₁, Z₁') = d − 1`,
+    `D(S₂, Z₂') ≤ d − 2`;
+  * sub-game 2 is the reverse.
+* *Consistency.* Such a split is consistent with `D(Sᵢ, Zᵢ) = d` on both
+  sides. The hypothesis "equal depths ⇒ +1" then gives only `≥ d − 1` for
+  each sub-game, so there is no contradiction.
+* *What would be needed.* Closing the step requires a lower bound for an
+  AND of parts with **unequal** depths, and that is not a function of the
+  depths. Both examples below have `D(x) = 0` and `D(g) = 2`:
+  * `D(x ∧ y₁ ∧ (y₂ ∨ y₃)) = 2`, via `(x ∧ y₁) ∧ (y₂ ∨ y₃)`;
+  * `D(x ∧ (y₁ ∨ (y₂ ∧ y₃))) = 3`: it is read-once with Kraft depth 3,
+    and a depth-2 formula would need to be read-once.
+
+So an inductive proof must carry a finer invariant than `D`, for example
+the set of achievable leaf-depth profiles. This is the same obstruction that
+the direct-sum literature on KRW meets. Recorded as a failed route; the
+partial-function data only says the induction hypothesis itself is not
+refuted at small sizes.
+
 ### Lemma T — the tight case (proved; settles one D = 5 instance)
 
 **Lemma T.** Let `g` be non-constant with `L(g) = 2^{D(g)−1}` (write `D = D(g)`),
@@ -384,14 +425,65 @@ DRUP-certified too.
 | The 6 strictly slack classes with m ≤ 4 (`L_{≤4} = 7 < 8`), AND and OR forms (12 instances) | 4 | 7 | 1–22 s each, all UNSAT | 35–126 s each |
 | `cat₇`, AND form | 4 | 8 | 7 s, UNSAT | timeout (40 min) |
 | `cat₇`, OR form | 4 | 8 | 15 s, UNSAT | UNSAT in 23 min (not certified) |
-| `g1`, `g2` (D = 5) | 5 | 16 | run stopped before the survival step (CPU contention); these still rely on Lemma T | — |
+| `g1`, `g2` (D = 5), AND and OR forms (4 instances) | 5 | 16 | **26–34 s each, all UNSAT** (retry with checker v2; the first attempt stalled in v1 on the 2.7M-lemma `ℓ` certificate) | timeout (1 h) |
 
-So the 12 strictly slack instances with m ≤ 4, and `cat₇` in both forms, now
-have certified refutations that depend only on Lemma S. For `cat₇` this
+So the 12 strictly slack instances with m ≤ 4, `cat₇` in both forms, **and
+the four D = 5 instances `g1`, `g2`** now have certified refutations that
+depend only on Lemma S. Consequently **H1 for every g on ≤ 4 variables (both
+forms) no longer depends on Lemma T**. It rests on:
+* Lemma 1 (187 classes);
+* 64 plain-encoding DRUP certificates;
+* 4 Lemma S DRUP certificates, plus certified `D(g) ≥ 5` and
+  `L_{≤5}(g) ≥ 16` (`results/h1_survival_final.json`). For `cat₇` this
 removes the dependence on Lemma T′. (The m ≤ 4 instances were already
 certified with the plain encoding in session 1; the point here is speed.)
 `h1_structured.py`, the Lemma T′ route, also refutes `cat₇` in both forms
 (≈ 2 s, DRUP-verified).
+
+**Lemma S+ (root refinement of Lemma S).** For `g` with `D(g) = D ≥ 1` let
+`ℓ_∧(g)` be the least number of leaves of a depth-`≤ D` formula for `g` with
+an AND root. Equivalently, `ℓ_∧(g) = min{L_{≤D−1}(u) + L_{≤D−1}(v) : g = u ∧ v}`.
+Define `ℓ_∨(g)` dually, so that `L_{≤D}(g) = min(ℓ_∧, ℓ_∨)`. Let `φ` be any
+depth-`D` formula for `G = g(x) op g(y)` (either form). If the root of `φ` is
+an AND gate, then at every anchor at least `ℓ_∧(g)` leaves of the free side
+survive; if it is an OR gate, at least `ℓ_∨(g)`. In particular, if
+`ℓ_op(g) > 2^{D−1}`, the root of `φ` cannot be `op`: both sides would need
+more than `2^{D−1}` leaves.
+
+*Proof.* Substituting the anchor turns `φ` into a depth-`≤ D` formula computing
+`g`. Take a root AND with children `c₁, c₂`; OR is dual.
+* If `c₁` became the constant 0, `g` would be constant.
+* If `c₁` became the constant 1, then `g = c₂|` would have depth `≤ D − 1`.
+
+So both children survive constant propagation. The simplified formula is
+`F₁ ∧ F₂` with `depth(Fᵢ) ≤ D − 1` and `g = F₁ ∧ F₂` as functions. Its
+leaves, which are exactly the survivors, number at least
+`L_{≤D−1}(F₁) + L_{≤D−1}(F₂) ≥ ℓ_∧(g)`. Padding `l ↦ l ∧ l` only adds
+survivors and keeps the root. ∎
+
+The proof uses that the formula depth equals `D(g)`. At depth `D + 1` a
+child may become the identity constant, so no positive control at `D + 1`
+exists for this refinement.
+
+*Encoding and tests* (`experiments/krw_composition/h1_survival_plus.py`):
+* *Values.* `ℓ_∧` and `ℓ_∨` are computed by `formula_sizedepth_sat` with the
+  root gate fixed. Each UNSAT step is DRUP-certified. A value above
+  `2^{D−1}` is recorded only as such.
+* *Constraint.* "root = op → #survivors ≥ ℓ_op", per anchor and side. It is
+  encoded as a cardinality constraint over the Lemma S survivor indicators
+  plus padding variables equivalent to the negated root literal.
+* *Self-test.* On 400 random trees fixed by assumptions, with random anchors
+  and random bounds, the CNF is SAT exactly when the simulated survivor
+  counts satisfy the condition (125 SAT / 275 UNSAT cases, 0 mismatches).
+* *Results* (`results/h1_survival_plus.json`):
+  * `cat₇` has `ℓ_∨ = 8` and `ℓ_∧ > 8` (certified). So in either form, a
+    depth-4 formula for `G` would need an OR root. Both forms are UNSAT under
+    S+ in 3 s and 8 s, against 7 s and 15 s with Lemma S, and both are
+    certified.
+  * The strictly slack class `s4_0` has `ℓ_∧ = ℓ_∨ = 7`, so S+ adds nothing
+    there.
+  * The refinement can only help where the two root types differ in cost.
+    The target is `cat₁₁`, where `ℓ_∧` is not yet computed.
 
 **Caterpillars (AND-OR paths)** (`results/caterpillar_sizedepth.json`,
 `caterpillar_ld_points.json`, `caterpillar_split.json`,
@@ -415,8 +507,10 @@ certified with the plain encoding in session 1; the point here is speed.)
 | 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |
 
 How the depths are established:
-* `D(cat₇..cat₁₀) = 4` and `D(cat₁₁) = 5` come from SAT (CEGAR). The depth-4
-  lower bound for `cat₇` is DRUP-certified; the one for `cat₁₁` is pending.
+* `D(cat₇..cat₁₀) = 4` and `D(cat₁₁) = 5` come from SAT (CEGAR). The lower
+  bounds `D(cat₇) ≥ 4` and `D(cat₁₁) ≥ 5` are DRUP-certified
+  (`results/cat11_hypotheses.json`); by monotonicity they give `D ≥ 4` for
+  `r = 8..10` and `D ≥ 5` for `r = 12..16`.
 * `D(cat₁₆) = 5` is fully by hand: Lemma R gives `≥ 5`, and the construction
   gives `≤ 5`. That makes `cat₁₆` the largest instance of H1 settled here,
   32 variables in `G`, with a short human-checkable proof.
@@ -427,6 +521,14 @@ in the literature DB; not verified by us), this family is finite.
 
 **Theorem-level summary (session 2): H1 holds, in both forms, for every
 Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
+
+*Extended later in session 2:* the k = 6 census and the k = 8 read-once batch
+(below) extend this to every `g` with `D(g) ≤ 4` whose number of essential
+variables is not 7. In particular it covers every `g` on at most 6
+variables. Everything for k ≤ 6 is DRUP-certified and independent of Lemma
+T/T′. The certified k = 8 evidence uses Lemma T′; DRUP certificates for its
+Lemma S cross-check are being produced. The case of exactly 7 essential
+variables is **open**.
 
 The cases:
 * **`D ≤ 2` or no slack:** a slack function with `D ≤ 2` cannot exist, and
@@ -478,10 +580,33 @@ depth-4 formulas with `≤ 8` leaves:
   depth-≤3 functions; 34,193,408 full-support functions with `D = 4` and
   `L_{≤4} ≤ 8`; **716 NPN classes**: 656 with `L_{≤4} = 8`, 54 with
   `L_{≤4} = 7` and 6 with `L_{≤4} = 6`. Class list:
-  `results/slack6_census.txt`. H1 check: `h1_census.py` (in progress).
+  `results/slack6_census.txt`. **H1 check done** (`h1_census.py`,
+  `results/h1_census6_final.json`): all 1,432 instances (716 classes × 2
+  forms) are UNSAT under Lemma S, each with a verified DRUP certificate.
+  120 of them are strictly slack. Mean solve 11.3 s, maximum 549 s.
+  * *Trust note:* the hypotheses `D(g) ≥ 4` and `L_{≤4}(g) ≥ ℓ` were first
+    taken from the exhaustive census (with solver assertions). They were
+    then **DRUP-certified for all 716 classes** (`certify_census_hyp.py`,
+    `results/hyp_census6_final.json`), so k = 6 now has the same evidence
+    level as k = 5.
 * `k = 7`: formulas with one repeated read (8 leaves), or read-once with
-  7 leaves. Not done: exact NPN reduction on 7 variables is much more
-  expensive.
+  7 leaves. A closure over all 7-input functions is too large, so the census
+  enumerates formula patterns instead (`tools/slack_census_patterns.cpp`).
+  The patterns are shape × gates × restricted growth string × polarities,
+  reduced to NPN classes by orbit enumeration.
+  * The tool reproduces the k = 5 and k = 6 censuses exactly (as sorted
+    files).
+  * It finds **452 classes**: 45 with `L_{≤4} = 7` (all read-once of depth 4)
+    and 407 with `L_{≤4} = 8`. Class list: `results/slack7_census.txt`.
+  * An independent adversarial review re-derived the census exhaustively
+    with its own code, which shares nothing with the tool (interval DP, an
+    exhaustive `A op B` depth-3 test, stabiliser orbit sizes).
+    * Every class is present, and every `L` value and orbit size is correct.
+    * No class has `D ≤ 3`.
+    * The excluded classes number exactly 64, and each has a depth-3
+      formula.
+    * See `agents/review_k7_census.md`.
+  * **H1 check running** (904 instances).
 * `k = 8`: **done** (`h1_readonce8.py`, `results/h1_readonce8_final.json`).
   There are 261 alternating trees with 8 leaves (the series-parallel count),
   and 133 of them have read-once depth exactly 4. For every one of the

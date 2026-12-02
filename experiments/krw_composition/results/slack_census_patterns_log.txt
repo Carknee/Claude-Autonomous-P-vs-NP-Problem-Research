@@ -1,0 +1,8 @@
+# slack_census_patterns K (pattern enumeration) -- validation and K=7 run, 2026-12-02
+K=5: 75790944 depth-4 patterns, 88470 distinct full-support functions; 13017 depth-3 pattern functions
+NPN classes with D = 4: 363 (classes excluded because D <= 3: 159)
+K=6: 9516352 depth-4 patterns, 108884 distinct full-support functions; 9274 depth-3 pattern functions
+NPN classes with D = 4: 716 (classes excluded because D <= 3: 170)
+K=7: 497408 depth-4 patterns, 33782 distinct full-support functions; 1998 depth-3 pattern functions
+NPN classes with D = 4: 452 (classes excluded because D <= 3: 64)
+K=5 and K=6 outputs identical (sorted) to results/slack5_census.txt and results/slack6_census.txt

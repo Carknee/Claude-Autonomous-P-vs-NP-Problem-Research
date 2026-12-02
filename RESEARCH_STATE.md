@@ -1,6 +1,6 @@
 # RESEARCH_STATE
 
-_Last updated: 2026-12-01, session 2 (in progress; see §9 for running jobs)._
+_Last updated: 2026-12-02, session 2 (in progress; see §9 for running jobs)._
 
 ## 0. One-paragraph summary
 
@@ -21,8 +21,11 @@ all 116 compositions with k, m ≤ 3 tested (solver results, not certified).
 caterpillars/AND-OR paths) and Lemma S (survival constraints, valid for every
 `g`), all reviewed by an independent AI agent (no serious findings). New
 consequences: H1 for the caterpillars `cat₇`, `cat₈`, `cat₁₆` (the latter two
-SAT-free), and an exhaustive census of the 363 slack NPN classes of
-5-variable functions with `D = 4`, whose H1 check is running (see §9).
+SAT-free); H1 for every `g` on ≤ 5 variables with `D(g) ≤ 4`; and, through
+a finiteness observation (only `≤ 8` essential variables matter at depth 4),
+H1 for every `g` with `D(g) ≤ 4` except those with exactly 7 essential
+variables, whose 452-class census is being checked (see §9). All of this is
+finite evidence about one special case of KRW, not progress on P vs NP.
 
 ## 1. Objectives
 
@@ -73,15 +76,21 @@ k or m = 4).
 | Caterpillars | `caterpillar_*.py`, `results/caterpillar_*.json`, `h1_structured.json` | `D(cat_r)` for r ≤ 16 (= 5 for 11 ≤ r ≤ 16); H1 for `cat₇` (Lemma S/T′ + DRUP), `cat₈` and `cat₁₆` (Lemma R + Lemma 1′, no SAT); `L_{≤5}(cat₁₁) = 14` (strictly slack) |
 | 5-variable slack census (D = 4) | `tools/slack5_census.cpp`, `results/slack5_census.txt` | Exhaustive: 363 NPN classes (320 depth-tight, 43 strictly slack); cross-checked at n = 4 against the closure data |
 | **H1 for every g on ≤ 5 variables with D(g) ≤ 4 (both forms)** | `h1_census5.py`, `results/h1_census5_final.json`, A2b | All 726 census instances UNSAT under Lemma S; 3 verified DRUP certificates each; with Lemma 1′ and the session-1 m ≤ 4 certificates this covers every such g. Independent of Lemma T |
-| k = 6 slack census | `tools/slack_census64.cpp`, `results/slack6_census.txt` | 716 NPN classes (656 / 54 / 6 with L_{≤4} = 8 / 7 / 6); H1 check running |
+| k = 6 slack census | `tools/slack_census64.cpp`, `results/slack6_census.txt` | 716 NPN classes (656 / 54 / 6 with L_{≤4} = 8 / 7 / 6) |
+| **H1 for every g with D(g) ≤ 4 and ≠ 7 essential variables (incl. every g on ≤ 6 variables)** | `h1_census6_final.json`, `h1_readonce8_final.json`, A2b | k = 6: 1,432/1,432 UNSAT (survival certificates verified; hypotheses solver-checked). k = 8: 133/133 classes UNSAT (Lemma T′ + DRUP; Lemma S cross-check) |
 | DRUP checker v2 (deletions applied) | `tools/drup_check/`, `test_tools.py` | Sound by subset argument; ≈ 3× faster; new deletion tests + old attack tests pass |
 
 ## 5. Active investigations
 
-* **H1 for the k = 6 slack census** (`h1_census.py results/slack6_census.txt 6`,
-  3 shards): 1,432 instances. If all are UNSAT, then together with k ≤ 5 and
-  the k = 8 batch, H1 for every `g` with `D(g) ≤ 4` would remain open only for
-  `k = 7` essential variables.
+* ~~H1 for the k = 6 slack census~~ **done:** all 1,432 instances are UNSAT
+  with verified survival certificates (`results/h1_census6_final.json`).
+  **H1 for every `g` with `D(g) ≤ 4` is now open only for `g` with exactly 7
+  essential variables.**
+* ~~Lemma S retry on `g1`, `g2`~~ **done:** all 4 instances are UNSAT with
+  every certificate verified. **H1 for m ≤ 4 is now independent of Lemma T.**
+* ~~k = 6 hypothesis certificates~~ **done:** 716/716 verified.
+* DRUP certificates for the Lemma S refutations of the 133 read-once k = 8
+  classes, to remove the dependence on Lemma T′.
 * ~~Read-once k = 8 batch~~ **done:** all 133 classes, both forms, UNSAT
   (Lemma T′ + DRUP; Lemma S solver cross-check). `results/h1_readonce8_final.json`.
 * **`cat₁₁` (strictly slack, 22 variables in `G`)**: **open**. The
@@ -92,6 +101,11 @@ k or m = 4).
   or more anchors.
 * **`cat₁₅`: open.** "`L_{≤5}(cat₁₅) ≤ 16`?" timed out after 3 h. Lemma R
   gives `≥ 16`, the construction `≤ 23`.
+* **H1′ (two-function H1, session 2):** `D(f ∧ g) = D + 1` for disjoint
+  `f ≠ g` with `D(f) = D(g) = D`? The generator is ready and self-tested
+  (`h1_pairs.py`). A 1,800-instance batch over the 30 depth-4 classes on
+  ≤ 4 variables is queued for when cores free up. It is a stress test of
+  whether H1 depends on the two copies being equal.
 * Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
   49); doubly redundant formulas (Proposition C).
 
@@ -134,6 +148,12 @@ k or m = 4).
   has both root children mixed and, at every anchor, ≥ `L_{≤D}(g)` leaves that
   survive constant propagation. Encoded exactly in SAT; ≈ 10× faster than the
   plain encoding on the strictly slack m ≤ 4 classes.
+* **Lemma S+ (session 2):** if the root of such a formula is `op`, at least
+  `ℓ_op(g)` survive, where `ℓ_op(g)` is the least number of leaves of a
+  depth-`D` formula for `g` with an `op` root. So the root type is excluded
+  when `ℓ_op > 2^{D−1}`; for `cat₇` the root would have to be OR in both
+  forms (certified). It helps only where the two root types differ in cost;
+  the target is `cat₁₁`.
 * **Proposition C:** the cross `C(a,a)` forces depth `> d` iff `g` has no
   depth-`d` "doubly redundant" formula (two disjoint leaf sets, each
   sufficient when the other is frozen at `a`).
@@ -173,6 +193,16 @@ k or m = 4).
 | XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | timeout after 3608 s; then settled by `open_defect_cases.py` (D = 6, 105 min) |
 | Last 5 KRW cases | `open_defect_cases.py` (lex_sb, 7200 s each) | **done**: all D = 6, δ = 0 (38–115 min each) |
 | Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |
+| *Session 2* | | |
+| k = 5 slack census + H1 | `slack5_census.cpp`, `h1_census5.py` | **done**: 363 classes, 726/726 UNSAT, all certificates verified |
+| k = 6 slack census + H1 + hypotheses | `slack_census64.cpp`, `h1_census.py`, `certify_census_hyp.py` | **done**: 716 classes, 1,432/1,432 UNSAT, 716/716 hypotheses certified |
+| k = 8 read-once batch | `h1_readonce8.py` | **done**: 133 classes, both forms UNSAT (Lemma T′ + DRUP) |
+| Lemma S certificates for k = 8 | `certify_readonce8_lemmaS.py` | **running** (266 instances; all verified so far) |
+| k = 7 slack census | `slack_census_patterns.cpp 7` | **done**: 452 classes (validated by reproducing k = 5, 6) |
+| k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **running** (904 instances; all UNSAT with verified certificates so far) |
+| k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7` | queued after the H1 check |
+| `cat₁₁` Lemma S | `h1_survival.py cat11_AND` | timed out (2.3 h); open |
+| `cat₁₅` `L_{≤5} ≤ 16`? | `cat_ld_point.py` | timed out (3 h); open |
 
 ## 10. Known limitations
 
@@ -184,12 +214,19 @@ k or m = 4).
 
 ## 11. Next recommended actions
 
-1. Generalise Lemma T beyond the tight case, or search for an H1
-   counterexample among non-tight functions on 5–6 variables.
-2. Read arXiv:2611.36230 and KRW 1995 (needs arxiv access or another source).
-3. Study doubly redundant formulas (Proposition C) for structured families.
-4. Start A3 (formula size of compositions).
-5. Re-run the n=4 U₂ table with symmetry breaking.
+1. Finish `D(g) ≤ 4`: the k = 7 H1 check, its hypothesis certificates, and
+   the k = 8 Lemma S certificates (all running or queued; §9).
+2. A human proof of H1 for the strictly slack case. Lemma S settles every
+   computed instance, but only by SAT. Look for further valid constraints
+   (e.g. per-root-child survival bounds) that make `cat₁₁` and `D = 5` slack
+   functions tractable.
+3. `D₀ = 5` is out of reach by enumeration (up to 16 essential variables).
+   Structured families (caterpillars `cat₁₁–cat₁₅`, other AND-OR trees) are
+   the realistic next targets.
+4. Read arXiv:2611.36230, KRW 1995 and the AND-OR path literature (needs
+   network access or another source).
+5. Lean formalisation of Lemmas 1′, R, S once installation is permitted.
+6. Start A3 (formula size of compositions).
 
 ## 12. Session-specific blockers
 
@@ -205,7 +242,10 @@ Level 0 exploration · Level 1 preliminary · Level 2 verified intermediate ·
 Level 3 candidate resolution · Level 4 mathematically established (awaiting
 external review) · Level 5 independently validated. **Main question: Level 0.**
 H1 (finite, m ≤ 4, both forms, all g): holds in every case — **Level 2**
-(verified intermediate result). All but 4 instances are machine-checked
-independently of Lemma T; the 4 instances g1 OR, g1 AND, g2 AND, g2 OR also
-rely on Lemma T (written proof; passed independent adversarial AI review; not
-machine-checked; no human expert review).
+(verified intermediate result). Since session 2, every instance is
+machine-checked independently of Lemma T: the 4 D = 5 instances now have
+Lemma S + DRUP certificates. Lemma S is a short written proof that was
+AI-reviewed; it has not been machine-formalised.
+**Session 2:** H1 for every `g` with `D(g) ≤ 4` and ≠ 7 essential variables
+(incl. all `g` on ≤ 6 variables) — **Level 2**, under the same caveats; the
+k = 8 part currently relies on Lemma T′ for its certificates.

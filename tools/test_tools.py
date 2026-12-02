@@ -238,6 +238,22 @@ def test_survival_encoding():
     print("survival encoding matches simulation (150 random trees)")
 
 
+def test_survival_plus_encoding():
+    """h1_survival_plus: root-refined survivor constraints match a simulation."""
+    sys.path.insert(0, os.path.join(HERE, "..", "experiments", "krw_composition"))
+    import h1_survival_plus
+    assert h1_survival_plus.selftest(trials=200, seed=5)
+    print("Lemma S+ encoding matches simulation (200 random trees)")
+
+
+def test_pairs_encoding():
+    """h1_pairs: identical to survival_cnf for f = g; asymmetric controls SAT."""
+    sys.path.insert(0, os.path.join(HERE, "..", "experiments", "krw_composition"))
+    import h1_pairs
+    assert h1_pairs.selftest() >= 18
+    print("H1' pairs encoding: identity with survival_cnf and asymmetric controls pass")
+
+
 if __name__ == "__main__":
     test_conventions()
     test_drup()
@@ -246,7 +262,9 @@ if __name__ == "__main__":
     test_circuits_vs_brute()
     test_circuit_lower_bound_certificates()
     test_survival_encoding()
+    test_survival_plus_encoding()
     if "--quick" not in sys.argv:
+        test_pairs_encoding()
         test_depth_vs_closure_n4()
         test_sizedepth_vs_closure()
     print("ALL TESTS PASSED")

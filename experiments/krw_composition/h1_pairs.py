@@ -33,6 +33,7 @@ with f = g it produces the identical clause list (checked by `selftest`).
 Usage: python3 h1_pairs.py selftest
        python3 h1_pairs.py run CLASSFILE D SHARD NSHARDS [--timeout=S]
        python3 h1_pairs.py cross FILE_A FILE_B D SHARD NSHARDS [--timeout=S]   (all f in A x g in B)
+       python3 h1_pairs.py sample CLASSFILE D COUNT SEED SHARD NSHARDS [--timeout=S]  (random pairs f != g)
            CLASSFILE lines: "<tt hex> <m> <L_<=D>"  (all with D(f) = D)
 Output: results/h1_pairs_<base>_shard<k>.json
 """
@@ -249,8 +250,27 @@ def main():
     if sys.argv[1:2] == ["selftest"]:
         selftest()
         return
-    assert sys.argv[1] in ("run", "cross")
-    if sys.argv[1] == "cross":          # cross FILE_A FILE_B D SHARD NSHARDS
+    assert sys.argv[1] in ("run", "cross", "sample")
+    if sys.argv[1] == "sample":         # sample FILE D COUNT SEED SHARD NSHARDS : random unordered pairs f != g
+        path, D, count, seed = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
+        shard, nsh = int(sys.argv[6]), int(sys.argv[7])
+        rest = sys.argv[8:]
+        cl = load_classes(path)
+        rng = random.Random(seed)
+        inst, seen_pairs = [], set()
+        while len(seen_pairs) < count:
+            i, j = sorted(rng.sample(range(len(cl)), 2))
+            if (i, j) in seen_pairs or cl[i][2] + cl[j][2] > (1 << D):
+                continue
+            seen_pairs.add((i, j))
+            (f, mf, lf), (g, mg, lg) = cl[i], cl[j]
+            gneg = ((1 << (1 << mg)) - 1) ^ g
+            for form in ("AND", "OR"):
+                for neg in (False, True):
+                    inst.append(("s%d_%d_%s%s" % (i, j, form, "_negg" if neg else ""),
+                                 (f, mf, lf, gneg if neg else g, mg, lg, form)))
+        base = "%s_sample%d_seed%d" % (os.path.splitext(os.path.basename(path))[0], count, seed)
+    elif sys.argv[1] == "cross":          # cross FILE_A FILE_B D SHARD NSHARDS
         pa, pb = sys.argv[2], sys.argv[3]
         D, shard, nsh = int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6])
         rest = sys.argv[7:]

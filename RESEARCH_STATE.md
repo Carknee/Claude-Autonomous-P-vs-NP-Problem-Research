@@ -231,7 +231,7 @@ k or m = 4).
 | k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **done**: 904/904 UNSAT, all certificates verified (`h1_census7_final.json`) |
 | Lemma S positive control (depth D+1, no (c)) | `h1_survival.py control` | **done**: 12/12 SAT with verified formulas |
 | `cat₁₁` OR form, Lemma S | `survival_only.py cat11_OR --timeout=14400` | running |
-| H1′ random pairs, k = 5 census | `h1_pairs.py sample results/pairs_k5_classes.txt 4 150 1 0 1` | running (600 instances) |
+| H1′ random pairs, k = 5 census | `h1_pairs.py sample results/pairs_k5_classes.txt 4 150 1 0 1` | **done**: 600/600 UNSAT, all certified |
 | k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7 {0..3} 4` | **done**: 452/452 classes, both certificates verified (`results/hyp_census7_final.json`) |
 | H1′ pairs (all equal-depth pairs, ≤ 4 variables) | `h1_pairs.py run/cross` | **done**: 1,800 + 624 (depth 4) + 8 (depth 5), all UNSAT, all certified |
 | `cat₁₁` Lemma S | `h1_survival.py cat11_AND` | timed out (2.3 h); open |

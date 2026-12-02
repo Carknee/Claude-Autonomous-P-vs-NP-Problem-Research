@@ -799,6 +799,12 @@ copies are equal.
   certificates (`results/h1_pairs_D5_m4_final.json`; 47–81 s each). They are
   `(g1, g2)` in four forms and `(gᵢ, ¬gᵢ)` in two forms each.
 
+*Beyond 4 variables (sample).* 150 random unordered pairs `f ≠ g` from the
+k = 5 census (363 classes) were tested, giving **600 instances**. All are
+UNSAT under Lemma S with verified certificates
+(`results/h1_pairs_k5_sample150_final.json`; seed 1; mean 6.2 s). The
+hypotheses of the k = 5 classes are certified (`h1_census5_final.json`).
+
 **Consequence (finite, machine-checked modulo the written Lemma S): H1′ holds
 for every pair `f`, `g` of Boolean functions on ≤ 4 variables each with
 `D(f) = D(g)`, in both forms and for all output polarities.** In particular

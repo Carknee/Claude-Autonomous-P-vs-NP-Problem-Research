@@ -133,7 +133,7 @@ H1 for **partial functions**. For disjoint non-empty `S₁, Z₁` (x side) and
   (224 classes, depths 0–4);
 * both variants of Bob's other copy (`W` or all of `{0,1}^m`).
 
-A random m = 4 sample is running.
+On 500 random partial functions with m = 4 (each point defined with probability 0.7; depths 0–4, of which 94 have depth 4) it also holds in both variants (`results/partial_h1_sample_m4.json`, seed 2).
 
 *Why the naive induction fails anyway.*
 * *Bob's first move.* Suppose Bob speaks first (AND root). He may split

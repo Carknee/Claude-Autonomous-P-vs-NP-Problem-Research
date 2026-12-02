@@ -147,6 +147,32 @@ functions is too large. The new `tools/slack_census_patterns.cpp` enumerates
 formula patterns (shape × gates × restricted growth string × polarities),
 then reduces to NPN classes by orbit enumeration. It reproduces the k = 5
 and k = 6 censuses exactly and finds 452 classes at k = 7 (45 with
-`L_{≤4} = 7`, 407 with `L_{≤4} = 8`). The H1 check of the 904 instances
-and the Lemma S certificates for the k = 8 batch are running; results are
-recorded in the next entry.
+`L_{≤4} = 7`, 407 with `L_{≤4} = 8`).
+
+**Cycle 7 — H1 for every g with D(g) ≤ 4.**
+* *Census review.* An independent adversarial review re-derived the k = 7
+  census with unrelated code: all 452 classes, values and orbit sizes agree,
+  and no class is missing. It found 4 minor documentation issues, all fixed
+  or tracked.
+* *k = 8.* The Lemma S certificates are complete (266/266), so k = 8 no
+  longer depends on Lemma T′.
+* *k = 7.* All 904 instances are UNSAT with verified certificates (mean
+  84 s, maximum 25 min). The hypotheses are certified 452/452. A merge
+  verifier re-checks every class (0 problems).
+* **Together with k ≤ 6, k = 8 and the finiteness observation: H1 holds for
+  every Boolean function `g` with `D(g) ≤ 4`, with any number of variables,
+  in both forms.** This is Level 2: machine-checked modulo the written
+  Lemmas 1′ and S, not formalised, no human review, novelty unknown.
+
+**Cycle 8 — stress tests and limits.**
+* *H1′ (two different functions of equal depth).* It holds for every pair
+  of functions on ≤ 4 variables: 2,432 certified instances, and depth ≤ 3
+  by hand. Within this range H1 does not use that the copies are equal.
+* *Lemma S+ (root refinement).* It is valid and self-tested, and makes the
+  AND root impossible for `cat₇`. It gives nothing for `cat₁₁`
+  (`ℓ_∧ = ℓ_∨ = 14`), so `cat₁₁` stays open.
+* *Partial-function H1.* It holds exhaustively for m ≤ 3 and on 500 random
+  m = 4 cases. But the naive induction through partial functions does not
+  close: an AND of parts with unequal depths is not determined by the
+  depths (`D(x ∧ y₁ ∧ (y₂ ∨ y₃)) = 2` but `D(x ∧ (y₁ ∨ y₂y₃)) = 3`).
+  Recorded as a failed route (A2b, Attempt 5).

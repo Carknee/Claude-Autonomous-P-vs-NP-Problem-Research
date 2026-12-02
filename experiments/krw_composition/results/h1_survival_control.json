@@ -1,0 +1,86 @@
+[
+ {
+  "case": "s4_0_AND",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 113.7
+ },
+ {
+  "case": "s4_0_OR",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 440.7
+ },
+ {
+  "case": "s4_1_AND",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 182.8
+ },
+ {
+  "case": "s4_1_OR",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 141.6
+ },
+ {
+  "case": "s4_2_AND",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 101.4
+ },
+ {
+  "case": "s4_2_OR",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 455.5
+ },
+ {
+  "case": "s4_3_AND",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 98.5
+ },
+ {
+  "case": "s4_3_OR",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 174.6
+ },
+ {
+  "case": "s4_4_AND",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 85.4
+ },
+ {
+  "case": "s4_4_OR",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 111.2
+ },
+ {
+  "case": "s4_5_AND",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 264.7
+ },
+ {
+  "case": "s4_5_OR",
+  "depth": 5,
+  "ell": 7,
+  "result": "SAT (as required)",
+  "seconds": 129.0
+ }
+]

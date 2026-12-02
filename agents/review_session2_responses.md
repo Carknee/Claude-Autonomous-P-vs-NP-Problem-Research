@@ -16,5 +16,5 @@ code with ours (solver answers, not certified on its side).
 | m4 | Stale sentence: "cat₇ … AND form remains undecided" | Yes | Updated | Fixed |
 | m5 | `L_{≤4}(cat₇) = 8` documented only as `≥ 8`; no 8-leaf formula recorded | Yes | Reviewer's 8-leaf depth-4 formula recorded (checked on all 128 inputs by us); reviewer's closure check of `D(cat₇) ≥ 4` cited | Fixed |
 | m6 | Lemma R: `C^∨_1`, `C^∧_1` undefined; "≥ r leaves" step implicit | Yes | Definitions and the clause added | Fixed |
-| m7 | "Control" claim had no code or recorded output; valid only without (c) | Yes | `h1_survival.py control` added (survival-only CNF, `use_c=False`, depth D+1, the 12 strictly slack instances), output to `results/h1_survival_control.json`; document states that (c) must be off | Fixed (run queued) |
+| m7 | "Control" claim had no code or recorded output; valid only without (c) | Yes | `h1_survival.py control` added (survival-only CNF, `use_c=False`, depth D+1, the 12 strictly slack instances), output to `results/h1_survival_control.json`; document states that (c) must be off. Run completed: 12/12 SAT with verified formulas | Fixed |
 | m8 | Lemma T′ still labelled "not yet independently reviewed" | Accepted | Label updated (AI review; no human expert review) | Fixed |

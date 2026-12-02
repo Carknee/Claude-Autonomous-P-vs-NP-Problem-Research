@@ -416,9 +416,10 @@ per-node test (420k node checks) also found 0 mismatches.
 `results/h1_survival_control.json`): at depth `D + 1`, where formulas for `G`
 exist, the survival-only CNF **without (c)** (which is valid only at depth
 `D(g)`; the reviewer found 486 of 1,016 real depth-`(D+1)` formulas violating
-it) must be SAT. An earlier ad-hoc run gave SAT for 5 of the 12 strictly slack
-instances before it was stopped; the reviewer's independent control was also
-SAT.
+it) must be SAT. **All 12 strictly slack instances (6 classes × 2 forms) are
+SAT at depth 5**, each with a decoded formula verified on all inputs
+(85–456 s each; `results/h1_survival_control.json`). The reviewer's
+independent control was also SAT.
 
 **Results with Lemma S** (`results/h1_survival.json`). Every UNSAT below has
 a verified DRUP certificate. The hypotheses `D(g) ≥ D` and `ℓ ≤ L_{≤D}(g)` are

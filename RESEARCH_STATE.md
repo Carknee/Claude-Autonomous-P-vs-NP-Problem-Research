@@ -217,7 +217,7 @@ k or m = 4).
 | Lemma S certificates for k = 8 | `certify_readonce8_lemmaS.py` | **done**: 266/266 verified |
 | k = 7 slack census | `slack_census_patterns.cpp 7` | **done**: 452 classes (validated by reproducing k = 5, 6) |
 | k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **done**: 904/904 UNSAT, all certificates verified (`h1_census7_final.json`) |
-| Lemma S positive control (depth D+1, no (c)) | `h1_survival.py control` | running |
+| Lemma S positive control (depth D+1, no (c)) | `h1_survival.py control` | **done**: 12/12 SAT with verified formulas |
 | `cat₁₁` OR form, Lemma S | `survival_only.py cat11_OR --timeout=14400` | running |
 | H1′ random pairs, k = 5 census | `h1_pairs.py sample results/pairs_k5_classes.txt 4 150 1 0 1` | running (600 instances) |
 | k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7 {0..3} 4` | **done**: 452/452 classes, both certificates verified (`results/hyp_census7_final.json`) |

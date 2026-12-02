@@ -428,6 +428,13 @@ in the literature DB; not verified by us), this family is finite.
 **Theorem-level summary (session 2): H1 holds, in both forms, for every
 Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
 
+*Extended later in session 2:* the k = 6 census and the k = 8 read-once batch
+(below) extend this to every `g` with `D(g) ≤ 4` whose number of essential
+variables is not 7. In particular it covers every `g` on at most 6
+variables. The k = 6 hypotheses are solver-checked rather than certified;
+the certified k = 8 evidence uses Lemma T′. The case of exactly 7 essential
+variables is **open**.
+
 The cases:
 * **`D ≤ 2` or no slack:** a slack function with `D ≤ 2` cannot exist, and
   without slack Lemma 1′ applies.
@@ -478,7 +485,14 @@ depth-4 formulas with `≤ 8` leaves:
   depth-≤3 functions; 34,193,408 full-support functions with `D = 4` and
   `L_{≤4} ≤ 8`; **716 NPN classes**: 656 with `L_{≤4} = 8`, 54 with
   `L_{≤4} = 7` and 6 with `L_{≤4} = 6`. Class list:
-  `results/slack6_census.txt`. H1 check: `h1_census.py` (in progress).
+  `results/slack6_census.txt`. **H1 check done** (`h1_census.py`,
+  `results/h1_census6_final.json`): all 1,432 instances (716 classes × 2
+  forms) are UNSAT under Lemma S, each with a verified DRUP certificate.
+  120 of them are strictly slack. Mean solve 11.3 s, maximum 549 s.
+  * *Trust note:* for k = 6 the hypotheses `D(g) = 4` and `ℓ = L_{≤4}(g)` come
+    from the exhaustive census. They were re-checked by solver assertions
+    in every case (depth 3 UNSAT, depth 4 SAT, `ℓ − 1` leaves UNSAT) but were
+    **not** DRUP-certified, unlike k = 5.
 * `k = 7`: formulas with one repeated read (8 leaves), or read-once with
   7 leaves. Not done: exact NPN reduction on 7 variables is much more
   expensive.

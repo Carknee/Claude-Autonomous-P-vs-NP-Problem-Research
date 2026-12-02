@@ -28,7 +28,7 @@
 | H1 for `cat₇`, both forms (the AND form was open after session 1) | Lemma S + DRUP, and Lemma T′ + DRUP | Certified |
 | The 12 strictly slack m ≤ 4 instances refuted by Lemma S alone, ≈ 10× faster | DRUP | Certified (the instances were already certified in session 1) |
 | `D(cat_r)` for r ≤ 16 (= 5 for 11 ≤ r ≤ 16) | SAT for r ≤ 11; split-identity construction plus monotonicity for 12–16 | Exact |
-| `L_{≤5}(cat₁₁) = 14 < 16`: first strictly slack caterpillar | SAT (UNSAT at 13, certificate being checked) | Pending certificate |
+| `L_{≤5}(cat₁₁) = 14 < 16`: first strictly slack caterpillar | SAT (14 leaves); UNSAT at 13 with a verified 643 MB DRUP proof; `D(cat₁₁) ≥ 5` also certified | Certified (H1 for `cat₁₁` itself open) |
 | Census of 5-variable functions with `D = 4` and slack | Exhaustive C++ enumeration (12 s), cross-checked at n = 4 | 363 NPN classes (320 depth-tight, 43 strictly slack) |
 | **H1 for every g on ≤ 5 variables with D(g) ≤ 4**: all 363 census classes, both forms (726 instances) | Lemma S + DRUP (3 verified certificates per instance) + Lemma 1′ + session-1 certificates | **Done**; independent of Lemma T |
 | k = 6 slack census: 716 classes; **H1 for all of them, both forms (1,432 instances)** | Exhaustive census; Lemma S + verified DRUP for every survival refutation; hypotheses from the census + solver assertions (not certified) | **Done** |
@@ -45,9 +45,11 @@
 * **The first Kraft-rule implementation was wrong** (inverted inequality).
   It caused an infinite loop, not a wrong result, and was caught before any
   run.
-* **Lemma S did not get to g1/g2 (D = 5) in a fair test.** The run was
-  stopped while still certifying a hypothesis under heavy CPU contention.
-  These instances still rely on Lemma T.
+* **Lemma S did not get to g1/g2 (D = 5) in the first, unfair test.** That run
+  was stopped while still certifying a hypothesis under heavy CPU contention.
+  A later retry with a free core refuted all four instances with verified
+  certificates (`results/log_h1_survival_d5_final.txt`), so H1 for m ≤ 4 no
+  longer depends on Lemma T.
 * **The split construction cannot reach depth 6 for `cat₃₂`.** So the SAT-free
   caterpillar family stops at `cat₁₆` with the current construction.
 * **Two literature sources could not be read:** arxiv.org (blocked) and

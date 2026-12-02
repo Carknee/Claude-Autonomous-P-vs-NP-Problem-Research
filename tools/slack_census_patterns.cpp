@@ -4,8 +4,13 @@
 // where a closure over all 7-input functions is too large).
 //
 // Completeness.  If f has K essential variables and a depth-<=4 formula with
-// <= 8 leaves, that formula has L in [K, 8] leaves and reads exactly K
-// distinct variables.  Renaming variables in order of first occurrence and
+// <= 8 leaves, it also has one that reads exactly its K essential variables,
+// with no more leaves and no more depth: if a formula reads an inessential
+// variable z, fix z := 0 and propagate constants (f is non-constant, so the
+// result is a constant-free formula for f with fewer leaves and depth no
+// larger); repeat.  Such a formula has L in [K, 8] leaves (it must read every
+// essential variable), and a leaf-minimal one never reads an inessential
+// variable, so the least L below is L_{<=4}(f).  Renaming variables in order of first occurrence and
 // negating variables so that each first occurrence is positive (both are NPN
 // input transformations) turns it into one of the enumerated patterns:
 //   ordered binary tree shape with L leaves and depth <= 4  x  gate labels

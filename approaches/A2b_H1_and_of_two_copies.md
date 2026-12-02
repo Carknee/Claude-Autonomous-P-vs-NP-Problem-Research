@@ -421,8 +421,10 @@ certified with the plain encoding in session 1; the point here is speed.)
 | 16 | 5 | = 16 | ≥ 17 (Lemma R) | **Lemma 1′, SAT-free** (32 variables) |
 
 How the depths are established:
-* `D(cat₇..cat₁₀) = 4` and `D(cat₁₁) = 5` come from SAT (CEGAR). The depth-4
-  lower bound for `cat₇` is DRUP-certified; the one for `cat₁₁` is pending.
+* `D(cat₇..cat₁₀) = 4` and `D(cat₁₁) = 5` come from SAT (CEGAR). The lower
+  bounds `D(cat₇) ≥ 4` and `D(cat₁₁) ≥ 5` are DRUP-certified
+  (`results/cat11_hypotheses.json`); by monotonicity they give `D ≥ 4` for
+  `r = 8..10` and `D ≥ 5` for `r = 12..16`.
 * `D(cat₁₆) = 5` is fully by hand: Lemma R gives `≥ 5`, and the construction
   gives `≤ 5`. That makes `cat₁₆` the largest instance of H1 settled here,
   32 variables in `G`, with a short human-checkable proof.

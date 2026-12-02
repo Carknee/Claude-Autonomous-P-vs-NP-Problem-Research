@@ -93,3 +93,60 @@ cases: XOR₂∘EXACT1₃, EXACT1₃∘XOR₂, 00101001∘XOR₂, 01101000∘XOR
 01101011∘XOR₂ all have D = 6, δ = 0 (solver UNSAT at depth 5 after 38–115
 min; not DRUP-certified). All 116 compositions with k, m ≤ 3 tested have
 δ = 0. End of session 1; no runs in progress.
+
+## Session 2 — 2026-12-01/02
+
+**Cycle 1 — size under a depth constraint; Lemma T′.** New tool
+`tools/formula_sizedepth_sat.py` computes `L_{≤d}(f)` exactly (SAT + CEGAR).
+It agrees with the exhaustive closure on all 904 n = 3 pairs and 900 n = 4
+boundary checks. Lemma T only uses `L(g)` through two restriction facts that
+also hold for `L_{≤D}(g)`, which gives Lemma T′ (depth-tight case). It is
+strictly more general beyond 4 variables: `cat₇` has `L = 7` but
+`L_{≤4} = 8`.
+
+**Cycle 2 — caterpillars (AND-OR paths).** Lemma R: an `r`-leaf formula for
+`cat_r` has depth `r − 1` (read-once uniqueness, specialised). With Lemma 1′
+it settles H1 for `cat₈` and `cat₁₆` without any SAT solver (16 and 32
+variables in `G`). A split identity gives explicit depth-5 formulas for
+`11 ≤ r ≤ 16`; it reaches only depth 7 at `r = 32`, so the SAT-free family
+stops at `cat₁₆`. `cat₇` (both forms) settled via Lemma T′ + DRUP.
+
+**Cycle 3 — Lemma S (survival constraints) and review.** For every `g`, any
+depth-`D` formula for `G` has both root children mixed, and at every anchor
+at least `L_{≤D}(g)` x-leaves survive constant propagation. This is valid
+without any tightness assumption and has an exact CNF encoding. It refutes the
+12 strictly slack m ≤ 4 instances about 10× faster than the plain encoding,
+and both `cat₇` forms. An independent adversarial AI review found no serious
+issues. It found one moderate issue: the survival self-test was much weaker
+than described (M1). The self-test was rewritten (16k per-node checks), and
+the 8 minor findings were all fixed.
+
+**Cycle 4 — proof checking at scale.** DRUP checker v2 applies deletions
+(subset-soundness argument; about 3× faster) and passed a focused review. It
+verified the 643 MB proof of `L_{≤5}(cat₁₁) ≥ 14` in 19 min. `cat₁₁` is the
+first strictly slack caterpillar. H1 for it stays **open**: Lemma S with 40
+anchors per side timed out after 2.3 h. `cat₁₅`: "≤ 16 leaves at depth 5?"
+timed out after 3 h.
+
+**Cycle 5 — the finiteness observation and the D ≤ 4 programme.** If
+`L_{≤D}(g) > 2^{D−1}`, Lemma 1′ gives H1. Otherwise `g` has
+`≤ 2^{D−1}` essential variables. So "H1 for all `g` with `D(g) ≤ 4`" is a
+finite check over `k ≤ 8` essential variables. The cases:
+* `k = 5`: exhaustive census of 363 NPN classes; 726/726 instances refuted by
+  Lemma S with three verified certificates each.
+* `k = 6`: 64-bit census of 716 classes; 1,432/1,432 refuted; hypotheses
+  certified 716/716.
+* `k = 8`: exactly the read-once functions of read-once depth 4 (133 classes);
+  all refuted via Lemma T′ + DRUP, with Lemma S cross-checks.
+* Lemma S retried on the four m = 4, D = 5 instances (`g1`, `g2`): all
+  refuted with verified certificates. **H1 for m ≤ 4 no longer depends on
+  Lemma T.**
+
+**Cycle 6 — k = 7 by pattern enumeration.** A closure over all 7-input
+functions is too large. The new `tools/slack_census_patterns.cpp` enumerates
+formula patterns (shape × gates × restricted growth string × polarities),
+then reduces to NPN classes by orbit enumeration. It reproduces the k = 5
+and k = 6 censuses exactly and finds 452 classes at k = 7 (45 with
+`L_{≤4} = 7`, 407 with `L_{≤4} = 8`). The H1 check of the 904 instances
+and the Lemma S certificates for the k = 8 batch are running; results are
+recorded in the next entry.

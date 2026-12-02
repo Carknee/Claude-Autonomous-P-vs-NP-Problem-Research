@@ -1,6 +1,6 @@
 # RESEARCH_STATE
 
-_Last updated: 2026-12-01, session 2 (in progress; see §9 for running jobs)._
+_Last updated: 2026-12-02, session 2 (in progress; see §9 for running jobs)._
 
 ## 0. One-paragraph summary
 
@@ -21,8 +21,11 @@ all 116 compositions with k, m ≤ 3 tested (solver results, not certified).
 caterpillars/AND-OR paths) and Lemma S (survival constraints, valid for every
 `g`), all reviewed by an independent AI agent (no serious findings). New
 consequences: H1 for the caterpillars `cat₇`, `cat₈`, `cat₁₆` (the latter two
-SAT-free), and an exhaustive census of the 363 slack NPN classes of
-5-variable functions with `D = 4`, whose H1 check is running (see §9).
+SAT-free); H1 for every `g` on ≤ 5 variables with `D(g) ≤ 4`; and, through
+a finiteness observation (only `≤ 8` essential variables matter at depth 4),
+H1 for every `g` with `D(g) ≤ 4` except those with exactly 7 essential
+variables, whose 452-class census is being checked (see §9). All of this is
+finite evidence about one special case of KRW, not progress on P vs NP.
 
 ## 1. Objectives
 
@@ -179,6 +182,16 @@ k or m = 4).
 | XOR₂∘EXACT1₃ | `open_case_xor_exact1.py 3600` | timeout after 3608 s; then settled by `open_defect_cases.py` (D = 6, 105 min) |
 | Last 5 KRW cases | `open_defect_cases.py` (lex_sb, 7200 s each) | **done**: all D = 6, δ = 0 (38–115 min each) |
 | Brute force n=4 B₂ ≤ 7 | `brute_circuits 4 7 B2` | **done** (7341 s): full agreement |
+| *Session 2* | | |
+| k = 5 slack census + H1 | `slack5_census.cpp`, `h1_census5.py` | **done**: 363 classes, 726/726 UNSAT, all certificates verified |
+| k = 6 slack census + H1 + hypotheses | `slack_census64.cpp`, `h1_census.py`, `certify_census_hyp.py` | **done**: 716 classes, 1,432/1,432 UNSAT, 716/716 hypotheses certified |
+| k = 8 read-once batch | `h1_readonce8.py` | **done**: 133 classes, both forms UNSAT (Lemma T′ + DRUP) |
+| Lemma S certificates for k = 8 | `certify_readonce8_lemmaS.py` | **running** (266 instances; all verified so far) |
+| k = 7 slack census | `slack_census_patterns.cpp 7` | **done**: 452 classes (validated by reproducing k = 5, 6) |
+| k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **running** (904 instances; all UNSAT with verified certificates so far) |
+| k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7` | queued after the H1 check |
+| `cat₁₁` Lemma S | `h1_survival.py cat11_AND` | timed out (2.3 h); open |
+| `cat₁₅` `L_{≤5} ≤ 16`? | `cat_ld_point.py` | timed out (3 h); open |
 
 ## 10. Known limitations
 
@@ -190,12 +203,19 @@ k or m = 4).
 
 ## 11. Next recommended actions
 
-1. Generalise Lemma T beyond the tight case, or search for an H1
-   counterexample among non-tight functions on 5–6 variables.
-2. Read arXiv:2611.36230 and KRW 1995 (needs arxiv access or another source).
-3. Study doubly redundant formulas (Proposition C) for structured families.
-4. Start A3 (formula size of compositions).
-5. Re-run the n=4 U₂ table with symmetry breaking.
+1. Finish `D(g) ≤ 4`: the k = 7 H1 check, its hypothesis certificates, and
+   the k = 8 Lemma S certificates (all running or queued; §9).
+2. A human proof of H1 for the strictly slack case. Lemma S settles every
+   computed instance, but only by SAT. Look for further valid constraints
+   (e.g. per-root-child survival bounds) that make `cat₁₁` and `D = 5` slack
+   functions tractable.
+3. `D₀ = 5` is out of reach by enumeration (up to 16 essential variables).
+   Structured families (caterpillars `cat₁₁–cat₁₅`, other AND-OR trees) are
+   the realistic next targets.
+4. Read arXiv:2611.36230, KRW 1995 and the AND-OR path literature (needs
+   network access or another source).
+5. Lean formalisation of Lemmas 1′, R, S once installation is permitted.
+6. Start A3 (formula size of compositions).
 
 ## 12. Session-specific blockers
 

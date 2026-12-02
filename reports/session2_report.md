@@ -36,7 +36,9 @@
 | k = 7 slack census: 452 classes (pattern enumeration); **H1 for all of them, both forms (904 instances)** | Census tool reproduces k = 5, 6 and was independently re-derived by an adversarial reviewer; Lemma S + verified DRUP for all 904; hypotheses certified 452/452 | **Done** |
 | **H1 for every Boolean function g with D(g) ≤ 4, any number of variables, both forms** | Finiteness observation + Lemma 1′ + the k ≤ 4, 5, 6, 7, 8 rows; every refutation and hypothesis DRUP-verified; independent of Lemma T/T′ | **Level 2** (machine-checked modulo written Lemmas 1′, S; AI review only; not formalised) |
 | H1′ (two different functions of equal depth) for every pair on ≤ 4 variables | 2,432 instances, Lemma S + verified DRUP; D ≤ 3 by hand | Done (stress test) |
-| Lemma S+ (root refinement) | Proof + self-test; helps for `cat₇` (AND root impossible), not for `cat₁₁` | Reviewed by no one yet |
+| **Lemma K**: H1 for every `g` with ≥ `2^{D(g)−1}` essential variables (all depths) | Short written proof (Lemma 1′ + read-once Kraft argument); gives the k = 8 case of `D ≤ 4` by hand; consistent with all 133 computed classes | Under AI review |
+| Lemma S+ (root refinement) | Proof + self-test; helps for `cat₇` (AND root impossible), not for `cat₁₁` | Not yet reviewed |
+| Lemma S positive control | 12/12 SAT at depth D+1 with verified formulas | Done (closes review item m7) |
 | Partial-function H1 (promise problems) | Exhaustive m ≤ 3, 500 random m = 4: holds; but the naive induction via partial functions does not close (A2b Attempt 5) | Data + negative observation |
 | H1 for the 133 read-once 8-variable classes with `D = 4` (both forms) | Lemma T′ + DRUP (all verified), and independently Lemma S + DRUP (266/266 verified) | **Done**; independent of Lemma T′ |
 | Finiteness: "H1 for all `g` with `D(g) ≤ D₀`" is a finite check over `≤ 2^{D₀−1}` essential variables | One-paragraph argument (A2b) | Observation |

@@ -7,6 +7,10 @@ as statements over all `g`; per NPN representative both forms must be checked.)
 
 **Level:** conjecture with partial proof (Level 1). H1 is the exact
 (zero-slack) form of the KRW conjecture for the outer function `f = AND₂`.
+Verified intermediate results (Level 2): H1 for every `g` on ≤ 4 variables
+(session 1), and **H1 for every `g` with `D(g) ≤ 4`, any number of
+variables** (session 2; machine-checked modulo the written Lemmas 1′ and S;
+see "Result (session 2)" in §3).
 
 ## 1. What is proved
 
@@ -521,8 +525,67 @@ The SAT-free family is exactly the `cat_{2^k}` with `D(cat_{2^k}) = k + 1`.
 Since `D(cat_r) = log₂ r + log₂ log₂ r + O(1)` (AND-OR path literature, E5/E6
 in the literature DB; not verified by us), this family is finite.
 
+**Result (session 2): H1 holds, in both forms, for every Boolean function
+`g` with `D(g) ≤ 4`, with any number of variables.** That is,
+`D(g ∧ g') = D(g ∨ g') = D(g) + 1` whenever `D(g) ≤ 4`, where `g'` is a copy
+of `g` on disjoint variables.
+
+*Proof outline.*
+1. *Reduction.* H1 is invariant under NPN transformations of `g` (output
+   negation swaps the two forms) and under adding or removing inessential
+   variables. So it suffices to treat one representative per NPN class,
+   on its essential variables, in both forms.
+2. *Lemma 1′ and finiteness.* If `L_{≤D}(g) > 2^{D−1}`, Lemma 1′ gives H1.
+   Otherwise `g` has at most `2^{D−1}` essential variables (Observation
+   below).
+   * `D ≤ 2`: no such `g` exists.
+   * `D = 3`: such `g` has ≤ 4 variables.
+   * `D = 4`: such `g` has `k ≤ 8` essential variables and `L_{≤4}(g) ≤ 8`.
+3. *The finite cases, each class in both forms:*
+
+| `k` (essential variables) | Classes | Evidence |
+|---|---|---|
+| ≤ 4 (and all `D = 3` cases) | m ≤ 4 results | Lemma 1 (187 classes); 64 plain-encoding DRUP certificates (session 1); Lemma S + DRUP for the four `D = 5` instances. Not needed for `D ≤ 4` itself, but part of "all `g` on ≤ 4 variables" |
+| 5 | 363 | exhaustive closure census (`slack5_census.cpp`); 726 Lemma S refutations, all DRUP-verified, with certified hypotheses (`results/h1_census5_final.json`) |
+| 6 | 716 | exhaustive 64-bit census (`slack_census64.cpp`); 1,432 refutations, all verified (`h1_census6_final.json`); hypotheses certified 716/716 (`hyp_census6_final.json`) |
+| 7 | 452 | pattern-enumeration census (`slack_census_patterns.cpp`; reproduces k = 5, 6; independently re-derived by the adversarial review); **904 refutations, all verified** (`h1_census7_final.json`; mean 84 s, maximum 25 min); hypotheses certified 452/452 (`hyp_census7_final.json`) |
+| 8 | 133 | read-once functions of read-once depth 4 (alternating-tree enumeration; count 133 of 261 independently reproduced); 266 Lemma S refutations, all verified (`h1_readonce8_lemmaS_final.json`); `D(g) ≥ 4` certified; `ℓ = 8` trivial. Also refuted via Lemma T′ |
+
+*Merging and checking.* All shard outputs of the census runs are merged and
+re-checked by `verify_census_results.py`. It confirms, for every class:
+* both forms are present;
+* the parameters match;
+* the verdict is UNSAT;
+* the certificate is verified;
+* the hypothesis certificates are present.
+
+The result is 0 problems for k = 6 and k = 7.
+
+*What it rests on:*
+* the elementary Lemmas 1, 1′ and S. The proofs are written in this file;
+  Lemma S was reviewed by an independent AI agent;
+* the finiteness observation;
+* the census enumerators, which were cross-checked against each other, and
+  for k = 7 independently re-derived by a reviewer with unrelated code;
+* the CNF generators, exactness-tested against simulators;
+* the DRUP checker (`tools/drup_check`, reviewed).
+
+It does **not** use Lemma T or T′.
+
+*What it is not:*
+* It is a finite, machine-checked verification modulo short written
+  lemmas. It has not been formalised in a proof assistant and has not been
+  reviewed by a human expert.
+* It does not concern `D(g) ≥ 5`. There the same reduction leaves functions
+  with up to 16 essential variables, which is out of reach.
+* It is a statement about one special case of the KRW conjecture (outer
+  function AND/OR). It says nothing about P vs NP.
+* **Novelty unknown:** no reference was found that states it (two web
+  searches; arXiv not accessible).
+
 **Theorem-level summary (session 2): H1 holds, in both forms, for every
 Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
+*(Superseded by the result above; kept for the record.)*
 
 *Extended later in session 2:* the k = 6 census and the k = 8 read-once batch
 (below) extend this to every `g` with `D(g) ≤ 4` whose number of essential
@@ -607,7 +670,9 @@ depth-4 formulas with `≤ 8` leaves:
     * The excluded classes number exactly 64, and each has a depth-3
       formula.
     * See `agents/review_k7_census.md`.
-  * **H1 check running** (904 instances).
+  * **H1 check done:** all 904 instances are UNSAT with verified
+    certificates (`results/h1_census7_final.json`), and the hypotheses are
+    certified 452/452 (`results/hyp_census7_final.json`).
 * `k = 8`: **done** (`h1_readonce8.py`, `results/h1_readonce8_final.json`).
   There are 261 alternating trees with 8 leaves (the series-parallel count),
   and 133 of them have read-once depth exactly 4. For every one of the

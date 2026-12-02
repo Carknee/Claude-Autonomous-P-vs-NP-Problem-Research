@@ -21,11 +21,21 @@ all 116 compositions with k, m ≤ 3 tested (solver results, not certified).
 caterpillars/AND-OR paths) and Lemma S (survival constraints, valid for every
 `g`), all reviewed by an independent AI agent (no serious findings). New
 consequences: H1 for the caterpillars `cat₇`, `cat₈`, `cat₁₆` (the latter two
-SAT-free); H1 for every `g` on ≤ 5 variables with `D(g) ≤ 4`; and, through
-a finiteness observation (only `≤ 8` essential variables matter at depth 4),
-H1 for every `g` with `D(g) ≤ 4` except those with exactly 7 essential
-variables, whose 452-class census is being checked (see §9). All of this is
-finite evidence about one special case of KRW, not progress on P vs NP.
+SAT-free). The headline result: through a finiteness observation (only
+`≤ 8` essential variables matter at depth 4) and exhaustive censuses for
+k = 5, 6, 7, 8 essential variables, **H1 holds for every Boolean function
+`g` with `D(g) ≤ 4`, with any number of variables, in both forms.** Every
+refutation and every hypothesis is DRUP-verified; the result is independent
+of Lemma T/T′; it is Level 2 (machine-checked modulo the short written
+Lemmas 1′ and S; not formalised; no human expert review).
+Stress tests:
+* H1′ holds for every pair of equal-depth functions on ≤ 4 variables, so
+  within that range H1 does not depend on the two copies being equal.
+* Partial-function H1 holds for all m ≤ 3 and on 500 random m = 4 cases.
+
+The naive induction through partial functions does not close (A2b,
+Attempt 5). This is finite evidence about one special case of KRW, not
+progress on P vs NP.
 
 ## 1. Objectives
 
@@ -77,7 +87,12 @@ k or m = 4).
 | 5-variable slack census (D = 4) | `tools/slack5_census.cpp`, `results/slack5_census.txt` | Exhaustive: 363 NPN classes (320 depth-tight, 43 strictly slack); cross-checked at n = 4 against the closure data |
 | **H1 for every g on ≤ 5 variables with D(g) ≤ 4 (both forms)** | `h1_census5.py`, `results/h1_census5_final.json`, A2b | All 726 census instances UNSAT under Lemma S; 3 verified DRUP certificates each; with Lemma 1′ and the session-1 m ≤ 4 certificates this covers every such g. Independent of Lemma T |
 | k = 6 slack census | `tools/slack_census64.cpp`, `results/slack6_census.txt` | 716 NPN classes (656 / 54 / 6 with L_{≤4} = 8 / 7 / 6) |
-| **H1 for every g with D(g) ≤ 4 and ≠ 7 essential variables (incl. every g on ≤ 6 variables)** | `h1_census6_final.json`, `h1_readonce8_final.json`, A2b | k = 6: 1,432/1,432 UNSAT (survival certificates verified; hypotheses solver-checked). k = 8: 133/133 classes UNSAT (Lemma T′ + DRUP; Lemma S cross-check) |
+| H1 for every g with D(g) ≤ 4 and ≠ 7 essential variables (intermediate; superseded below) | `h1_census6_final.json`, `h1_readonce8_final.json`, A2b | k = 6: 1,432/1,432 UNSAT (survival certificates verified). k = 8: 133/133 classes UNSAT (Lemma T′ + DRUP) |
+| k = 7 slack census | `tools/slack_census_patterns.cpp`, `results/slack7_census.txt` | 452 NPN classes (407 / 45 with L_{≤4} = 8 / 7); tool reproduces k = 5, 6 exactly; independently re-derived by the adversarial review (`agents/review_k7_census.md`) |
+| **H1 for every g with D(g) ≤ 4 (any number of variables, both forms)** | `h1_census7_final.json`, `hyp_census7_final.json`, `h1_readonce8_lemmaS_final.json`, A2b "Result (session 2)" | k = 7: 904/904 UNSAT with verified certificates, hypotheses certified 452/452; k = 6 hypotheses certified 716/716; k = 8 Lemma S certificates 266/266. Merged outputs re-checked by `verify_census_results.py` (0 problems). Independent of Lemma T/T′ |
+| H1′ for every pair of equal-depth functions on ≤ 4 variables | `h1_pairs.py`, `results/h1_pairs_*_final.json` | 1,800 + 624 (D = 4) + 8 (D = 5) instances, all UNSAT with verified certificates; hypotheses certified; D ≤ 3 by hand |
+| Lemma S+ (root refinement) | `h1_survival_plus.py`, A2b | Proof; encoding self-test (400 trees); `cat₇`: AND root impossible (certified); no help for `cat₁₁` (`ℓ_∧ = ℓ_∨ = 14`) |
+| Partial-function H1 | `partial_h1.py`, `results/partial_h1_*.json` | Holds for all 10 + 224 NP classes (m = 2, 3) and 500 random m = 4 cases, both promise variants |
 | DRUP checker v2 (deletions applied) | `tools/drup_check/`, `test_tools.py` | Sound by subset argument; ≈ 3× faster; new deletion tests + old attack tests pass |
 
 ## 5. Active investigations
@@ -201,7 +216,10 @@ k or m = 4).
 | k = 8 read-once batch | `h1_readonce8.py` | **done**: 133 classes, both forms UNSAT (Lemma T′ + DRUP) |
 | Lemma S certificates for k = 8 | `certify_readonce8_lemmaS.py` | **done**: 266/266 verified |
 | k = 7 slack census | `slack_census_patterns.cpp 7` | **done**: 452 classes (validated by reproducing k = 5, 6) |
-| k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **running** (904 instances; all UNSAT with verified certificates so far) |
+| k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **done**: 904/904 UNSAT, all certificates verified (`h1_census7_final.json`) |
+| Lemma S positive control (depth D+1, no (c)) | `h1_survival.py control` | running |
+| `cat₁₁` OR form, Lemma S | `survival_only.py cat11_OR --timeout=14400` | running |
+| H1′ random pairs, k = 5 census | `h1_pairs.py sample results/pairs_k5_classes.txt 4 150 1 0 1` | running (600 instances) |
 | k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7 {0..3} 4` | **done**: 452/452 classes, both certificates verified (`results/hyp_census7_final.json`) |
 | H1′ pairs (all equal-depth pairs, ≤ 4 variables) | `h1_pairs.py run/cross` | **done**: 1,800 + 624 (depth 4) + 8 (depth 5), all UNSAT, all certified |
 | `cat₁₁` Lemma S | `h1_survival.py cat11_AND` | timed out (2.3 h); open |
@@ -217,8 +235,10 @@ k or m = 4).
 
 ## 11. Next recommended actions
 
-1. Finish `D(g) ≤ 4`: the k = 7 H1 check, its hypothesis certificates, and
-   the k = 8 Lemma S certificates (all running or queued; §9).
+1. ~~Finish `D(g) ≤ 4`~~ **done** (H1 for every `g` with `D(g) ≤ 4`).
+   Next: an independent review of the whole `D ≤ 4` chain (finiteness
+   observation, case split, and the three census tools), and a Lean
+   formalisation of Lemmas 1′ and S once Lean is permitted.
 2. A human proof of H1 for the strictly slack case. Lemma S settles every
    computed instance, but only by SAT. Look for further valid constraints
    (e.g. per-root-child survival bounds) that make `cat₁₁` and `D = 5` slack
@@ -249,6 +269,8 @@ H1 (finite, m ≤ 4, both forms, all g): holds in every case — **Level 2**
 machine-checked independently of Lemma T: the 4 D = 5 instances now have
 Lemma S + DRUP certificates. Lemma S is a short written proof that was
 AI-reviewed; it has not been machine-formalised.
-**Session 2:** H1 for every `g` with `D(g) ≤ 4` and ≠ 7 essential variables
-(incl. all `g` on ≤ 6 variables) — **Level 2**, under the same caveats, and
-independent of Lemma T/T′ (the k = 8 Lemma S certificates are complete).
+**Session 2:** **H1 for every `g` with `D(g) ≤ 4` (any number of variables,
+both forms) — Level 2**, under the same caveats (machine-checked modulo the
+written Lemmas 1′ and S; not formalised; AI review only), independent of
+Lemma T/T′. Not Level 3+: it is a finite special case of KRW, not a
+resolution of anything.

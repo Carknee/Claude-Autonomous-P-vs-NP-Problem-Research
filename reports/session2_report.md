@@ -1,4 +1,4 @@
-# Session 2 report (2026-12-01)
+# Session 2 report (2026-12-01/02)
 
 ## Bottom line
 
@@ -32,7 +32,12 @@
 | Census of 5-variable functions with `D = 4` and slack | Exhaustive C++ enumeration (12 s), cross-checked at n = 4 | 363 NPN classes (320 depth-tight, 43 strictly slack) |
 | **H1 for every g on ≤ 5 variables with D(g) ≤ 4**: all 363 census classes, both forms (726 instances) | Lemma S + DRUP (3 verified certificates per instance) + Lemma 1′ + session-1 certificates | **Done**; independent of Lemma T |
 | k = 6 slack census: 716 classes; **H1 for all of them, both forms (1,432 instances)** | Exhaustive census; Lemma S + verified DRUP for every survival refutation; hypotheses from the census + solver assertions (not certified) | **Done** |
-| **Consequence: H1 for every g with D(g) ≤ 4 except possibly g with exactly 7 essential variables** (covers all g on ≤ 6 variables) | The rows above + Lemma 1′ + finiteness observation | Finite, machine-checked modulo the written lemmas |
+| Consequence (intermediate): H1 for every g with D(g) ≤ 4 except possibly g with exactly 7 essential variables | The rows above + Lemma 1′ + finiteness observation | Superseded by the next row |
+| k = 7 slack census: 452 classes (pattern enumeration); **H1 for all of them, both forms (904 instances)** | Census tool reproduces k = 5, 6 and was independently re-derived by an adversarial reviewer; Lemma S + verified DRUP for all 904; hypotheses certified 452/452 | **Done** |
+| **H1 for every Boolean function g with D(g) ≤ 4, any number of variables, both forms** | Finiteness observation + Lemma 1′ + the k ≤ 4, 5, 6, 7, 8 rows; every refutation and hypothesis DRUP-verified; independent of Lemma T/T′ | **Level 2** (machine-checked modulo written Lemmas 1′, S; AI review only; not formalised) |
+| H1′ (two different functions of equal depth) for every pair on ≤ 4 variables | 2,432 instances, Lemma S + verified DRUP; D ≤ 3 by hand | Done (stress test) |
+| Lemma S+ (root refinement) | Proof + self-test; helps for `cat₇` (AND root impossible), not for `cat₁₁` | Reviewed by no one yet |
+| Partial-function H1 (promise problems) | Exhaustive m ≤ 3, 500 random m = 4: holds; but the naive induction via partial functions does not close (A2b Attempt 5) | Data + negative observation |
 | H1 for the 133 read-once 8-variable classes with `D = 4` (both forms) | Lemma T′ + DRUP (all verified), and independently Lemma S + DRUP (266/266 verified) | **Done**; independent of Lemma T′ |
 | Finiteness: "H1 for all `g` with `D(g) ≤ D₀`" is a finite check over `≤ 2^{D₀−1}` essential variables | One-paragraph argument (A2b) | Observation |
 | DRUP checker v2 (applies deletions) | Subset-soundness argument; new tests; focused AI review requested | Tool |
@@ -64,9 +69,8 @@
 
 ## Recommended next steps
 
-1. Finish the D ≤ 4 programme with the `k = 6, 7` essential-variable cases
-   (needs NPN reduction on 6–7 variables). That would give "H1 for every
-   Boolean function with `D(g) ≤ 4`".
+1. ~~Finish the D ≤ 4 programme~~ **done.** Next: independent review of the
+   whole D ≤ 4 chain; Lean formalisation of Lemmas 1′ and S when permitted.
 2. Extend Lemma S with further valid constraints for the strictly slack case
    (e.g. per-root-child survival bounds), or find a human proof for the 43 +
    6 strictly slack classes.

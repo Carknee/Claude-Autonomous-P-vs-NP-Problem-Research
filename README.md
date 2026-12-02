@@ -44,13 +44,23 @@ composition conjecture (see `approaches/A2_krw_composition.md`,
   structural lemma (**Lemma T**, written proof, independently reviewed by an
   AI agent — not machine-checked, not reviewed by a human expert) plus DRUP
   proofs.
-* **H1 for every function on ≤ 6 variables with depth ≤ 4** (session 2):
-  exhaustive censuses of the relevant classes (363 on 5 variables, 716 on 6),
-  each refuted in both forms using an elementary lemma (Lemma S) with checked
-  DRUP proofs; also all 133 read-once classes on 8 variables. For depth ≤ 4,
-  only functions with exactly 7 essential variables remain unchecked.
-  Also H1 for the 16- and 32-variable "caterpillar" instances `cat₈`, `cat₁₆`
-  by short hand proofs (no SAT solver).
+* **H1 for every Boolean function of depth ≤ 4, with any number of
+  variables** (session 2).
+  * *Reduction.* A one-paragraph argument reduces this to functions with at
+    most 8 essential variables. Exhaustive censuses then list the relevant
+    classes: 363 on 5 variables, 716 on 6, 452 on 7 and 133 read-once on 8.
+  * *Evidence.* Every class is refuted in both forms using an elementary
+    lemma (Lemma S), with DRUP proofs checked by our own checker. The
+    hypotheses of every class are certified as well.
+  * *Status.* It is a finite, machine-checked result modulo short written
+    lemmas. It is not formalised in a proof assistant, has not been reviewed
+    by a human expert, and its novelty is unknown.
+  * *Also:* H1 for the 16- and 32-variable "caterpillar" instances `cat₈` and
+    `cat₁₆`, by short hand proofs (no SAT solver).
+* **Stress tests of H1** (session 2). The two-function version
+  (`D(f ∧ g) = D + 1` for `f ≠ g` of equal depth) holds for every pair of
+  functions on ≤ 4 variables. H1 for partial functions holds for all cases
+  on ≤ 3 variables and on 500 random 4-variable cases.
 * **Negative result:** leaf-counting arguments provably cannot explain any of
   the 34 non-trivial cases above.
 * **KRW defect data (SAT-solver results, not individually certified):** all

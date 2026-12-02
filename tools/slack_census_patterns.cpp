@@ -27,7 +27,9 @@
 // truth tables (bit t = f(x) with x_i = (t >> i) & 1, as boolfn.py).  The
 // canonical form is the lexicographically least (hi, lo) over the orbit.
 //
-// Output (stdout): one line per class: "<canonical tt hex, 2^K/4 digits> <L> <orbit size>".
+// Output (stdout): one line per class, sorted by canonical truth table:
+// "<canonical tt hex, 2^K/4 digits> <L> <orbit size>".  (The closure tools
+// write another line order; compare census files after sorting.)
 // Usage: slack_census_patterns K        (validated: K = 5, 6 reproduce the
 //        closure-based censuses slack5_census.cpp / slack_census64.cpp)
 #include <algorithm>
@@ -90,12 +92,9 @@ static bool essential(const TT& t, int i) { return !(flip(t, i) == t); }
 
 // ---------------- pattern enumeration ----------------
 struct Node { int l, r; };   // internal: children indices; leaf: l = -1, r = leaf slot
-static vector<vector<Node>> shapes;   // each shape: node list, root = 0; leaves numbered left to right
+// ordered binary trees with L leaves and depth <= d, as node lists (root = node 0;
+// leaves numbered left to right)
 static void gen_shapes(int L, int d, function<void(vector<Node>&)> emit) {
-    // build ordered binary trees with L leaves and depth <= d, as node lists
-    function<void(int, int, vector<Node>&, int, function<void()>)> build;
-    // simpler recursive construction returning lists of trees as nested vectors
-    (void)build;
     struct T { vector<Node> nodes; };
     function<vector<T>(int, int)> rec = [&](int L, int d) -> vector<T> {
         vector<T> out;

@@ -1,8 +1,15 @@
 """
 H1 for every NPN class in a slack census file (generic version of
-h1_census5.py).  Census files come from tools/slack5_census.cpp (n = 5) or
-tools/slack_census64.cpp (n <= 6): one line per NPN class of full-support
-n-input functions with D = 4 and L_{<=4} <= 8: "<tt hex> <L_{<=4}> <orbit>".
+h1_census5.py).  Census files come from tools/slack5_census.cpp (n = 5),
+tools/slack_census64.cpp (n <= 6) or tools/slack_census_patterns.cpp (n <= 7;
+used for n = 7): one line per NPN class of full-support n-input functions
+with D = 4 and L_{<=4} <= 8: "<tt hex> <L_{<=4}> <orbit>".
+
+Note on labels: with --no-hyp-cert, each record says "hypothesis_certificates":
+"certified separately", and "all_certificates_verified" covers ONLY the
+survival certificate.  The hypotheses are then certified by
+certify_census_hyp.py (results/hyp_<census>_final.json); until that file
+exists they rest on the census and the solver assertions in do_case.
 
 For each class and form: Lemma S with ell = L_{<=4}(g) (exact, from the
 exhaustive census), survival-constrained depth-4 CNF for G, DRUP-certified

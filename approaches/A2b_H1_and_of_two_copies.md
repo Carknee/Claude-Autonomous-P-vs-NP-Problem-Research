@@ -549,8 +549,23 @@ depth-4 formulas with `≤ 8` leaves:
     `results/hyp_census6_final.json`), so k = 6 now has the same evidence
     level as k = 5.
 * `k = 7`: formulas with one repeated read (8 leaves), or read-once with
-  7 leaves. Not done: exact NPN reduction on 7 variables is much more
-  expensive.
+  7 leaves. A closure over all 7-input functions is too large, so the census
+  enumerates formula patterns instead (`tools/slack_census_patterns.cpp`).
+  The patterns are shape × gates × restricted growth string × polarities,
+  reduced to NPN classes by orbit enumeration.
+  * The tool reproduces the k = 5 and k = 6 censuses exactly (as sorted
+    files).
+  * It finds **452 classes**: 45 with `L_{≤4} = 7` (all read-once of depth 4)
+    and 407 with `L_{≤4} = 8`. Class list: `results/slack7_census.txt`.
+  * An independent adversarial review re-derived the census exhaustively
+    with its own code, which shares nothing with the tool (interval DP, an
+    exhaustive `A op B` depth-3 test, stabiliser orbit sizes).
+    * Every class is present, and every `L` value and orbit size is correct.
+    * No class has `D ≤ 3`.
+    * The excluded classes number exactly 64, and each has a depth-3
+      formula.
+    * See `agents/review_k7_census.md`.
+  * **H1 check running** (904 instances).
 * `k = 8`: **done** (`h1_readonce8.py`, `results/h1_readonce8_final.json`).
   There are 261 alternating trees with 8 leaves (the series-parallel count),
   and 133 of them have read-once depth exactly 4. For every one of the

@@ -1,0 +1,2662 @@
+[
+ {
+  "key": "('L', 'L', 'L', 'L', 'L', ('L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 80,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (123837 lemmas checked, 136565 of 136565 deletions applied)"
+  },
+  "seconds": 31.7
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', 'L', ('L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 522,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (680596 lemmas checked, 800711 of 800711 deletions applied)"
+  },
+  "seconds": 53.2
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', 'L', ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 84,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (176451 lemmas checked, 197323 of 197323 deletions applied)"
+  },
+  "seconds": 62.1
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', 'L', ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 526,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (921595 lemmas checked, 1181954 of 1181954 deletions applied)"
+  },
+  "seconds": 97.2
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 86,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (256650 lemmas checked, 271899 of 271899 deletions applied)"
+  },
+  "seconds": 70.5
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 518,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1212580 lemmas checked, 1211166 of 1211166 deletions applied)"
+  },
+  "seconds": 177.1
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 66,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (123583 lemmas checked, 121102 of 121102 deletions applied)"
+  },
+  "seconds": 21.0
+ },
+ {
+  "key": "('L', 'L', 'L', 'L', ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 513,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (809319 lemmas checked, 937503 of 937503 deletions applied)"
+  },
+  "seconds": 72.0
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L'), ('L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 77,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (192971 lemmas checked, 215629 of 215629 deletions applied)"
+  },
+  "seconds": 22.8
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L'), ('L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 493,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (731183 lemmas checked, 785416 of 785416 deletions applied)"
+  },
+  "seconds": 66.3
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L'), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 78,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (211808 lemmas checked, 238497 of 238497 deletions applied)"
+  },
+  "seconds": 42.5
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L'), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 505,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (778985 lemmas checked, 1035672 of 1035672 deletions applied)"
+  },
+  "seconds": 62.5
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 91,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (245272 lemmas checked, 255726 of 255726 deletions applied)"
+  },
+  "seconds": 17.1
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 477,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (854597 lemmas checked, 942502 of 942502 deletions applied)"
+  },
+  "seconds": 150.5
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 86,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (331155 lemmas checked, 387639 of 387639 deletions applied)"
+  },
+  "seconds": 21.3
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 478,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (856879 lemmas checked, 947136 of 947136 deletions applied)"
+  },
+  "seconds": 121.3
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 90,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (281764 lemmas checked, 302529 of 302529 deletions applied)"
+  },
+  "seconds": 35.7
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 486,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (864139 lemmas checked, 1079405 of 1079405 deletions applied)"
+  },
+  "seconds": 99.7
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 87,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (221696 lemmas checked, 226432 of 226432 deletions applied)"
+  },
+  "seconds": 19.1
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', 'L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 482,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (926238 lemmas checked, 1162368 of 1162368 deletions applied)"
+  },
+  "seconds": 136.0
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 86,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (194781 lemmas checked, 195860 of 195860 deletions applied)"
+  },
+  "seconds": 31.6
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 489,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (831257 lemmas checked, 1070133 of 1070133 deletions applied)"
+  },
+  "seconds": 74.2
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 89,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (229096 lemmas checked, 245801 of 245801 deletions applied)"
+  },
+  "seconds": 62.2
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 502,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (992185 lemmas checked, 1129976 of 1129976 deletions applied)"
+  },
+  "seconds": 118.2
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 80,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (254536 lemmas checked, 275017 of 275017 deletions applied)"
+  },
+  "seconds": 34.7
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 497,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (985941 lemmas checked, 1093071 of 1093071 deletions applied)"
+  },
+  "seconds": 122.7
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 84,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (310012 lemmas checked, 326004 of 326004 deletions applied)"
+  },
+  "seconds": 28.9
+ },
+ {
+  "key": "('L', 'L', 'L', ('L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 485,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (868968 lemmas checked, 1106375 of 1106375 deletions applied)"
+  },
+  "seconds": 99.9
+ },
+ {
+  "key": "('L', 'L', 'L', (('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 79,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (164258 lemmas checked, 181626 of 181626 deletions applied)"
+  },
+  "seconds": 45.5
+ },
+ {
+  "key": "('L', 'L', 'L', (('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 514,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (930569 lemmas checked, 1123446 of 1123446 deletions applied)"
+  },
+  "seconds": 102.4
+ },
+ {
+  "key": "('L', 'L', 'L', (('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 75,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (210177 lemmas checked, 205714 of 205714 deletions applied)"
+  },
+  "seconds": 32.0
+ },
+ {
+  "key": "('L', 'L', 'L', (('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 501,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (860178 lemmas checked, 994933 of 994933 deletions applied)"
+  },
+  "seconds": 103.0
+ },
+ {
+  "key": "('L', 'L', ('L', 'L'), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 91,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (324312 lemmas checked, 347933 of 347933 deletions applied)"
+  },
+  "seconds": 39.4
+ },
+ {
+  "key": "('L', 'L', ('L', 'L'), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 482,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (762589 lemmas checked, 961174 of 961174 deletions applied)"
+  },
+  "seconds": 74.3
+ },
+ {
+  "key": "('L', 'L', ('L', 'L'), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 105,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (396043 lemmas checked, 427856 of 427856 deletions applied)"
+  },
+  "seconds": 50.4
+ },
+ {
+  "key": "('L', 'L', ('L', 'L'), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 471,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (938341 lemmas checked, 1095333 of 1095333 deletions applied)"
+  },
+  "seconds": 125.2
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L'), ('L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 124,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (717763 lemmas checked, 728838 of 728838 deletions applied)"
+  },
+  "seconds": 53.7
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L'), ('L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 437,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (682217 lemmas checked, 797959 of 797959 deletions applied)"
+  },
+  "seconds": 74.1
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L'), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 97,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (490676 lemmas checked, 511556 of 511556 deletions applied)"
+  },
+  "seconds": 33.6
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L'), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 465,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (962592 lemmas checked, 1076719 of 1076719 deletions applied)"
+  },
+  "seconds": 135.5
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 153,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (703666 lemmas checked, 734894 of 734894 deletions applied)"
+  },
+  "seconds": 70.4
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 427,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (765043 lemmas checked, 869966 of 869966 deletions applied)"
+  },
+  "seconds": 287.0
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 147,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (844310 lemmas checked, 864044 of 864044 deletions applied)"
+  },
+  "seconds": 72.9
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 421,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (910414 lemmas checked, 1000415 of 1000415 deletions applied)"
+  },
+  "seconds": 212.2
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 140,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (857316 lemmas checked, 869700 of 869700 deletions applied)"
+  },
+  "seconds": 72.3
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 425,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (879918 lemmas checked, 652520 of 652520 deletions applied)"
+  },
+  "seconds": 165.7
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 143,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (720144 lemmas checked, 751981 of 751981 deletions applied)"
+  },
+  "seconds": 58.1
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', 'L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 420,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (901170 lemmas checked, 985496 of 985496 deletions applied)"
+  },
+  "seconds": 141.1
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 136,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (859475 lemmas checked, 876688 of 876688 deletions applied)"
+  },
+  "seconds": 71.5
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 429,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (951829 lemmas checked, 1325270 of 1325270 deletions applied)"
+  },
+  "seconds": 182.9
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 129,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (767402 lemmas checked, 782120 of 782120 deletions applied)"
+  },
+  "seconds": 79.7
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 439,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (993893 lemmas checked, 956249 of 956249 deletions applied)"
+  },
+  "seconds": 117.7
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 127,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (791326 lemmas checked, 802583 of 802583 deletions applied)"
+  },
+  "seconds": 63.3
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 435,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1049797 lemmas checked, 1161174 of 1161174 deletions applied)"
+  },
+  "seconds": 134.8
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 140,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (862430 lemmas checked, 876610 of 876610 deletions applied)"
+  },
+  "seconds": 81.0
+ },
+ {
+  "key": "('L', 'L', ('L', 'L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 427,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (855208 lemmas checked, 1001181 of 1001181 deletions applied)"
+  },
+  "seconds": 156.3
+ },
+ {
+  "key": "('L', 'L', ('L', ('L', 'L')), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 95,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (282498 lemmas checked, 283490 of 283490 deletions applied)"
+  },
+  "seconds": 57.7
+ },
+ {
+  "key": "('L', 'L', ('L', ('L', 'L')), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 485,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (944584 lemmas checked, 1085922 of 1085922 deletions applied)"
+  },
+  "seconds": 96.7
+ },
+ {
+  "key": "('L', 'L', ('L', ('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 116,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (617551 lemmas checked, 628900 of 628900 deletions applied)"
+  },
+  "seconds": 54.2
+ },
+ {
+  "key": "('L', 'L', ('L', ('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 450,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (924332 lemmas checked, 1090464 of 1090464 deletions applied)"
+  },
+  "seconds": 145.3
+ },
+ {
+  "key": "('L', 'L', ('L', ('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 127,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (682764 lemmas checked, 699442 of 699442 deletions applied)"
+  },
+  "seconds": 67.2
+ },
+ {
+  "key": "('L', 'L', ('L', ('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 439,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (697210 lemmas checked, 788265 of 788265 deletions applied)"
+  },
+  "seconds": 101.3
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 102,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (530269 lemmas checked, 539650 of 539650 deletions applied)"
+  },
+  "seconds": 45.2
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 462,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1027405 lemmas checked, 1118447 of 1118447 deletions applied)"
+  },
+  "seconds": 153.6
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 88,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (265641 lemmas checked, 290971 of 290971 deletions applied)"
+  },
+  "seconds": 69.5
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 498,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (876161 lemmas checked, 1048283 of 1048283 deletions applied)"
+  },
+  "seconds": 106.1
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 83,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (213082 lemmas checked, 241960 of 241960 deletions applied)"
+  },
+  "seconds": 24.4
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 485,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (900050 lemmas checked, 1062738 of 1062738 deletions applied)"
+  },
+  "seconds": 116.7
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 112,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (567070 lemmas checked, 478957 of 478957 deletions applied)"
+  },
+  "seconds": 39.5
+ },
+ {
+  "key": "('L', 'L', (('L', 'L'), (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 451,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (917906 lemmas checked, 1031244 of 1031244 deletions applied)"
+  },
+  "seconds": 164.8
+ },
+ {
+  "key": "('L', 'L', (('L', 'L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 87,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (209902 lemmas checked, 228970 of 228970 deletions applied)"
+  },
+  "seconds": 66.1
+ },
+ {
+  "key": "('L', 'L', (('L', 'L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 506,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1004017 lemmas checked, 1131183 of 1131183 deletions applied)"
+  },
+  "seconds": 175.6
+ },
+ {
+  "key": "('L', 'L', (('L', 'L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 97,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (238787 lemmas checked, 301953 of 301953 deletions applied)"
+  },
+  "seconds": 37.3
+ },
+ {
+  "key": "('L', 'L', (('L', 'L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 479,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (715055 lemmas checked, 819065 of 819065 deletions applied)"
+  },
+  "seconds": 95.3
+ },
+ {
+  "key": "('L', 'L', (('L', ('L', 'L')), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 109,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (487490 lemmas checked, 506453 of 506453 deletions applied)"
+  },
+  "seconds": 44.8
+ },
+ {
+  "key": "('L', 'L', (('L', ('L', 'L')), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 458,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (962395 lemmas checked, 1041526 of 1041526 deletions applied)"
+  },
+  "seconds": 121.8
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L'), ('L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 158,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (914193 lemmas checked, 942454 of 942454 deletions applied)"
+  },
+  "seconds": 111.7
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L'), ('L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 409,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (802462 lemmas checked, 902340 of 902340 deletions applied)"
+  },
+  "seconds": 100.6
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L'), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 121,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (893221 lemmas checked, 903912 of 903912 deletions applied)"
+  },
+  "seconds": 109.1
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L'), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 445,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (849137 lemmas checked, 1044717 of 1044717 deletions applied)"
+  },
+  "seconds": 108.1
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 211,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (982862 lemmas checked, 1026401 of 1026401 deletions applied)"
+  },
+  "seconds": 126.5
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 361,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (981912 lemmas checked, 1291331 of 1291331 deletions applied)"
+  },
+  "seconds": 232.5
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 201,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1086838 lemmas checked, 1132008 of 1132008 deletions applied)"
+  },
+  "seconds": 131.7
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 361,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (578915 lemmas checked, 874926 of 874926 deletions applied)"
+  },
+  "seconds": 42.7
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 181,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (922157 lemmas checked, 957962 of 957962 deletions applied)"
+  },
+  "seconds": 126.2
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 387,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (910374 lemmas checked, 1231609 of 1231609 deletions applied)"
+  },
+  "seconds": 166.1
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 192,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (867962 lemmas checked, 909581 of 909581 deletions applied)"
+  },
+  "seconds": 113.8
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', 'L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 375,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (871066 lemmas checked, 944750 of 944750 deletions applied)"
+  },
+  "seconds": 101.5
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 167,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (781194 lemmas checked, 816572 of 816572 deletions applied)"
+  },
+  "seconds": 98.2
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 397,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1089371 lemmas checked, 1109721 of 1109721 deletions applied)"
+  },
+  "seconds": 173.3
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 135,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1004417 lemmas checked, 1017674 of 1017674 deletions applied)"
+  },
+  "seconds": 124.0
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 435,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (635467 lemmas checked, 773488 of 773488 deletions applied)"
+  },
+  "seconds": 83.9
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 141,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (818962 lemmas checked, 844803 of 844803 deletions applied)"
+  },
+  "seconds": 76.5
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 421,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (839037 lemmas checked, 1043555 of 1043555 deletions applied)"
+  },
+  "seconds": 83.5
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 177,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (819353 lemmas checked, 847764 of 847764 deletions applied)"
+  },
+  "seconds": 84.0
+ },
+ {
+  "key": "('L', ('L', 'L'), ('L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 386,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (967857 lemmas checked, 1305763 of 1305763 deletions applied)"
+  },
+  "seconds": 123.3
+ },
+ {
+  "key": "('L', ('L', 'L'), (('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 117,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (499679 lemmas checked, 497805 of 497805 deletions applied)"
+  },
+  "seconds": 136.2
+ },
+ {
+  "key": "('L', ('L', 'L'), (('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 472,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (898571 lemmas checked, 1134957 of 1134957 deletions applied)"
+  },
+  "seconds": 127.7
+ },
+ {
+  "key": "('L', ('L', 'L'), (('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 133,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (799321 lemmas checked, 826453 of 826453 deletions applied)"
+  },
+  "seconds": 83.5
+ },
+ {
+  "key": "('L', ('L', 'L'), (('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 433,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (835737 lemmas checked, 1070248 of 1070248 deletions applied)"
+  },
+  "seconds": 73.5
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 234,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1137287 lemmas checked, 1191480 of 1191480 deletions applied)"
+  },
+  "seconds": 174.4
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 330,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (910219 lemmas checked, 1178811 of 1178811 deletions applied)"
+  },
+  "seconds": 161.3
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 206,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1113746 lemmas checked, 1155495 of 1155495 deletions applied)"
+  },
+  "seconds": 128.8
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 353,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (904876 lemmas checked, 1001410 of 1001410 deletions applied)"
+  },
+  "seconds": 95.3
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 160,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (820850 lemmas checked, 846643 of 846643 deletions applied)"
+  },
+  "seconds": 132.1
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 410,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1013726 lemmas checked, 1174942 of 1174942 deletions applied)"
+  },
+  "seconds": 205.7
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 186,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (937339 lemmas checked, 965551 of 965551 deletions applied)"
+  },
+  "seconds": 144.8
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 385,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (841677 lemmas checked, 919691 of 919691 deletions applied)"
+  },
+  "seconds": 138.4
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), (('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 129,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (803776 lemmas checked, 824991 of 824991 deletions applied)"
+  },
+  "seconds": 89.0
+ },
+ {
+  "key": "('L', ('L', 'L', 'L'), (('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 437,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (929750 lemmas checked, 1143742 of 1143742 deletions applied)"
+  },
+  "seconds": 132.5
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L'), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 177,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (996264 lemmas checked, 1021749 of 1021749 deletions applied)"
+  },
+  "seconds": 111.3
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L'), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 385,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (937520 lemmas checked, 1083152 of 1083152 deletions applied)"
+  },
+  "seconds": 110.0
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 279,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1433198 lemmas checked, 1494992 of 1494992 deletions applied)"
+  },
+  "seconds": 224.2
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 301,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1126981 lemmas checked, 1314518 of 1314518 deletions applied)"
+  },
+  "seconds": 262.8
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 275,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1115205 lemmas checked, 1003104 of 1003104 deletions applied)"
+  },
+  "seconds": 101.1
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 291,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (868667 lemmas checked, 926614 of 926614 deletions applied)"
+  },
+  "seconds": 158.4
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 266,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1121748 lemmas checked, 1167100 of 1167100 deletions applied)"
+  },
+  "seconds": 143.7
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 302,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (660387 lemmas checked, 728512 of 728512 deletions applied)"
+  },
+  "seconds": 90.3
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 270,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1156485 lemmas checked, 1204562 of 1204562 deletions applied)"
+  },
+  "seconds": 121.6
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', 'L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 299,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (673133 lemmas checked, 753583 of 753583 deletions applied)"
+  },
+  "seconds": 133.4
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 263,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1073288 lemmas checked, 984107 of 984107 deletions applied)"
+  },
+  "seconds": 107.8
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 308,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (754405 lemmas checked, 920477 of 920477 deletions applied)"
+  },
+  "seconds": 156.2
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 253,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1577081 lemmas checked, 1674239 of 1674239 deletions applied)"
+  },
+  "seconds": 205.4
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 309,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (708022 lemmas checked, 701421 of 701421 deletions applied)"
+  },
+  "seconds": 68.7
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 261,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1290695 lemmas checked, 1341127 of 1341127 deletions applied)"
+  },
+  "seconds": 213.1
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 312,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (792609 lemmas checked, 861021 of 861021 deletions applied)"
+  },
+  "seconds": 136.5
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 266,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1180012 lemmas checked, 1227796 of 1227796 deletions applied)"
+  },
+  "seconds": 144.6
+ },
+ {
+  "key": "('L', ('L', 'L', 'L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 302,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (911215 lemmas checked, 954440 of 954440 deletions applied)"
+  },
+  "seconds": 221.5
+ },
+ {
+  "key": "('L', ('L', 'L', ('L', 'L')), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 158,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (921246 lemmas checked, 956941 of 956941 deletions applied)"
+  },
+  "seconds": 114.5
+ },
+ {
+  "key": "('L', ('L', 'L', ('L', 'L')), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 406,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (940680 lemmas checked, 1125805 of 1125805 deletions applied)"
+  },
+  "seconds": 107.4
+ },
+ {
+  "key": "('L', ('L', 'L', ('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 239,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1131264 lemmas checked, 1176083 of 1176083 deletions applied)"
+  },
+  "seconds": 176.1
+ },
+ {
+  "key": "('L', ('L', 'L', ('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 322,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (676013 lemmas checked, 770365 of 770365 deletions applied)"
+  },
+  "seconds": 82.8
+ },
+ {
+  "key": "('L', ('L', 'L', ('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 253,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1163347 lemmas checked, 1215634 of 1215634 deletions applied)"
+  },
+  "seconds": 164.8
+ },
+ {
+  "key": "('L', ('L', 'L', ('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 310,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (956538 lemmas checked, 1088074 of 1088074 deletions applied)"
+  },
+  "seconds": 137.8
+ },
+ {
+  "key": "('L', ('L', ('L', 'L')), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 120,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (676025 lemmas checked, 687616 of 687616 deletions applied)"
+  },
+  "seconds": 81.5
+ },
+ {
+  "key": "('L', ('L', ('L', 'L')), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 447,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (711495 lemmas checked, 898207 of 898207 deletions applied)"
+  },
+  "seconds": 81.9
+ },
+ {
+  "key": "('L', ('L', ('L', 'L')), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 136,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (797451 lemmas checked, 813913 of 813913 deletions applied)"
+  },
+  "seconds": 72.7
+ },
+ {
+  "key": "('L', ('L', ('L', 'L')), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 427,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (862619 lemmas checked, 981908 of 981908 deletions applied)"
+  },
+  "seconds": 98.1
+ },
+ {
+  "key": "('L', ('L', ('L', 'L')), (('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 110,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (539185 lemmas checked, 572082 of 572082 deletions applied)"
+  },
+  "seconds": 98.2
+ },
+ {
+  "key": "('L', ('L', ('L', 'L')), (('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 467,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (934817 lemmas checked, 1062900 of 1062900 deletions applied)"
+  },
+  "seconds": 114.7
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 226,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1090341 lemmas checked, 1128746 of 1128746 deletions applied)"
+  },
+  "seconds": 145.5
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 334,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (888772 lemmas checked, 989386 of 989386 deletions applied)"
+  },
+  "seconds": 87.7
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 195,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (924852 lemmas checked, 996238 of 996238 deletions applied)"
+  },
+  "seconds": 118.1
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 369,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (775469 lemmas checked, 734572 of 734572 deletions applied)"
+  },
+  "seconds": 56.4
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 205,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1252681 lemmas checked, 1238980 of 1238980 deletions applied)"
+  },
+  "seconds": 168.6
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 358,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (904317 lemmas checked, 1200232 of 1200232 deletions applied)"
+  },
+  "seconds": 128.6
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 242,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1239040 lemmas checked, 1104018 of 1104018 deletions applied)"
+  },
+  "seconds": 172.1
+ },
+ {
+  "key": "('L', ('L', ('L', 'L'), (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 322,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (824729 lemmas checked, 916741 of 916741 deletions applied)"
+  },
+  "seconds": 82.1
+ },
+ {
+  "key": "('L', (('L', 'L'), ('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 154,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1085806 lemmas checked, 901290 of 901290 deletions applied)"
+  },
+  "seconds": 104.7
+ },
+ {
+  "key": "('L', (('L', 'L'), ('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 405,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1130770 lemmas checked, 1220830 of 1220830 deletions applied)"
+  },
+  "seconds": 176.9
+ },
+ {
+  "key": "('L', (('L', 'L'), ('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 190,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1088316 lemmas checked, 1122025 of 1122025 deletions applied)"
+  },
+  "seconds": 127.8
+ },
+ {
+  "key": "('L', (('L', 'L'), ('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 369,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (767063 lemmas checked, 923205 of 923205 deletions applied)"
+  },
+  "seconds": 75.7
+ },
+ {
+  "key": "('L', (('L', 'L', 'L'), ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 96,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (368074 lemmas checked, 368095 of 368095 deletions applied)"
+  },
+  "seconds": 91.5
+ },
+ {
+  "key": "('L', (('L', 'L', 'L'), ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 489,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1020484 lemmas checked, 1237788 of 1237788 deletions applied)"
+  },
+  "seconds": 92.4
+ },
+ {
+  "key": "('L', (('L', 'L', 'L'), ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 108,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (459788 lemmas checked, 462563 of 462563 deletions applied)"
+  },
+  "seconds": 50.2
+ },
+ {
+  "key": "('L', (('L', 'L', 'L'), ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 462,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (945061 lemmas checked, 1194502 of 1194502 deletions applied)"
+  },
+  "seconds": 144.8
+ },
+ {
+  "key": "('L', (('L', 'L', 'L'), (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 186,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1160992 lemmas checked, 1189893 of 1189893 deletions applied)"
+  },
+  "seconds": 145.5
+ },
+ {
+  "key": "('L', (('L', 'L', 'L'), (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 379,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (908229 lemmas checked, 1096971 of 1096971 deletions applied)"
+  },
+  "seconds": 111.7
+ },
+ {
+  "key": "('L', (('L', 'L', 'L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 136,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1075543 lemmas checked, 1089699 of 1089699 deletions applied)"
+  },
+  "seconds": 104.9
+ },
+ {
+  "key": "('L', (('L', 'L', 'L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 433,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (877064 lemmas checked, 1085104 of 1085104 deletions applied)"
+  },
+  "seconds": 165.1
+ },
+ {
+  "key": "('L', (('L', 'L', ('L', 'L')), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 157,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (880757 lemmas checked, 908155 of 908155 deletions applied)"
+  },
+  "seconds": 121.5
+ },
+ {
+  "key": "('L', (('L', 'L', ('L', 'L')), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 409,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (988478 lemmas checked, 1152836 of 1152836 deletions applied)"
+  },
+  "seconds": 139.4
+ },
+ {
+  "key": "('L', (('L', ('L', 'L')), (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 211,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1278501 lemmas checked, 1126409 of 1126409 deletions applied)"
+  },
+  "seconds": 147.9
+ },
+ {
+  "key": "('L', (('L', ('L', 'L')), (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 352,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (976103 lemmas checked, 1067359 of 1067359 deletions applied)"
+  },
+  "seconds": 181.2
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L'), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 192,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (836949 lemmas checked, 998930 of 998930 deletions applied)"
+  },
+  "seconds": 99.2
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L'), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 376,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (904319 lemmas checked, 1107704 of 1107704 deletions applied)"
+  },
+  "seconds": 126.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L'), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 225,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (925881 lemmas checked, 966978 of 966978 deletions applied)"
+  },
+  "seconds": 111.8
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L'), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 337,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (916886 lemmas checked, 983608 of 983608 deletions applied)"
+  },
+  "seconds": 89.2
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L'), ('L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 318,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (918430 lemmas checked, 968279 of 968279 deletions applied)"
+  },
+  "seconds": 137.8
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L'), ('L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 241,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (727734 lemmas checked, 847885 of 847885 deletions applied)"
+  },
+  "seconds": 52.6
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L'), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 234,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1043188 lemmas checked, 1070513 of 1070513 deletions applied)"
+  },
+  "seconds": 128.0
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L'), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 325,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (761216 lemmas checked, 844579 of 844579 deletions applied)"
+  },
+  "seconds": 52.9
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 403,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (841317 lemmas checked, 946709 of 946709 deletions applied)"
+  },
+  "seconds": 134.9
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 182,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (622858 lemmas checked, 649380 of 649380 deletions applied)"
+  },
+  "seconds": 116.9
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 391,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (827316 lemmas checked, 925565 of 925565 deletions applied)"
+  },
+  "seconds": 110.6
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 180,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (884687 lemmas checked, 823772 of 823772 deletions applied)"
+  },
+  "seconds": 122.2
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 367,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1151873 lemmas checked, 1241915 of 1241915 deletions applied)"
+  },
+  "seconds": 196.3
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 200,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (781998 lemmas checked, 837144 of 837144 deletions applied)"
+  },
+  "seconds": 122.6
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 380,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1142476 lemmas checked, 1125461 of 1125461 deletions applied)"
+  },
+  "seconds": 244.2
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', 'L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 187,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (662597 lemmas checked, 747129 of 747129 deletions applied)"
+  },
+  "seconds": 76.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 354,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (973554 lemmas checked, 1112928 of 1112928 deletions applied)"
+  },
+  "seconds": 163.7
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 211,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (656273 lemmas checked, 790989 of 790989 deletions applied)"
+  },
+  "seconds": 73.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 322,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1076799 lemmas checked, 1194398 of 1194398 deletions applied)"
+  },
+  "seconds": 179.8
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 241,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (437773 lemmas checked, 518152 of 518152 deletions applied)"
+  },
+  "seconds": 26.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 334,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1084308 lemmas checked, 1221746 of 1221746 deletions applied)"
+  },
+  "seconds": 194.0
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 234,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (803502 lemmas checked, 849070 of 849070 deletions applied)"
+  },
+  "seconds": 109.8
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 367,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1073940 lemmas checked, 1219891 of 1219891 deletions applied)"
+  },
+  "seconds": 216.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', 'L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 199,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (800566 lemmas checked, 930327 of 930327 deletions applied)"
+  },
+  "seconds": 101.8
+ },
+ {
+  "key": "(('L', 'L'), ('L', ('L', 'L')), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 180,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (846333 lemmas checked, 915516 of 915516 deletions applied)"
+  },
+  "seconds": 96.4
+ },
+ {
+  "key": "(('L', 'L'), ('L', ('L', 'L')), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 388,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (915759 lemmas checked, 1262129 of 1262129 deletions applied)"
+  },
+  "seconds": 129.6
+ },
+ {
+  "key": "(('L', 'L'), ('L', ('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 282,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (920553 lemmas checked, 1078544 of 1078544 deletions applied)"
+  },
+  "seconds": 102.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', ('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 277,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (850615 lemmas checked, 911176 of 911176 deletions applied)"
+  },
+  "seconds": 105.4
+ },
+ {
+  "key": "(('L', 'L'), ('L', ('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 318,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1101982 lemmas checked, 1254961 of 1254961 deletions applied)"
+  },
+  "seconds": 124.1
+ },
+ {
+  "key": "(('L', 'L'), ('L', ('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 241,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (858842 lemmas checked, 980082 of 980082 deletions applied)"
+  },
+  "seconds": 118.2
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 246,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1053382 lemmas checked, 1110434 of 1110434 deletions applied)"
+  },
+  "seconds": 117.9
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 313,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (870547 lemmas checked, 927052 of 927052 deletions applied)"
+  },
+  "seconds": 80.0
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 148,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (849742 lemmas checked, 912388 of 912388 deletions applied)"
+  },
+  "seconds": 104.7
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 421,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (881352 lemmas checked, 987537 of 987537 deletions applied)"
+  },
+  "seconds": 116.1
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 177,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (637382 lemmas checked, 668819 of 668819 deletions applied)"
+  },
+  "seconds": 56.9
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 386,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (799525 lemmas checked, 889586 of 889586 deletions applied)"
+  },
+  "seconds": 104.9
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 282,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (942729 lemmas checked, 1068132 of 1068132 deletions applied)"
+  },
+  "seconds": 119.5
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L'), (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 278,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (928871 lemmas checked, 1048718 of 1048718 deletions applied)"
+  },
+  "seconds": 143.7
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 136,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (410752 lemmas checked, 471956 of 471956 deletions applied)"
+  },
+  "seconds": 86.9
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 446,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (936911 lemmas checked, 1155877 of 1155877 deletions applied)"
+  },
+  "seconds": 115.3
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 202,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (766643 lemmas checked, 944560 of 944560 deletions applied)"
+  },
+  "seconds": 93.8
+ },
+ {
+  "key": "(('L', 'L'), (('L', 'L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 363,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (688940 lemmas checked, 1001674 of 1001674 deletions applied)"
+  },
+  "seconds": 73.7
+ },
+ {
+  "key": "(('L', 'L'), (('L', ('L', 'L')), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 258,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (853863 lemmas checked, 799780 of 799780 deletions applied)"
+  },
+  "seconds": 90.0
+ },
+ {
+  "key": "(('L', 'L'), (('L', ('L', 'L')), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 303,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (770018 lemmas checked, 910556 of 910556 deletions applied)"
+  },
+  "seconds": 98.2
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', 'L', 'L', 'L'))|AND",
+  "result": "UNSAT",
+  "points": 458,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (892618 lemmas checked, 1140796 of 1140796 deletions applied)"
+  },
+  "seconds": 111.2
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', 'L', 'L', 'L'))|OR",
+  "result": "UNSAT",
+  "points": 127,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (444496 lemmas checked, 472056 of 472056 deletions applied)"
+  },
+  "seconds": 84.1
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', 'L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 431,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1020908 lemmas checked, 1389596 of 1389596 deletions applied)"
+  },
+  "seconds": 131.9
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', 'L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 140,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (550892 lemmas checked, 570521 of 570521 deletions applied)"
+  },
+  "seconds": 71.1
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 380,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (975549 lemmas checked, 1290017 of 1290017 deletions applied)"
+  },
+  "seconds": 181.4
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 193,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (792138 lemmas checked, 826784 of 826784 deletions applied)"
+  },
+  "seconds": 126.3
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 403,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (837713 lemmas checked, 1191272 of 1191272 deletions applied)"
+  },
+  "seconds": 125.9
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', 'L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 170,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (650092 lemmas checked, 761939 of 761939 deletions applied)"
+  },
+  "seconds": 103.8
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 347,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (990799 lemmas checked, 1173914 of 1173914 deletions applied)"
+  },
+  "seconds": 209.1
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 216,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (639929 lemmas checked, 821024 of 821024 deletions applied)"
+  },
+  "seconds": 58.0
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 271,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1090206 lemmas checked, 1204036 of 1204036 deletions applied)"
+  },
+  "seconds": 220.0
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 297,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (402527 lemmas checked, 459482 of 459482 deletions applied)"
+  },
+  "seconds": 28.4
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 290,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (961412 lemmas checked, 904191 of 904191 deletions applied)"
+  },
+  "seconds": 105.4
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 272,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (894830 lemmas checked, 1029919 of 1029919 deletions applied)"
+  },
+  "seconds": 146.8
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 374,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (964754 lemmas checked, 1180124 of 1180124 deletions applied)"
+  },
+  "seconds": 179.2
+ },
+ {
+  "key": "(('L', 'L', 'L'), ('L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 188,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (709662 lemmas checked, 757989 of 757989 deletions applied)"
+  },
+  "seconds": 81.1
+ },
+ {
+  "key": "(('L', 'L', 'L'), (('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 182,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (763683 lemmas checked, 796421 of 796421 deletions applied)"
+  },
+  "seconds": 125.0
+ },
+ {
+  "key": "(('L', 'L', 'L'), (('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 384,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1003702 lemmas checked, 1215568 of 1215568 deletions applied)"
+  },
+  "seconds": 190.8
+ },
+ {
+  "key": "(('L', 'L', 'L'), (('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 265,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1013313 lemmas checked, 1066806 of 1066806 deletions applied)"
+  },
+  "seconds": 216.4
+ },
+ {
+  "key": "(('L', 'L', 'L'), (('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 297,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (767948 lemmas checked, 928861 of 928861 deletions applied)"
+  },
+  "seconds": 135.7
+ },
+ {
+  "key": "(('L', 'L', 'L', 'L'), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 300,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1004412 lemmas checked, 1062432 of 1062432 deletions applied)"
+  },
+  "seconds": 166.5
+ },
+ {
+  "key": "(('L', 'L', 'L', 'L'), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 269,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (832185 lemmas checked, 890586 of 890586 deletions applied)"
+  },
+  "seconds": 108.2
+ },
+ {
+  "key": "(('L', 'L', 'L', 'L'), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 356,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1108216 lemmas checked, 1281757 of 1281757 deletions applied)"
+  },
+  "seconds": 140.8
+ },
+ {
+  "key": "(('L', 'L', 'L', 'L'), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 207,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (743173 lemmas checked, 801990 of 801990 deletions applied)"
+  },
+  "seconds": 75.1
+ },
+ {
+  "key": "(('L', 'L', 'L', 'L', 'L'), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 335,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (839125 lemmas checked, 953080 of 953080 deletions applied)"
+  },
+  "seconds": 78.5
+ },
+ {
+  "key": "(('L', 'L', 'L', 'L', 'L'), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 231,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (800119 lemmas checked, 863802 of 863802 deletions applied)"
+  },
+  "seconds": 105.9
+ },
+ {
+  "key": "(('L', 'L', 'L', ('L', 'L')), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 318,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1088133 lemmas checked, 1265848 of 1265848 deletions applied)"
+  },
+  "seconds": 174.5
+ },
+ {
+  "key": "(('L', 'L', 'L', ('L', 'L')), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 248,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (838577 lemmas checked, 936319 of 936319 deletions applied)"
+  },
+  "seconds": 101.9
+ },
+ {
+  "key": "(('L', 'L', ('L', 'L')), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 259,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1084106 lemmas checked, 975540 of 975540 deletions applied)"
+  },
+  "seconds": 142.3
+ },
+ {
+  "key": "(('L', 'L', ('L', 'L')), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 306,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (720530 lemmas checked, 776932 of 776932 deletions applied)"
+  },
+  "seconds": 112.4
+ },
+ {
+  "key": "(('L', 'L', ('L', 'L')), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 314,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (889002 lemmas checked, 1018417 of 1018417 deletions applied)"
+  },
+  "seconds": 157.4
+ },
+ {
+  "key": "(('L', 'L', ('L', 'L')), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 250,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (790599 lemmas checked, 906760 of 906760 deletions applied)"
+  },
+  "seconds": 106.3
+ },
+ {
+  "key": "(('L', 'L', ('L', 'L', 'L')), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 280,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1009181 lemmas checked, 1245844 of 1245844 deletions applied)"
+  },
+  "seconds": 228.0
+ },
+ {
+  "key": "(('L', 'L', ('L', 'L', 'L')), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 288,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (771417 lemmas checked, 869401 of 869401 deletions applied)"
+  },
+  "seconds": 115.3
+ },
+ {
+  "key": "(('L', 'L', ('L', ('L', 'L'))), ('L', ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 295,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (958960 lemmas checked, 1003879 of 1003879 deletions applied)"
+  },
+  "seconds": 106.9
+ },
+ {
+  "key": "(('L', 'L', ('L', ('L', 'L'))), ('L', ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 265,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (795121 lemmas checked, 837794 of 837794 deletions applied)"
+  },
+  "seconds": 95.2
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', ('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 258,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (1017225 lemmas checked, 1071190 of 1071190 deletions applied)"
+  },
+  "seconds": 155.4
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', ('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 307,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (715258 lemmas checked, 832223 of 832223 deletions applied)"
+  },
+  "seconds": 81.1
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', ('L', 'L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 208,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (793790 lemmas checked, 847311 of 847311 deletions applied)"
+  },
+  "seconds": 140.7
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', ('L', 'L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 365,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (862342 lemmas checked, 930129 of 930129 deletions applied)"
+  },
+  "seconds": 93.1
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', ('L', 'L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 217,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (925126 lemmas checked, 1034182 of 1034182 deletions applied)"
+  },
+  "seconds": 106.2
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', ('L', 'L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 346,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (763836 lemmas checked, 845776 of 845776 deletions applied)"
+  },
+  "seconds": 125.7
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', (('L', 'L'), ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 274,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (943201 lemmas checked, 1054534 of 1054534 deletions applied)"
+  },
+  "seconds": 101.6
+ },
+ {
+  "key": "(('L', ('L', 'L')), ('L', (('L', 'L'), ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 287,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (874020 lemmas checked, 1010300 of 1010300 deletions applied)"
+  },
+  "seconds": 142.9
+ },
+ {
+  "key": "(('L', ('L', 'L')), (('L', 'L'), ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 142,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (683019 lemmas checked, 736156 of 736156 deletions applied)"
+  },
+  "seconds": 84.1
+ },
+ {
+  "key": "(('L', ('L', 'L')), (('L', 'L'), ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 425,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (898919 lemmas checked, 973167 of 973167 deletions applied)"
+  },
+  "seconds": 124.5
+ },
+ {
+  "key": "(('L', ('L', 'L')), (('L', 'L'), ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 197,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (987970 lemmas checked, 1067252 of 1067252 deletions applied)"
+  },
+  "seconds": 125.8
+ },
+ {
+  "key": "(('L', ('L', 'L')), (('L', 'L'), ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 365,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (932453 lemmas checked, 1020144 of 1020144 deletions applied)"
+  },
+  "seconds": 120.5
+ },
+ {
+  "key": "(('L', ('L', 'L', 'L')), ('L', ('L', 'L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 193,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (872741 lemmas checked, 912190 of 912190 deletions applied)"
+  },
+  "seconds": 131.6
+ },
+ {
+  "key": "(('L', ('L', 'L', 'L')), ('L', ('L', 'L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 374,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (882600 lemmas checked, 994861 of 994861 deletions applied)"
+  },
+  "seconds": 114.7
+ },
+ {
+  "key": "(('L', ('L', 'L', 'L')), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 225,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (772392 lemmas checked, 824872 of 824872 deletions applied)"
+  },
+  "seconds": 100.7
+ },
+ {
+  "key": "(('L', ('L', 'L', 'L')), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 337,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (968094 lemmas checked, 1080019 of 1080019 deletions applied)"
+  },
+  "seconds": 147.4
+ },
+ {
+  "key": "(('L', ('L', 'L', 'L')), (('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 158,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (828193 lemmas checked, 892738 of 892738 deletions applied)"
+  },
+  "seconds": 86.9
+ },
+ {
+  "key": "(('L', ('L', 'L', 'L')), (('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 409,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (644121 lemmas checked, 759684 of 759684 deletions applied)"
+  },
+  "seconds": 63.4
+ },
+ {
+  "key": "(('L', ('L', ('L', 'L'))), ('L', ('L', ('L', 'L'))))|AND",
+  "result": "UNSAT",
+  "points": 268,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (982113 lemmas checked, 1088615 of 1088615 deletions applied)"
+  },
+  "seconds": 175.3
+ },
+ {
+  "key": "(('L', ('L', ('L', 'L'))), ('L', ('L', ('L', 'L'))))|OR",
+  "result": "UNSAT",
+  "points": 297,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (846438 lemmas checked, 909801 of 909801 deletions applied)"
+  },
+  "seconds": 102.8
+ },
+ {
+  "key": "(('L', ('L', ('L', 'L'))), (('L', 'L'), ('L', 'L')))|AND",
+  "result": "UNSAT",
+  "points": 183,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (842671 lemmas checked, 932828 of 932828 deletions applied)"
+  },
+  "seconds": 100.5
+ },
+ {
+  "key": "(('L', ('L', ('L', 'L'))), (('L', 'L'), ('L', 'L')))|OR",
+  "result": "UNSAT",
+  "points": 382,
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (689399 lemmas checked, 1012886 of 1012886 deletions applied)"
+  },
+  "seconds": 83.6
+ }
+]

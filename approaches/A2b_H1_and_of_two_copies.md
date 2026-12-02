@@ -525,9 +525,8 @@ Boolean function `g` on at most 5 variables with `D(g) ≤ 4`.**
 *Extended later in session 2:* the k = 6 census and the k = 8 read-once batch
 (below) extend this to every `g` with `D(g) ≤ 4` whose number of essential
 variables is not 7. In particular it covers every `g` on at most 6
-variables. Everything for k ≤ 6 is DRUP-certified and independent of Lemma
-T/T′. The certified k = 8 evidence uses Lemma T′; DRUP certificates for its
-Lemma S cross-check are being produced. The case of exactly 7 essential
+variables. Everything for k ≤ 6 and k = 8 is DRUP-certified and independent
+of Lemma T/T′ (for k = 8 the Lemma S certificates were completed in session 2). The case of exactly 7 essential
 variables is **open**.
 
 The cases:
@@ -613,11 +612,14 @@ depth-4 formulas with `≤ 8` leaves:
   133 classes and both forms:
   * `D(g) ≥ 4` is DRUP-certified;
   * the Lemma T′ structured CNF is UNSAT, with a verified DRUP certificate;
-  * the Lemma S survival CNF (`ℓ = 8`) is also UNSAT. This is a solver answer
-    only, but it is independent of Lemma T′.
+  * the Lemma S survival CNF (`ℓ = 8`) is also UNSAT, and **all 266 Lemma S
+    refutations now have verified DRUP certificates**
+    (`certify_readonce8_lemmaS.py`, `results/h1_readonce8_lemmaS_final.json`;
+    mean 112 s, maximum 287 s per instance).
 
-  So the certified evidence for `k = 8` relies on Lemma T′, which was
-  AI-reviewed; Lemma S gives an uncertified cross-check.
+  So `k = 8` is certified twice: through Lemma T′ and, independently of it,
+  through the elementary Lemma S. The hypothesis `ℓ = 8` is trivial here
+  (8 essential variables), and `D(g) ≥ 4` is DRUP-certified.
 
 For `D₀ = 5` (up to 16 essential variables) the check is out of reach.
 

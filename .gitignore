@@ -26,3 +26,5 @@ experiments/krw_composition/results/h1_slack7_census_shard*.json
 experiments/krw_composition/results/h1_pairs_*_shard*.json
 experiments/krw_composition/log_pairs_*.txt
 experiments/krw_composition/log_partial_*.txt
+experiments/krw_composition/results/hyp_slack7_census_shard*.json
+experiments/krw_composition/log_hyp7_*.txt

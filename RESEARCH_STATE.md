@@ -129,6 +129,12 @@ k or m = 4).
     verified DRUP, with certified hypotheses.
   * Depth ≤ 3: counting plus a read-once Kraft argument.
   * See A2b "H1′".
+* **H2 (exact KRW for outer XOR₂; `approaches/A2c_H2_xor_of_two_copies.md`):**
+  holds for all `g` on ≤ 3 variables (8 classes certified via Lemma S for XOR
+  + DRUP, XOR₃ by Khrapchenko, EXACT1₃ by an uncertified session-1 run; a
+  certifying retry is running). On m = 4, the classes with `D(g) ≤ 3` are
+  running. Counting never decides H2, and the survival constraint is much
+  weaker than for AND/OR.
 * Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
   49); doubly redundant formulas (Proposition C).
 

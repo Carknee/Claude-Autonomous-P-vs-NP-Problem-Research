@@ -79,8 +79,8 @@ within 10 min, so larger controls are too slow.
 
   A finite statement; no general claim.
 * The survival constraint alone is much weaker for XOR than for AND/OR.
-  For `EXACT1₃`, Lemma S solved the H1 instances in seconds, but the H2
-  instance not within 30 min. Candidate strengthenings:
+  For `EXACT1₃`, the H1′ instances involving it took about 2 s with Lemma S,
+  while the H2 instance did not finish within 30 min. Candidate strengthenings:
   * the root condition above (needs a certified `D(G) ≥ D + 1` first);
   * a root-type refinement in the spirit of Lemma S+. If a root child
     becomes constant, the survivors form a depth-`≤ D` formula, so they

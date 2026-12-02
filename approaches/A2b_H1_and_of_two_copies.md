@@ -550,7 +550,7 @@ of `g` on disjoint variables.
 | 5 | 363 | exhaustive closure census (`slack5_census.cpp`); 726 Lemma S refutations, all DRUP-verified, with certified hypotheses (`results/h1_census5_final.json`) |
 | 6 | 716 | exhaustive 64-bit census (`slack_census64.cpp`); 1,432 refutations, all verified (`h1_census6_final.json`); hypotheses certified 716/716 (`hyp_census6_final.json`) |
 | 7 | 452 | pattern-enumeration census (`slack_census_patterns.cpp`; reproduces k = 5, 6; independently re-derived by the adversarial review); **904 refutations, all verified** (`h1_census7_final.json`; mean 84 s, maximum 25 min); hypotheses certified 452/452 (`hyp_census7_final.json`) |
-| 8 | 133 | read-once functions of read-once depth 4 (alternating-tree enumeration; count 133 of 261 independently reproduced); 266 Lemma S refutations, all verified (`h1_readonce8_lemmaS_final.json`); `D(g) ≥ 4` certified; `ℓ = 8` trivial. Also refuted via Lemma T′ |
+| 8 | 133 | **by hand: Lemma K** (no SAT needed). Also computationally: read-once functions of read-once depth 4 (alternating-tree enumeration; count 133 of 261 independently reproduced); 266 Lemma S refutations, all verified (`h1_readonce8_lemmaS_final.json`); `D(g) ≥ 4` certified; also refuted via Lemma T′ |
 
 *Merging and checking.* All shard outputs of the census runs are merged and
 re-checked by `verify_census_results.py`. It confirms, for every class:
@@ -621,6 +621,39 @@ What it rests on:
 It does **not** use Lemma T or T′. It is a finite statement, verified by
 machine apart from the short written lemmas; it has not been formalised in a
 proof assistant and has not been reviewed by a human expert.
+
+**Lemma K (many essential variables; all depths).** Let `g` have `k`
+essential variables and `D = D(g) ≥ 1`. If `k ≥ 2^{D−1}`, then H1 holds for
+`g` in both forms.
+
+*Proof.*
+* *Case `k > 2^{D−1}`.* Every formula for `g` reads all `k` variables, so
+  `L_{≤D}(g) ≥ k > 2^{D−1}`, and Lemma 1′ applies.
+* *Case `k = 2^{D−1}`.* If `L_{≤D}(g) > 2^{D−1}`, Lemma 1′ applies. Otherwise
+  `g` has a depth-`D` formula with `2^{D−1} = k` leaves. It reads each
+  variable exactly once, so `g` is read-once with read-once depth
+  `rd(g) = D` (`rd(g) ≥ D(g) = D`).
+  * *Kraft rule.* Read-once formulas of a read-once function are exactly
+    the binary refinements of its unique alternating AND/OR tree (classical
+    uniqueness). So a node whose children have read-once depths `dᵢ` has
+    read-once depth `min{d : Σ 2^{dᵢ} ≤ 2^d}`.
+  * Since `rd(g) = D`, the children of the root of `g` satisfy
+    `Σ 2^{dᵢ} > 2^{D−1}`.
+  * *Root of `g ∧ g'`.* If `g` has an AND root, the AND root of
+    `G = g ∧ g'` has the children of both roots, with `Σ > 2^D`. If `g` has
+    an OR root, `G`'s root has the children `g`, `g'`, with
+    `Σ = 2^{D+1} > 2^D`. Either way `rd(G) ≥ D + 1`.
+  * *Contradiction.* A depth-`D` formula for `G` would have at most `2^D`
+    leaves on `2^D` essential variables, so it would be read-once of
+    depth `D`.
+  * The OR form is dual. ∎
+
+So H1 can only fail for `g` with fewer than `2^{D(g)−1}` essential
+variables. For `D = 4` this settles the case `k = 8` **by hand, without any
+SAT solver**; the 133 classes computed below agree (a direct Kraft
+computation gives `rd(G) = 5` for all 133 trees in both forms). It also
+covers the SAT-free caterpillar cases. In the finiteness observation below,
+the range `k ≤ 2^{D₀−1}` therefore shrinks to `k < 2^{D₀−1}`.
 
 **Observation (finiteness for bounded depth).** If `L_{≤D}(g) > 2^{D−1}`,
 H1 holds by Lemma 1′. Otherwise `g` has a formula with `≤ 2^{D−1}` leaves,

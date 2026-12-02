@@ -165,6 +165,12 @@ k or m = 4).
   has both root children mixed and, at every anchor, ≥ `L_{≤D}(g)` leaves that
   survive constant propagation. Encoded exactly in SAT; ≈ 10× faster than the
   plain encoding on the strictly slack m ≤ 4 classes.
+* **Lemma K (session 2):** H1 holds for every `g` with at least
+  `2^{D(g)−1}` essential variables, at every depth. If there are more than
+  `2^{D−1}`, Lemma 1′ applies. With exactly `2^{D−1}`, `g` is read-once
+  with read-once depth `D`, and a Kraft computation on the unique read-once
+  tree of `g ∧ g'` gives depth `> D`. It settles the k = 8 part of `D ≤ 4`
+  by hand.
 * **Lemma S+ (session 2):** if the root of such a formula is `op`, at least
   `ℓ_op(g)` survive, where `ℓ_op(g)` is the least number of leaves of a
   depth-`D` formula for `g` with an `op` root. So the root type is excluded

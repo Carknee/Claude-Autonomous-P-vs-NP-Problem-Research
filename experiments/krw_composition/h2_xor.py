@@ -113,7 +113,7 @@ def npn_classes(m):
     return sorted(out)
 
 
-def do_class(g, m, timeout):
+def do_class(g, m, timeout, maxD=99):
     rec = {"g": "%x" % g, "m": m}
     t0 = time.time()
     D = 0
@@ -124,6 +124,9 @@ def do_class(g, m, timeout):
             break
         D += 1
     rec["D_g_upper"] = D                       # explicit depth-D formula, checked on all inputs
+    if D > maxD:
+        rec["result"] = "skipped (D(g) > %d)" % maxD
+        return rec
     d = D + 1
     ell, _, _ = min_leaves(g, m, d, 1, 1 << d)
     rec["ell"] = ell
@@ -178,13 +181,21 @@ def main():
         if a.startswith("--timeout="):
             timeout = int(a.split("=")[1])
     classes = npn_classes(m)
-    path = os.path.join(HERE, "results", "h2_xor_m%d_shard%d.json" % (m, shard))
+    only = [a.split("=")[1] for a in sys.argv[5:] if a.startswith("--only=")]
+    if only:                                   # restrict to given classes (hex), e.g. --only=16
+        classes = [g for g in classes if "%x" % g in only[0].split(",")]
+    tag = "".join("_" + a.split("=")[1] for a in sys.argv[5:] if a.startswith("--tag="))
+    path = os.path.join(HERE, "results", "h2_xor_m%d%s_shard%d.json" % (m, tag, shard))
     done = {r["g"]: r for r in json.load(open(path))} if os.path.exists(path) else {}
+    retry = "--retry-timeouts" in sys.argv
+    if retry:
+        done = {k: r for k, r in done.items() if r["result"] != "timeout"}
     print("m = %d: %d NPN classes with full support (shard %d/%d)" % (m, len(classes), shard, nsh), flush=True)
     for idx, g in enumerate(classes):
         if idx % nsh != shard or ("%x" % g) in done:
             continue
-        rec = do_class(g, m, timeout)
+        maxD = int(([a.split("=")[1] for a in sys.argv[5:] if a.startswith("--maxD=")] or ["99"])[0])
+        rec = do_class(g, m, timeout, maxD)
         print(json.dumps(rec), flush=True)
         done[rec["g"]] = rec
         with open(path, "w") as fh:

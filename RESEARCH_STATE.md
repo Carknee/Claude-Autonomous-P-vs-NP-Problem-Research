@@ -101,11 +101,13 @@ k or m = 4).
   or more anchors.
 * **`cat₁₅`: open.** "`L_{≤5}(cat₁₅) ≤ 16`?" timed out after 3 h. Lemma R
   gives `≥ 16`, the construction `≤ 23`.
-* **H1′ (two-function H1, session 2):** `D(f ∧ g) = D + 1` for disjoint
-  `f ≠ g` with `D(f) = D(g) = D`? The generator is ready and self-tested
-  (`h1_pairs.py`). A 1,800-instance batch over the 30 depth-4 classes on
-  ≤ 4 variables is queued for when cores free up. It is a stress test of
-  whether H1 depends on the two copies being equal.
+* ~~**H1′ (two-function H1)**~~ **done for ≤ 4 variables:** it holds for
+  every pair of equal-depth functions on ≤ 4 variables, in both forms and
+  for all output polarities.
+  * Depth 4: 1,800 + 624 instances. Depth 5: 8 instances. All are Lemma S +
+    verified DRUP, with certified hypotheses.
+  * Depth ≤ 3: counting plus a read-once Kraft argument.
+  * See A2b "H1′".
 * Session-1 leads kept open: cross hard cores (64/68 done, cross suffices in
   49); doubly redundant formulas (Proposition C).
 
@@ -201,7 +203,7 @@ k or m = 4).
 | k = 7 slack census | `slack_census_patterns.cpp 7` | **done**: 452 classes (validated by reproducing k = 5, 6) |
 | k = 7 H1 check | `h1_census.py results/slack7_census.txt 7 {0,1,2} 3 --no-hyp-cert` | **running** (904 instances; all UNSAT with verified certificates so far) |
 | k = 7 hypotheses | `certify_census_hyp.py results/slack7_census.txt 7 {0..3} 4` | **done**: 452/452 classes, both certificates verified (`results/hyp_census7_final.json`) |
-| H1′ pairs (30 classes, ≤ 4 variables) | `h1_pairs.py run results/pairs_D4_m4_classes.txt 4 {0..3} 4` | **running** (1,800 instances) |
+| H1′ pairs (all equal-depth pairs, ≤ 4 variables) | `h1_pairs.py run/cross` | **done**: 1,800 + 624 (depth 4) + 8 (depth 5), all UNSAT, all certified |
 | `cat₁₁` Lemma S | `h1_survival.py cat11_AND` | timed out (2.3 h); open |
 | `cat₁₅` `L_{≤5} ≤ 16`? | `cat_ld_point.py` | timed out (3 h); open |
 

@@ -1,0 +1,146 @@
+[
+ {
+  "key": "0_0_AND_negg",
+  "f": "1669",
+  "mf": 4,
+  "lf": 16,
+  "g": "e996",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "AND",
+  "points": 43,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (453838 lemmas checked, 438362 of 438362 deletions applied)"
+  },
+  "seconds": 69.2
+ },
+ {
+  "key": "0_0_OR_negg",
+  "f": "1669",
+  "mf": 4,
+  "lf": 16,
+  "g": "e996",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "OR",
+  "points": 45,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (390439 lemmas checked, 408953 of 408953 deletions applied)"
+  },
+  "seconds": 52.2
+ },
+ {
+  "key": "0_1_AND",
+  "f": "1669",
+  "mf": 4,
+  "lf": 16,
+  "g": "16e9",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "AND",
+  "points": 46,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (445209 lemmas checked, 451145 of 451145 deletions applied)"
+  },
+  "seconds": 80.5
+ },
+ {
+  "key": "0_1_AND_negg",
+  "f": "1669",
+  "mf": 4,
+  "lf": 16,
+  "g": "e916",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "AND",
+  "points": 41,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (407217 lemmas checked, 409592 of 409592 deletions applied)"
+  },
+  "seconds": 59.5
+ },
+ {
+  "key": "0_1_OR",
+  "f": "1669",
+  "mf": 4,
+  "lf": 16,
+  "g": "16e9",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "OR",
+  "points": 45,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (401289 lemmas checked, 403486 of 403486 deletions applied)"
+  },
+  "seconds": 68.4
+ },
+ {
+  "key": "0_1_OR_negg",
+  "f": "1669",
+  "mf": 4,
+  "lf": 16,
+  "g": "e916",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "OR",
+  "points": 44,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (394183 lemmas checked, 391607 of 391607 deletions applied)"
+  },
+  "seconds": 47.6
+ },
+ {
+  "key": "1_1_AND_negg",
+  "f": "16e9",
+  "mf": 4,
+  "lf": 16,
+  "g": "e916",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "AND",
+  "points": 41,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (383943 lemmas checked, 396099 of 396099 deletions applied)"
+  },
+  "seconds": 46.9
+ },
+ {
+  "key": "1_1_OR_negg",
+  "f": "16e9",
+  "mf": 4,
+  "lf": 16,
+  "g": "e916",
+  "mg": 4,
+  "lg": 16,
+  "D": 5,
+  "form": "OR",
+  "points": 45,
+  "result": "UNSAT: D(G) > 5, H1' holds (Lemma S)",
+  "certificate": {
+   "verified": true,
+   "checker": "VERIFIED: formula is unsatisfiable (366915 lemmas checked, 366328 of 366328 deletions applied)"
+  },
+  "seconds": 58.5
+ }
+]

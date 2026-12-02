@@ -673,8 +673,16 @@ copies are equal.
     * an OR-tree contributes weight 8;
     * so the total exceeds 8.
 * **Depth 5:** `g1` and `g2` are the only depth-5 classes on ≤ 4 variables,
-  both with `L_{≤5} = 16`. The 8 new instances (`(g1, g2)` in four forms, and
-  `(gᵢ, ¬gᵢ)` in two forms each) are running.
+  both with `L_{≤5} = 16`. All **8 new instances** are UNSAT with verified
+  certificates (`results/h1_pairs_D5_m4_final.json`; 47–81 s each). They are
+  `(g1, g2)` in four forms and `(gᵢ, ¬gᵢ)` in two forms each.
+
+**Consequence (finite, machine-checked modulo the written Lemma S): H1′ holds
+for every pair `f`, `g` of Boolean functions on ≤ 4 variables each with
+`D(f) = D(g)`, in both forms and for all output polarities.** In particular
+it holds with `g = ¬f`. Within this range, H1 does not depend on the two
+copies being equal. This is a stress test only: no general claim, and no
+human expert review.
 
 ## 4. Relation to known work (to be checked)
 
